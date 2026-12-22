@@ -1,0 +1,199 @@
+/*
+ * Design tokens from Figma: "Projekt Portfolio rok 3", frame Foundations (139:698).
+ * Names follow the WEB code syntax set on the Figma variables.
+ *
+ * Theme: follows the system setting; force it with <html data-theme="light|dark">.
+ * Responsive: Desktop values by default, Mobile values below 768px.
+ * Fonts are loaded from Google Fonts in index.html.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Primitives ---------- */
+  --base-white: #ffffff;
+
+  --neutral-50: #f5f5f5;
+  --neutral-100: #ebebeb;
+  --neutral-200: #dcdcdc;
+  --neutral-300: #c4c4c4;
+  --neutral-400: #a6a6a6;
+  --neutral-600: #595959;
+  --neutral-700: #444444;
+  --neutral-900: #292929;
+  --neutral-950: #1a1a1a;
+
+  --blue-100: #e5eafc;
+  --blue-300: #6f88ff;
+  --blue-500: #002ce0;
+  --blue-900: #1b2350;
+
+  --orange-100: #fcede5;
+  --orange-500: #e35502;
+  --orange-600: #c24800;
+  --orange-900: #3a2210;
+
+  --peach-300: #ffb284;
+  --peach-dim: #664735;
+  --sky-300: #89a0ff;
+  --sky-dim: #374066;
+
+  --alpha-light-60: rgb(245 245 245 / 60%);
+  --alpha-dark-55: rgb(26 26 26 / 55%);
+  --alpha-white-70: rgb(255 255 255 / 70%);
+  --alpha-white-14: rgb(255 255 255 / 14%);
+
+  /* ---------- Semantic colors: light-dark(Light, Dark) ---------- */
+  --color-bg-default: light-dark(var(--neutral-50), var(--neutral-950));
+  --color-bg-subtle: light-dark(var(--neutral-100), var(--neutral-900));
+  --color-bg-muted: light-dark(var(--neutral-200), var(--neutral-700));
+  --color-bg-inverse: light-dark(var(--neutral-900), var(--neutral-50));
+  --color-bg-primary: var(--blue-500);
+  --color-bg-primary-subtle: light-dark(var(--blue-100), var(--blue-900));
+  --color-bg-accent: var(--orange-500);
+  --color-bg-accent-subtle: light-dark(var(--orange-100), var(--orange-900));
+  --color-bg-cta: var(--orange-600);
+
+  --color-text-default: light-dark(var(--neutral-900), var(--neutral-50));
+  --color-text-muted: light-dark(var(--neutral-600), var(--neutral-400));
+  --color-text-inverse: light-dark(var(--neutral-50), var(--neutral-900));
+  --color-text-primary: light-dark(var(--blue-500), var(--blue-300));
+  --color-text-accent: var(--orange-500);
+  --color-text-on-color: var(--neutral-50);
+  --color-text-on-light: light-dark(var(--neutral-900), var(--neutral-50));
+
+  --color-border-default: light-dark(var(--neutral-300), var(--neutral-700));
+  --color-border-strong: light-dark(var(--neutral-900), var(--neutral-50));
+  --color-border-primary: light-dark(var(--blue-500), var(--blue-300));
+
+  --color-section-dark: var(--neutral-900);
+  --color-section-blue: var(--blue-500);
+  --color-section-orange: var(--orange-500);
+  --color-section-peach: light-dark(var(--peach-300), var(--peach-dim));
+  --color-section-sky: light-dark(var(--sky-300), var(--sky-dim));
+
+  --color-glass-bg: light-dark(var(--alpha-light-60), var(--alpha-dark-55));
+  --color-glass-border: light-dark(var(--alpha-white-70), var(--alpha-white-14));
+
+  --color-glow-orange: var(--orange-500);
+  --color-glow-blue: light-dark(var(--blue-500), var(--blue-300));
+  --color-glow-peach: var(--peach-300);
+  --color-glow-sky: var(--sky-300);
+
+  --color-number-from: light-dark(rgb(227 85 2 / 20%), rgb(255 178 132 / 70%));
+  --color-number-to: light-dark(rgb(0 44 224 / 20%), rgb(137 160 255 / 75%));
+  --color-number-glow: light-dark(rgb(137 160 255 / 0%), rgb(137 160 255 / 55%));
+
+  /* ---------- Spacing ---------- */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-20: 20px; /* not a Figma variable */
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+  --spacing-4xl: 64px;
+  --spacing-80: 80px; /* not a Figma variable */
+  --spacing-5xl: 96px;
+  --spacing-6xl: 128px;
+
+  /* ---------- Radius ---------- */
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-full: 999px;
+
+  /* ---------- Responsive: Desktop ---------- */
+  /* hero, hero-s, hero-uk and lead come from text styles, not Figma variables */
+  --type-hero: 136px;
+  --type-hero-s: 112px;
+  --type-hero-uk: 106px;
+  --type-display: 112px;
+  --type-stat: 80px;
+  --type-h1: 72px;
+  --type-h2: 48px;
+  --type-h2-s: 36px;
+  --type-h3: 28px;
+  --type-lead: 24px;
+  --type-body-l: 20px;
+
+  --space-page-x: 96px;
+  --space-section-y: 120px;
+  --space-gap-l: 64px;
+  --space-gap-m: 32px;
+  --size-page-width: 1280px; /* use only as max-width */
+
+  /* ---------- Letter spacing ---------- */
+  /* Styles not listed here have no letter spacing. */
+  --tracking-hero: -0.04em; /* also hero-s and hero-uk */
+  --tracking-display: -0.03em;
+  --tracking-h1: -0.025em;
+  --tracking-h2: -0.02em;
+  --tracking-h3: -0.01em;
+  --tracking-eyebrow: 0.08em;
+  --tracking-tag: 0.04em;
+}
+
+/* ---------- Typography ---------- */
+/* Declared on every [lang] element too, so that the --text-* shorthands pick up
+   the fonts of that language even when it is set on a part of the page. */
+:root,
+[lang] {
+  --font-heading: 'Lexend Deca', system-ui, sans-serif;
+  --font-body: 'Kumbh Sans', system-ui, sans-serif;
+
+  /* Text styles, used as `font: var(--text-h1); letter-spacing: var(--tracking-h1);`.
+     Sizes with a --type-* variable are responsive; the rest are fixed in Figma. */
+  --text-hero: 700 var(--type-hero) / 1 var(--font-heading);
+  --text-hero-s: 700 var(--type-hero-s) / 1 var(--font-heading);
+  --text-hero-uk: 700 var(--type-hero-uk) / 1 var(--font-heading);
+  --text-display: 700 var(--type-display) / 1 var(--font-heading);
+  --text-h1: 700 var(--type-h1) / 1.05 var(--font-heading);
+  --text-h2: 700 var(--type-h2) / 1.1 var(--font-heading);
+  --text-h3: 700 var(--type-h3) / 1.2 var(--font-heading);
+  --text-lead: 300 var(--type-lead) / 1.45 var(--font-body);
+  --text-body-l: 400 var(--type-body-l) / 1.55 var(--font-body);
+  --text-body-m: 400 16px / 1.55 var(--font-body);
+  --text-body-s: 400 14px / 1.5 var(--font-body);
+  --text-eyebrow: 600 13px / 1.4 var(--font-body); /* uppercase */
+  --text-button: 600 16px / 1.2 var(--font-body);
+  --text-tag: 500 13px / 1.2 var(--font-body); /* uppercase */
+}
+
+/* Lexend Deca and Kumbh Sans have no Cyrillic. Must stay after the rule above. */
+:lang(uk) {
+  --font-heading: 'Geologica', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+}
+
+/* ---------- Forced theme ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ---------- Responsive: Mobile ---------- */
+@media (width < 768px) {
+  :root {
+    --type-hero: 52px;
+    --type-hero-s: 52px;
+    --type-hero-uk: 52px;
+    --type-display: 52px;
+    --type-stat: 48px;
+    --type-h1: 40px;
+    --type-h2: 32px;
+    --type-h2-s: 28px;
+    --type-h3: 22px;
+    --type-lead: 22px;
+    --type-body-l: 17px;
+
+    --space-page-x: 20px;
+    --space-section-y: 64px;
+    --space-gap-l: 32px;
+    --space-gap-m: 20px;
+    --size-page-width: 390px;
+  }
+}
