@@ -1,0 +1,187 @@
+/* From Figma: "Projekt Portfolio rok 3", component Historia – początki (335:4441). */
+.art-story {
+  --color-text-primary: light-dark(var(--blue-500), var(--sky-300));
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-56);
+  padding-block: var(--space-section-y);
+  overflow: hidden;
+  background: var(--color-section-peach);
+  color: var(--color-text-on-light);
+
+  header {
+    display: grid;
+    gap: var(--spacing-20);
+
+    .eyebrow {
+      color: light-dark(var(--blue-500), var(--neutral-50));
+    }
+
+    p:last-child {
+      font: var(--text-body-l);
+    }
+  }
+
+  h2 {
+    font: var(--text-display);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-display);
+  }
+
+  h2 span,
+  h3 span {
+    display: block;
+  }
+
+  h3 {
+    font: var(--text-h3);
+    letter-spacing: var(--tracking-h3);
+  }
+
+  h3 span {
+    padding-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+    font: var(--text-h1);
+    letter-spacing: var(--tracking-h1);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 242fr) minmax(0, 242fr);
+    gap: var(--space-gap-m);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  li > div {
+    display: grid;
+    gap: var(--spacing-lg);
+  }
+
+  li > div > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  li:nth-child(1) > div {
+    grid-template-columns: minmax(0, 260fr) minmax(0, 124fr) minmax(0, 124fr);
+
+    .video-tile {
+      grid-row: span 2;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    img:nth-of-type(1) {
+      grid-column: span 2;
+      aspect-ratio: 3 / 4;
+    }
+
+    img:not(:nth-of-type(1)) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* The photo of the painting is above the video. */
+  li:nth-child(2) {
+    padding-top: 120px;
+
+    .video-tile {
+      order: 1;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  li:nth-child(3) {
+    padding-top: var(--spacing-40);
+
+    .video-tile {
+      aspect-ratio: 3 / 4;
+    }
+  }
+}
+
+/* The paint strokes, wider than the section. */
+.art-story-strokes {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -6.6%;
+  width: 133.4%;
+  max-width: none;
+  opacity: 0.9;
+}
+
+/* Between the phone and the desktop the first step is above the two others. */
+@media (768px <= width < 1100px) {
+  .art-story {
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--spacing-3xl);
+    }
+
+    li:nth-child(1) {
+      grid-column: span 2;
+    }
+
+    li:nth-child(n) {
+      padding-top: 0;
+    }
+  }
+
+  .art-story-strokes {
+    top: 25%;
+  }
+}
+
+@media (width < 768px) {
+  .art-story {
+    gap: var(--space-gap-l);
+
+    /* The narrowest phones: the longest word has to fit. */
+    h2 {
+      font-size: min(var(--type-display), 13.4vw);
+    }
+
+    h3 {
+      text-align: center;
+    }
+
+    ol {
+      grid-template-columns: minmax(0, 480px);
+      gap: var(--spacing-3xl);
+      justify-content: center;
+    }
+
+    li:nth-child(n) {
+      padding-top: 0;
+    }
+
+    li:nth-child(1) > div {
+      grid-template-columns: minmax(0, 1fr);
+
+      .video-tile {
+        aspect-ratio: 9 / 16;
+        height: auto;
+      }
+
+      img:nth-of-type(1) {
+        grid-column: auto;
+      }
+    }
+  }
+
+  .art-story-strokes {
+    top: 42%;
+    left: -65%;
+    width: 231%;
+  }
+}

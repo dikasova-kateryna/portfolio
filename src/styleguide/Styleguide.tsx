@@ -16,6 +16,7 @@ import {
 import Buttons from './Buttons.tsx'
 import Cards from './Cards.tsx'
 import Links from './Links.tsx'
+import AboutSections from './AboutSections.tsx'
 import Navigations from './Navigations.tsx'
 import ExperienceSections from './ExperienceSections.tsx'
 import GraphicsSections from './GraphicsSections.tsx'
@@ -304,6 +305,7 @@ export default function Styleguide() {
           <ExperienceSections lang={lang} />
           <ProcessSections lang={lang} />
           <GraphicsSections lang={lang} />
+          <AboutSections lang={lang} />
         </section>
       </main>
     </div>

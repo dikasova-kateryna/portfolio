@@ -1,0 +1,128 @@
+/* From Figma: "Projekt Portfolio rok 3", component O mnie – intro (332:4375). */
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 624fr) minmax(0, 560fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 0 var(--space-gap-l);
+  min-height: 760px;
+  padding-right: 0;
+
+  h1 {
+    font: var(--text-display);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-display);
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, auto);
+    gap: var(--spacing-40);
+    justify-content: start;
+  }
+}
+
+.profile-photo {
+  position: relative;
+  grid-area: 1 / 2 / -1 / 3;
+
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.profile-title,
+.profile-text {
+  display: grid;
+  gap: var(--spacing-28);
+}
+
+.profile-title {
+  grid-area: 2 / 1;
+}
+
+.profile-text {
+  grid-area: 3 / 1;
+  padding-top: var(--spacing-28);
+
+  > p {
+    font: var(--text-body-l);
+  }
+}
+
+/* The photo grows with the window, but the top of the head stays in it. */
+@media (width >= 1280px) {
+  .profile-photo img {
+    object-position: 50% -118px;
+  }
+}
+
+@media (768px <= width < 1280px) {
+  .profile-hero {
+    gap: 0 var(--spacing-40);
+    min-height: max(560px, 59vw);
+
+    .stats {
+      gap: var(--spacing-xl);
+    }
+  }
+}
+
+/* The title is on the photo. */
+@media (width < 768px) {
+  .profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0;
+    min-height: 0;
+    padding: 0 0 var(--spacing-3xl);
+
+    .stats {
+      grid-template-columns: repeat(3, minmax(min-content, 1fr));
+      gap: var(--spacing-md);
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--color-border-default);
+    }
+  }
+
+  .profile-photo {
+    grid-area: 1 / 1;
+    height: 540px;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        var(--alpha-black-0),
+        var(--alpha-black-10) 50%,
+        var(--alpha-black-60) 78%,
+        var(--alpha-black-85)
+      );
+      content: '';
+    }
+  }
+
+  .profile-title {
+    z-index: 1;
+    grid-area: 1 / 1;
+    gap: var(--spacing-sm);
+    align-self: end;
+    padding: 0 var(--space-page-x) var(--spacing-28);
+    color: var(--base-white);
+
+    .eyebrow {
+      color: var(--peach-300);
+    }
+  }
+
+  .profile-text {
+    grid-area: 2 / 1;
+    gap: var(--spacing-2xl);
+    padding: var(--spacing-2xl) var(--space-page-x) 0;
+  }
+}
