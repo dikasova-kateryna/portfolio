@@ -1,0 +1,12 @@
+/* From Figma: "Projekt Portfolio rok 3", component Nagłówek z linią (301:5174). */
+h2.section-heading {
+  margin: 0;
+  font: var(--text-h1);
+  letter-spacing: var(--tracking-h1);
+}
+
+@media (width < 768px) {
+  h2.section-heading {
+    text-align: center;
+  }
+}

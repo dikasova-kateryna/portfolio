@@ -1,0 +1,53 @@
+/* From Figma: "Projekt Portfolio rok 3", component Malowane słowo (199:1605).
+   The pictures are larger than the word and cropped the same way as in Figma.
+   --painted-ink: how much of the width the paint takes.
+   --painted-top: where the small letters start, as a part of the width. */
+.painted-word {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    max-width: none;
+  }
+}
+
+.painted-word-en {
+  aspect-ratio: 487 / 266;
+  --painted-ink: 0.947;
+  --painted-top: 0.155;
+
+  img {
+    top: -18.5%;
+    left: -3.02%;
+    width: 109.43%;
+    height: 138.63%;
+  }
+}
+
+.painted-word-pl {
+  aspect-ratio: 513 / 241;
+  --painted-ink: 0.986;
+  --painted-top: 0.104;
+
+  img {
+    top: -33.1%;
+    left: -3.17%;
+    width: 108.16%;
+    height: 159.69%;
+  }
+}
+
+.painted-word-uk {
+  aspect-ratio: 520 / 140;
+  --painted-ink: 0.986;
+  --painted-top: 0.01;
+
+  img {
+    top: -89.07%;
+    left: -3.64%;
+    width: 106.74%;
+    height: 273.73%;
+  }
+}

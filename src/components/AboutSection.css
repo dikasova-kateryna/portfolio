@@ -1,0 +1,265 @@
+/* From Figma: "Projekt Portfolio rok 3", component O mnie (311:4661). */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 470fr) minmax(0, 562fr);
+  gap: var(--spacing-56);
+  align-items: center;
+  padding-block: var(--space-section-y);
+  overflow: hidden;
+
+  h2 {
+    font: var(--text-display);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-display);
+  }
+
+  h2 span {
+    display: block;
+  }
+}
+
+/* The collage scales with its width; --u is one pixel of the drawing in Figma. */
+.about-collage {
+  container-type: inline-size;
+
+  > div {
+    --u: calc(100cqw / 470);
+
+    position: relative;
+    height: calc(660 * var(--u));
+  }
+
+  img,
+  .about-shape,
+  .about-badge,
+  .about-painted {
+    position: absolute;
+    box-sizing: border-box;
+  }
+}
+
+.about-shape {
+  top: 0;
+  left: calc(100 * var(--u));
+  width: calc(360 * var(--u));
+  height: calc(480 * var(--u));
+  background: var(--color-section-sky);
+}
+
+.about-photo-1 {
+  top: calc(60 * var(--u));
+  left: calc(-50 * var(--u));
+  width: calc(380 * var(--u));
+  height: calc(520 * var(--u));
+  object-fit: cover;
+}
+
+.about-photo-2 {
+  top: calc(377.3 * var(--u));
+  left: calc(229.6 * var(--u));
+  width: calc(220 * var(--u));
+  height: calc(290 * var(--u));
+  border: calc(8 * var(--u)) solid var(--base-white);
+  box-shadow: 0 calc(18 * var(--u)) calc(36 * var(--u)) calc(-6 * var(--u)) var(--alpha-black-25);
+  object-fit: cover;
+  rotate: 4deg;
+}
+
+.about-badge {
+  top: calc(-47.2 * var(--u));
+  left: calc(334 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(150 * var(--u));
+  height: calc(150 * var(--u));
+  border-radius: 50%;
+  background: var(--color-bg-accent);
+  color: var(--base-white);
+  font: var(--text-button);
+  font-size: calc(16 * var(--u));
+  letter-spacing: var(--tracking-eyebrow);
+  text-align: center;
+  white-space: nowrap;
+  rotate: -12deg;
+
+  span {
+    display: block;
+  }
+}
+
+.about-painted {
+  top: calc(513.6 * var(--u));
+  left: calc(-48.4 * var(--u));
+  width: calc(267.9 * var(--u));
+  height: calc(146.3 * var(--u));
+  rotate: 6deg;
+
+  .painted-word:not(.painted-word-en) {
+    width: 106%;
+  }
+
+  .painted-word img {
+    position: absolute;
+  }
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-28);
+  align-items: flex-start;
+}
+
+.about-description {
+  font: var(--text-body-l);
+}
+
+.about-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg) var(--spacing-40);
+
+  li {
+    display: grid;
+    gap: var(--spacing-xs);
+  }
+
+  strong {
+    color: var(--color-text-primary);
+    font: var(--text-stat);
+    letter-spacing: var(--tracking-stat);
+  }
+
+  span {
+    color: var(--color-text-muted);
+    font: var(--text-body-s);
+  }
+}
+
+/* The steps are joined with lines that fill the free space. */
+.about-steps {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+  width: 100%;
+  font: var(--text-button);
+  letter-spacing: var(--tracking-steps);
+
+  li {
+    display: flex;
+    gap: inherit;
+    align-items: center;
+  }
+
+  li:not(:first-child) {
+    flex: 1 0 auto;
+
+    &::before {
+      flex: 1;
+      height: 1px;
+      min-width: var(--spacing-sm);
+      background: var(--color-border-strong);
+      content: '';
+    }
+  }
+}
+
+.about-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap-m);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.about-signature {
+  position: relative;
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 300 / 103;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    top: -57.25%;
+    left: -3.89%;
+    width: 110.53%;
+    max-width: none;
+    height: 223.22%;
+  }
+}
+
+@media (width < 1200px) {
+  .about-steps {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (width < 768px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-gap-l);
+  }
+
+  .about-collage {
+    width: 100%;
+    max-width: 470px;
+    margin-inline: auto;
+
+    > div {
+      --u: calc(100cqw / 350);
+
+      height: calc(470 * var(--u));
+    }
+  }
+
+  .about-shape {
+    top: calc(10 * var(--u));
+    width: calc(230 * var(--u));
+    height: calc(320 * var(--u));
+  }
+
+  .about-photo-1 {
+    top: calc(44 * var(--u));
+    left: calc(16 * var(--u));
+    width: calc(240 * var(--u));
+    height: calc(330 * var(--u));
+  }
+
+  .about-photo-2 {
+    top: calc(254.7 * var(--u));
+    left: calc(189.4 * var(--u));
+    width: calc(140 * var(--u));
+    height: calc(184 * var(--u));
+    border-width: calc(6 * var(--u));
+  }
+
+  .about-badge {
+    top: calc(-10.3 * var(--u));
+    left: calc(262.4 * var(--u));
+    width: calc(90 * var(--u));
+    height: calc(90 * var(--u));
+    font-size: calc(9.6 * var(--u));
+  }
+
+  .about-painted {
+    top: calc(358.6 * var(--u));
+    left: calc(4.7 * var(--u));
+    width: calc(170 * var(--u));
+    height: calc(92.9 * var(--u));
+  }
+
+  .about-stats {
+    flex-direction: column;
+    gap: var(--space-gap-m);
+  }
+
+  .about-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: var(--spacing-lg);
+  }
+}

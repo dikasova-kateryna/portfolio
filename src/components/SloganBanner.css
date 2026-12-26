@@ -1,0 +1,80 @@
+/* From Figma: "Projekt Portfolio rok 3", component Pasek haseł (301:5181). */
+.slogan {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: var(--spacing-4xl);
+  align-items: center;
+  padding-block: var(--spacing-5xl);
+  overflow: hidden;
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-color);
+
+  /* The paint strokes: a mirrored picture, wider than the section. */
+  img {
+    position: absolute;
+    z-index: -1;
+    top: -40px;
+    left: -26.7%;
+    width: 133.4%;
+    max-width: none;
+    aspect-ratio: 1707 / 581;
+    scale: -1 1;
+    opacity: 0.9;
+  }
+
+  p {
+    font: var(--text-display);
+    line-height: 0.92;
+    letter-spacing: var(--tracking-display);
+  }
+
+  span {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-10);
+    align-items: flex-start;
+  }
+
+  li {
+    padding: 0.643em 1.143em;
+    border-radius: var(--radius-full);
+    background: var(--base-white);
+    box-shadow: 0 10px 24px var(--alpha-navy-25);
+    color: var(--blue-500);
+    font: var(--text-pill);
+    white-space: nowrap;
+  }
+}
+
+@media (width < 768px) {
+  .slogan {
+    flex-direction: column;
+    gap: var(--space-gap-l);
+    align-items: flex-start;
+    padding-block: var(--space-section-y);
+
+    img {
+      top: -24px;
+      left: -8.8%;
+      width: 131.3%;
+    }
+
+    /* The narrowest phones: the longest word has to fit. */
+    p {
+      font-size: min(var(--type-display), 13.4vw);
+    }
+
+    ul {
+      gap: var(--spacing-6);
+    }
+
+    li {
+      padding: 0.5em 1.143em;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+/* From Figma: "Projekt Portfolio rok 3", component Stopka (137:765). */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg) var(--spacing-xl);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--spacing-40);
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-subtle);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md) var(--spacing-xl);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    font: var(--text-body-s);
+  }
+}
+
+@media (width < 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: var(--spacing-xl);
+
+    ul {
+      gap: var(--spacing-lg) var(--spacing-md);
+    }
+  }
+}

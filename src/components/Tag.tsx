@@ -1,8 +1,8 @@
 import type { ComponentPropsWithRef } from 'react'
 import './Tag.css'
 
-/** default: tools on cards; active: the selected filter; primary: a category; accent: a highlight, such as "New". */
-export type TagVariant = 'default' | 'active' | 'primary' | 'accent'
+/** default: tools on cards; active: the selected filter; primary: a category; accent: a highlight, such as "New"; glass: on colored sections (Etykieta in Figma). */
+export type TagVariant = 'default' | 'active' | 'primary' | 'accent' | 'glass'
 
 type LabelProps = ComponentPropsWithRef<'span'> & {
   variant?: TagVariant

@@ -19,6 +19,11 @@ export const cvFiles: Record<Lang, string> = {
   uk: '/cv/cv-ua.pdf',
 }
 
+export const socialLinks = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/kateryna-dikasova/' },
+  { name: 'Behance', href: 'https://www.behance.net/DIKASOVA_Kateryna' },
+]
+
 type Labels = Record<
   PageId | 'cv' | 'menu' | 'open' | 'close' | 'language' | 'darkTheme' | 'newTab',
   string

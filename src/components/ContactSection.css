@@ -1,0 +1,118 @@
+/* From Figma: "Projekt Portfolio rok 3", component Kontakt (137:733).
+   Figma has no states for the email and the portfolio; hover and focus are ours. */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  align-items: flex-start;
+  padding-block: var(--spacing-6xl);
+
+  h2 {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  :is(.contact-email, .contact-portfolio):focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}
+
+.contact-email {
+  color: var(--color-text-primary);
+  font: var(--text-lead);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline from-font;
+    text-underline-position: from-font;
+  }
+}
+
+.contact-files {
+  display: flex;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.contact-portfolio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 260px;
+  padding: var(--spacing-40);
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-color);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  span {
+    font: var(--text-body-m);
+  }
+
+  strong {
+    font: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+}
+
+.contact-cvs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 240px;
+
+  .btn {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  /* Without the portfolio the CVs take its place. */
+  &:only-child {
+    flex-direction: row;
+    width: 100%;
+  }
+}
+
+.contact-links {
+  display: flex;
+  gap: var(--spacing-2xl);
+}
+
+@media (width < 768px) {
+  .contact {
+    gap: var(--space-gap-m);
+    padding-block: var(--space-section-y);
+
+    /* "Porozmawiajmy" is wider than a phone. */
+    &:lang(pl) h2 {
+      font-size: min(var(--type-display), 11.7vw);
+    }
+  }
+
+  .contact-files {
+    flex-direction: column;
+  }
+
+  .contact-portfolio {
+    flex: none;
+    min-height: 220px;
+    padding: var(--spacing-xl);
+  }
+
+  .contact-cvs,
+  .contact-cvs:only-child {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contact-links {
+    gap: var(--space-gap-m);
+  }
+}

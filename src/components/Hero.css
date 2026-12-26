@@ -1,0 +1,166 @@
+/* From Figma: "Projekt Portfolio rok 3", component Hero główny (199:1682).
+   The language and theme switches are in the menu, not here. */
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  /* The painted word looks equally wide in every language, and its letters start
+     at the same distance under the baseline of the slogan. */
+  --word-width: min(461px, 36vw);
+  --word-offset: calc(0.117 * var(--word-width));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  align-items: center;
+  justify-content: center;
+  min-height: 760px;
+  padding-block: var(--spacing-5xl);
+  overflow: hidden;
+  text-align: center;
+
+  /* Two blurred lights. */
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    content: '';
+  }
+
+  &::before {
+    top: 350px;
+    left: 26.6%;
+    width: 440px;
+    height: 440px;
+    background: var(--color-glow-orange);
+    filter: blur(80px);
+    opacity: 0.26;
+  }
+
+  &::after {
+    top: 560px;
+    left: 81.25%;
+    width: 170px;
+    height: 170px;
+    background: var(--color-glow-blue);
+    filter: blur(50px);
+    opacity: 0.3;
+  }
+
+  h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font: var(--text-hero);
+    letter-spacing: var(--tracking-hero);
+    white-space: nowrap;
+  }
+
+  .painted-word {
+    --box-width: calc(var(--word-width) / var(--painted-ink));
+
+    width: var(--box-width);
+    /* 0.15em is the space between the baseline and the bottom of the line. */
+    margin-top: calc(var(--word-offset) - 0.15em - var(--painted-top) * var(--box-width));
+  }
+
+  .eyebrow {
+    color: var(--color-text-muted);
+  }
+}
+
+.hero-pl h1 {
+  font: var(--text-hero-s);
+}
+
+.hero-uk h1 {
+  font: var(--text-hero-uk);
+}
+
+.hero-who {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.hero-name {
+  font: var(--text-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  justify-content: center;
+
+  /* The same size in every language, whatever the length of the text. */
+  .btn {
+    justify-content: center;
+    width: 300px;
+    padding-inline: var(--spacing-sm);
+    white-space: nowrap;
+  }
+}
+
+/* The word appears from left to right with a soft edge, once, when the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .painted-word {
+    mask: linear-gradient(90deg, var(--base-white) 46%, transparent 54%) 0 0 / 220% 100%
+      no-repeat;
+    animation: hero-paint 1.8s cubic-bezier(0.65, 0.05, 0.35, 1) 0.3s backwards;
+  }
+}
+
+@keyframes hero-paint {
+  from {
+    mask-position: 100% 0;
+  }
+}
+
+@media (width < 768px) {
+  .hero {
+    --word-width: 227px;
+    --word-offset: calc(0.014 * var(--word-width));
+
+    min-height: 0;
+    padding-block: var(--space-section-y);
+
+    &::before {
+      top: 200px;
+      left: 45.8%;
+      width: 248px;
+      height: 248px;
+      filter: blur(45px);
+    }
+
+    &::after {
+      top: 397px;
+      left: 119.4%;
+    }
+
+    /* The narrowest phones need smaller text to keep it in one line. */
+    h1 {
+      font: var(--text-h1);
+      font-size: min(var(--type-h1), 10.25vw);
+      line-height: 1;
+      letter-spacing: var(--tracking-hero);
+    }
+  }
+
+  .hero-uk h1 {
+    font-size: min(var(--type-h1), 9.7vw);
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 100%;
+    max-width: var(--size-page-width);
+
+    .btn {
+      width: 100%;
+    }
+  }
+}

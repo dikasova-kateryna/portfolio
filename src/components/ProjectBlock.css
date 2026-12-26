@@ -1,0 +1,142 @@
+/* From Figma: "Projekt Portfolio rok 3", component Projekt UI (309:4573). */
+.project {
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text-on-light);
+
+  h3 {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* The role and the team in the first row, the year in the second. */
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: var(--spacing-lg) var(--spacing-2xl);
+    padding-top: var(--spacing-sm);
+  }
+
+  dl > div {
+    display: grid;
+    gap: var(--spacing-2);
+  }
+
+  dt {
+    font: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  dd {
+    font: var(--text-body-m);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+}
+
+.project-side {
+  background: var(--color-section-sky);
+}
+
+.project-below {
+  background: var(--color-section-peach);
+}
+
+.project-inner {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: var(--size-page-width);
+  margin-inline: auto;
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.project-description {
+  font: var(--text-body-l);
+}
+
+/* The name of the project again, huge and partly outside the block. */
+.project-watermark {
+  position: absolute;
+  z-index: -1;
+  color: var(--alpha-white-22);
+  font: var(--text-watermark);
+  letter-spacing: var(--tracking-watermark);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.project-side .project-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 504fr) minmax(0, 672fr);
+  align-items: center;
+  padding: var(--spacing-40) var(--spacing-sm) var(--spacing-40) var(--space-page-x);
+  min-height: 760px;
+}
+
+.project-side .project-watermark {
+  top: calc(100% - 0.8em);
+  left: -0.1em;
+}
+
+.project-below {
+  .project-content {
+    padding: var(--spacing-5xl) var(--space-page-x) var(--spacing-40);
+  }
+
+  .project-watermark {
+    top: var(--spacing-40);
+    left: 39%;
+  }
+}
+
+@media (width < 768px) {
+  .project-inner {
+    max-width: none;
+  }
+
+  .project dl {
+    gap: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .project-side .project-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-40);
+    padding: var(--spacing-40) var(--space-page-x) var(--spacing-72);
+  }
+
+  .project-side .project-watermark {
+    top: auto;
+    right: 0;
+    bottom: var(--spacing-sm);
+    left: auto;
+  }
+
+  .project-below .project-inner {
+    padding-bottom: var(--spacing-72);
+  }
+
+  .project-below .project-content {
+    padding-top: var(--space-section-y);
+  }
+
+  .project-below .project-watermark {
+    top: auto;
+    bottom: var(--spacing-sm);
+    left: 45%;
+  }
+}

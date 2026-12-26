@@ -6,7 +6,7 @@
   color: var(--color-text-default);
   text-decoration: none;
 
-  &:is(:hover, [data-state='hover']) {
+  &:is(:any-link:hover, [data-state='hover']) {
     border-color: var(--color-border-primary);
     color: var(--color-text-primary);
   }
@@ -35,6 +35,11 @@
     text-decoration: underline from-font;
     text-underline-position: from-font;
   }
+}
+
+.link-small {
+  font: var(--text-body-s);
+  white-space: nowrap;
 }
 
 .link-text {

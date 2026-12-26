@@ -33,6 +33,30 @@
   background: var(--color-bg-accent-subtle);
 }
 
+/* From Figma: component Etykieta (211:2864), without its icon. */
+.tag-glass {
+  position: relative;
+  padding: var(--spacing-6) var(--spacing-14);
+  background: var(--color-glass-bg);
+  font: var(--text-button);
+  letter-spacing: normal;
+  text-transform: none;
+  backdrop-filter: blur(8px);
+
+  /* A gradient border: the mask leaves only the edge. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    padding: 0.75px;
+    border-radius: inherit;
+    background: linear-gradient(to right, var(--orange-500), var(--blue-500));
+    mask:
+      linear-gradient(var(--base-white) 0 0) content-box exclude,
+      linear-gradient(var(--base-white) 0 0);
+    content: '';
+  }
+}
+
 .tag-filter {
   cursor: pointer;
 
