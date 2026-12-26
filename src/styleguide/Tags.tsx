@@ -1,0 +1,84 @@
+import { useState } from 'react'
+import Tag from '../components/Tag.tsx'
+import type { TagVariant } from '../components/Tag.tsx'
+
+const copy = {
+  en: {
+    title: 'Tag',
+    filters: 'Filters (click to select)',
+    states: 'Filter states',
+    examples: {
+      default: ['Figma', 'Tools on cards.'],
+      active: ['Figma', 'The selected filter.'],
+      primary: ['UX/UI', 'Category.'],
+      accent: ['New', 'Highlight.'],
+    },
+    options: ['All', 'Graphics', 'AI'],
+  },
+  uk: {
+    title: 'Тег',
+    filters: 'Фільтри (натисни, щоб вибрати)',
+    states: 'Стани фільтра',
+    examples: {
+      default: ['Figma', 'Інструменти в картках.'],
+      active: ['Figma', 'Вибраний фільтр.'],
+      primary: ['UX/UI', 'Категорія.'],
+      accent: ['Нове', 'Акцент.'],
+    },
+    options: ['Усе', 'Графіка', 'AI'],
+  },
+}
+
+const variants: TagVariant[] = ['default', 'active', 'primary', 'accent']
+const states = ['default', 'hover', 'focus'] as const
+
+export default function Tags({ lang }: { lang: 'en' | 'uk' }) {
+  const t = copy[lang]
+  const [filter, setFilter] = useState(0)
+
+  return (
+    <>
+      <h3>{t.title}</h3>
+      <div className="sg-component">
+        <ul className="sg-states">
+          {variants.map((variant) => (
+            <li key={variant}>
+              <span>{variant}</span>
+              <Tag variant={variant}>{t.examples[variant][0]}</Tag>
+              <p>
+                <small>{t.examples[variant][1]}</small>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="sg-component">
+        <p>{t.states}</p>
+        <ul className="sg-states">
+          {states.map((state) => (
+            <li key={state}>
+              <span>{state}</span>
+              <Tag selected={false} data-state={state}>
+                Figma
+              </Tag>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="sg-component">
+        <p>{t.filters}</p>
+        <div className="sg-filters" role="group" aria-label={t.title}>
+          {t.options.map((option, index) => (
+            <Tag
+              key={option}
+              selected={index === filter}
+              onClick={() => setFilter(index)}
+            >
+              {option}
+            </Tag>
+          ))}
+        </div>
+      </div>
+    </>
+  )
+}

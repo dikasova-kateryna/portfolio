@@ -1,0 +1,38 @@
+import type { ComponentPropsWithRef } from 'react'
+import './Tag.css'
+
+/** default: tools on cards; active: the selected filter; primary: a category; accent: a highlight, such as "New". */
+export type TagVariant = 'default' | 'active' | 'primary' | 'accent'
+
+type LabelProps = ComponentPropsWithRef<'span'> & {
+  variant?: TagVariant
+  selected?: undefined
+}
+type FilterProps = ComponentPropsWithRef<'button'> & {
+  variant?: undefined
+  /** Makes the tag a filter: a button that is on or off. */
+  selected: boolean
+}
+
+export type TagProps = LabelProps | FilterProps
+
+export default function Tag(props: TagProps) {
+  if (props.selected === undefined) {
+    const { variant = 'default', selected: _, className, ...rest } = props
+    return <span {...rest} className={classes(variant, className)} />
+  }
+
+  const { variant: _, selected, className, ...rest } = props
+  return (
+    <button
+      type="button"
+      {...rest}
+      aria-pressed={selected}
+      className={classes(selected ? 'active' : 'default', 'tag-filter', className)}
+    />
+  )
+}
+
+function classes(variant: TagVariant, ...others: (string | undefined)[]) {
+  return ['tag', `tag-${variant}`, ...others].filter(Boolean).join(' ')
+}
