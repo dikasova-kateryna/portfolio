@@ -39,6 +39,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: var(--spacing-xl);
   justify-content: space-between;
   box-sizing: border-box;
   min-height: 260px;
@@ -72,17 +73,18 @@
     flex: 1;
     justify-content: space-between;
   }
-
-  /* Without the portfolio the CVs take its place. */
-  &:only-child {
-    flex-direction: row;
-    width: 100%;
-  }
 }
 
 .contact-links {
   display: flex;
   gap: var(--spacing-2xl);
+}
+
+/* The button is narrow here, so the title is smaller to stay in two lines. */
+@media (768px <= width < 1024px) {
+  .contact-portfolio strong {
+    font-size: var(--type-h2-s);
+  }
 }
 
 @media (width < 768px) {
@@ -106,9 +108,7 @@
     padding: var(--spacing-xl);
   }
 
-  .contact-cvs,
-  .contact-cvs:only-child {
-    flex-direction: column;
+  .contact-cvs {
     width: 100%;
   }
 

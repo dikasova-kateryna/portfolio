@@ -31,6 +31,7 @@ Strona portfolio w React + TypeScript + Vite, budowana krok po kroku z projektu 
 - `src/styles/tokens.css`: tokeny z Figmy, motyw jasny i ciemny, wartości mobilne poniżej 768px.
 - `src/styleguide/`: strona `/styleguide`. Listę tokenów czyta z `tokens.css`; token z nowym prefiksem trzeba dopisać w `tokens.ts`.
 - `public/cv/`: CV w trzech językach. Adresy są w `cvFiles` w `src/components/navigationItems.ts`.
+- Duży niebieski przycisk w kontakcie: adres to `portfolioHref` w `navigationItems.ts`. Dopóki nie ma PDF, prowadzi na Behance i ma tymczasowe teksty z `portfolioOnBehance`; po wpisaniu adresu pliku `.pdf` wrócą teksty z Figmy.
 - `src/Page.tsx`: wybiera stronę na podstawie adresu.
 - `src/pages/`: strony. Teksty EN, PL i UA są w `homeContent.ts` i `experienceContent.ts`, wybór języka i motywu w `usePreferences.ts`, a tytuł strony i przewijanie do kotwicy (np. `#birdies`) w `usePageStart.ts`.
 - Filmy Birdies: kolejność jak w Figmie, lista w `birdiesVideos` w `src/pages/experienceImages.ts`.

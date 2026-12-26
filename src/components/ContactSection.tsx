@@ -1,7 +1,13 @@
 import Button from './Button.tsx'
 import type { Lang } from './LanguageSwitch.tsx'
 import Link from './Link.tsx'
-import { cvFiles, navigationLabels, socialLinks } from './navigationItems.ts'
+import {
+  cvFiles,
+  navigationLabels,
+  portfolioHref,
+  portfolioOnBehance,
+  socialLinks,
+} from './navigationItems.ts'
 import './Section.css'
 import './ContactSection.css'
 
@@ -17,15 +23,18 @@ export type ContactSectionProps = {
   lang: Lang
   eyebrow: string
   title: string
+  /** The texts of the portfolio button when it leads to the PDF. */
   portfolioNote: string
   portfolioLabel: string
-  /** The PDF with all projects. Without it the block is hidden. */
-  portfolioHref?: string
 }
 
 /** At the bottom of every page; the menu leads here with #kontakt. */
 export default function ContactSection(props: ContactSectionProps) {
   const t = navigationLabels[props.lang]
+  const isPdf = portfolioHref.endsWith('.pdf')
+  const portfolio = isPdf
+    ? { note: props.portfolioNote, label: props.portfolioLabel }
+    : portfolioOnBehance[props.lang]
 
   return (
     <section className="section contact" id="kontakt" lang={props.lang}>
@@ -35,12 +44,20 @@ export default function ContactSection(props: ContactSectionProps) {
         {email}
       </a>
       <div className="contact-files">
-        {props.portfolioHref !== undefined && (
-          <a className="contact-portfolio" href={props.portfolioHref} download>
-            <span>{props.portfolioNote}</span>
-            <strong>{props.portfolioLabel}</strong>
-          </a>
-        )}
+        <a
+          className="contact-portfolio"
+          href={portfolioHref}
+          {...(isPdf
+            ? { download: true }
+            : {
+                target: '_blank',
+                rel: 'noreferrer',
+                'aria-label': `${portfolio.label}, ${t.newTab}`,
+              })}
+        >
+          <span>{portfolio.note}</span>
+          <strong>{portfolio.label}</strong>
+        </a>
         <div className="contact-cvs">
           {cvs.map(([lang, label]) => (
             <Button
