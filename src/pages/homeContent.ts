@@ -20,7 +20,7 @@ type HomeContent = {
   aiContent: Work
   stillLife: Work
   about: Omit<AboutSectionProps, 'lang' | 'href'>
-  contact: Omit<ContactSectionProps, 'lang' | 'portfolioHref'>
+  contact: Omit<ContactSectionProps, 'lang'>
 }
 
 export const behance = {
