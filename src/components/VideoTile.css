@@ -49,6 +49,10 @@
   }
 }
 
+.video-tile:not(:has(figcaption))::after {
+  display: none;
+}
+
 /* Leaves room for the controls. */
 .video-tile-still {
   padding-bottom: var(--spacing-72);

@@ -30,10 +30,11 @@ export const behance = {
     'https://www.behance.net/gallery/253131897/Photography-Studies-Visual-Storytelling',
 }
 
-/** Works shown on other pages of the site. The experience page needs id="birdies". */
+/** Works shown on other pages of the site. The experience page needs
+    id="birdies", the graphics page id="posters". */
 export const workPages = {
   birdies: '/doswiadczenie#birdies',
-  chasingWaves: '/grafika-i-ai',
+  chasingWaves: '/grafika-i-ai#posters',
 }
 
 /** The texts of the home page, from the EN, PL and UA screens in Figma. */

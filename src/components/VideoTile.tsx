@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import './VideoTile.css'
 
 export type VideoTileProps = {
-  title: string
+  /** Without a title, for small videos, the badge is the name. */
+  title?: string
   /** The word on the badge, such as "Video". */
   label: string
   src: string
@@ -62,8 +63,10 @@ export default function VideoTile({
         }
       />
       {near && !still && <img src={poster} alt="" hidden={!black} />}
-      <span className="video-tile-label">{label}</span>
-      <figcaption id={titleId}>{title}</figcaption>
+      <span className="video-tile-label" id={title === undefined ? titleId : undefined}>
+        {label}
+      </span>
+      {title !== undefined && <figcaption id={titleId}>{title}</figcaption>}
     </figure>
   )
 }

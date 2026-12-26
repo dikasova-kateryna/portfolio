@@ -1,0 +1,20 @@
+/* From Figma: "Projekt Portfolio rok 3", frames Grafika i AI (160:1388) and
+   Grafika i AI – Mobile (406:6284). Only the space between the components is set here. */
+.graphics-overview {
+  display: grid;
+  gap: var(--spacing-40);
+  padding-block: var(--spacing-5xl) var(--spacing-4xl);
+}
+
+.graphics-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+@media (width < 768px) {
+  .graphics-overview {
+    gap: var(--spacing-3xl);
+    padding-block: var(--space-section-y);
+  }
+}

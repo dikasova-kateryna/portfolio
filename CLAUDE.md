@@ -33,9 +33,10 @@ Strona portfolio w React + TypeScript + Vite, budowana krok po kroku z projektu 
 - `public/cv/`: CV w trzech językach. Adresy są w `cvFiles` w `src/components/navigationItems.ts`.
 - Duży niebieski przycisk w kontakcie: adres to `portfolioHref` w `navigationItems.ts`. Dopóki nie ma PDF, prowadzi na Behance i ma tymczasowe teksty z `portfolioOnBehance`; po wpisaniu adresu pliku `.pdf` wrócą teksty z Figmy.
 - `src/Page.tsx`: wybiera stronę na podstawie adresu.
-- `src/pages/`: strony. Teksty EN, PL i UA są w `homeContent.ts`, `experienceContent.ts` i `processContent.ts`, wybór języka i motywu w `usePreferences.ts`, a tytuł strony i przewijanie do kotwicy (np. `#birdies`) w `usePageStart.ts`.
+- `src/pages/`: strony. Teksty EN, PL i UA są w `homeContent.ts`, `experienceContent.ts`, `processContent.ts` i `graphicsContent.ts`, wybór języka i motywu w `usePreferences.ts`, a tytuł strony i przewijanie do kotwicy (np. `#birdies`) w `usePageStart.ts`.
 - Filmy Birdies: kolejność jak w Figmie, lista w `birdiesVideos` w `src/pages/experienceImages.ts`.
-- `src/assets/home/`, `src/assets/experience/`, `src/assets/process/`: zdjęcia stron, zmniejszone i zapisane jako WebP bez metadanych.
+- Kolekcje na stronie Grafika i AI: lista zdjęć, filtrów i linków w `src/pages/graphicsImages.ts`, w tej samej kolejności co teksty. Kafelek Chasing Waves ze strony głównej prowadzi do `#posters`.
+- `src/assets/home/`, `src/assets/experience/`, `src/assets/process/`, `src/assets/graphics/`: zdjęcia stron, zmniejszone i zapisane jako WebP bez metadanych.
 
 ## Komendy
 
