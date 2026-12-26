@@ -7,6 +7,8 @@ const Page = lazy(() => {
       return import('./styleguide/Styleguide.tsx')
     case '/doswiadczenie':
       return import('./pages/Experience.tsx')
+    case '/moj-proces':
+      return import('./pages/Process.tsx')
     default:
       return import('./pages/Home.tsx')
   }

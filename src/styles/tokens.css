@@ -54,6 +54,11 @@
   --alpha-black-92: rgb(0 0 0 / 92%);
   --alpha-navy-25: rgb(0 13 77 / 25%);
   --alpha-navy-10: rgb(0 26 128 / 10%);
+  --alpha-white-45: rgb(255 255 255 / 45%);
+  --alpha-ink-8: rgb(41 41 41 / 8%);
+  --alpha-blue-14: rgb(0 44 224 / 14%);
+  --alpha-blue-35: rgb(0 44 224 / 35%);
+  --alpha-orange-35: rgb(227 85 2 / 35%);
 
   /* ---------- Semantic colors: light-dark(Light, Dark) ---------- */
   --color-bg-default: light-dark(var(--neutral-50), var(--neutral-950));
@@ -99,6 +104,12 @@
   --color-device-metal-to: #8c8c94;
   --color-device-notch: #73737a;
 
+  /* The shiny circles and bars on the process page; not Figma variables */
+  --color-shine-blue-from: #5473ff;
+  --color-shine-blue-to: #0021bf;
+  --color-shine-orange-from: #ff994d;
+  --color-shine-orange-to: #d94d00;
+
   --color-number-from: light-dark(rgb(227 85 2 / 20%), rgb(255 178 132 / 70%));
   --color-number-to: light-dark(rgb(0 44 224 / 20%), rgb(137 160 255 / 75%));
   --color-number-glow: light-dark(rgb(137 160 255 / 0%), rgb(137 160 255 / 55%));
@@ -135,7 +146,7 @@
   --radius-full: 999px;
 
   /* ---------- Responsive: Desktop ---------- */
-  /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement and note come from the design, not Figma variables */
+  /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement, note, stage, stat-l, compare and loop come from the design, not Figma variables */
   --type-hero: 136px;
   --type-hero-s: 112px;
   --type-hero-uk: 106px;
@@ -152,6 +163,11 @@
   --type-body-l: 20px;
   --type-pill: 28px;
   --type-watermark: 300px;
+  --type-stage: 200px;
+  --type-stat-l: 80px;
+  --type-compare: 88px;
+  --type-loop-number: 72px;
+  --type-loop: 28px;
 
   --space-page-x: 96px;
   --space-section-y: 120px;
@@ -197,6 +213,11 @@
   --text-stat: 700 var(--type-stat) / 1 var(--font-heading);
   --text-pill: 700 var(--type-pill) / 1.2 var(--font-heading); /* not a Figma style */
   --text-watermark: 700 var(--type-watermark) / 1 var(--font-heading); /* not a Figma style */
+  --text-stage: 700 var(--type-stage) / 0.85 var(--font-heading); /* not a Figma style */
+  --text-stat-l: 700 var(--type-stat-l) / 1 var(--font-heading); /* not a Figma style */
+  --text-compare: 700 var(--type-compare) / 1 var(--font-heading); /* not a Figma style */
+  --text-loop-number: 700 var(--type-loop-number) / 1.05 var(--font-heading); /* not a Figma style */
+  --text-loop: 700 var(--type-loop) / 1.2 var(--font-heading); /* not a Figma style */
   --text-menu: 700 34px / 1.1 var(--font-heading); /* open mobile menu; not a Figma style */
   --text-lead: 300 var(--type-lead) / 1.45 var(--font-body);
   --text-note: 400 var(--type-note) / 1.55 var(--font-body); /* not a Figma style */
@@ -239,6 +260,10 @@
     --type-body-l: 17px;
     --type-pill: 14px;
     --type-watermark: 90px;
+    --type-stage: 52px;
+    --type-compare: min(88px, 18.5vw);
+    --type-loop-number: 30px;
+    --type-loop: min(13px, 3.6vw);
 
     --space-page-x: 20px;
     --space-section-y: 64px;
@@ -261,6 +286,11 @@
     --type-pill: 2.19vw;
     --type-statement: min(30px, 3.25vw);
     --type-watermark: 23.4vw;
+    --type-stage: 15.625vw;
+    --type-stat-l: 6.25vw;
+    --type-compare: 6.875vw;
+    --type-loop-number: 5.625vw;
+    --type-loop: 2.19vw;
 
     --space-page-x: 7.5vw;
   }

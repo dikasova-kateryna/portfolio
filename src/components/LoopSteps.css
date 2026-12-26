@@ -1,0 +1,144 @@
+/* From Figma: "Projekt Portfolio rok 3", frame Moja pętla AI (321:4384)
+   and component Krok pętli (342:4365). */
+.loop {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-56);
+  color: var(--color-text-on-light);
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    font: var(--text-h3);
+    letter-spacing: var(--tracking-h3);
+  }
+
+  p {
+    font: var(--text-body-l);
+  }
+
+  ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex: 0 1 236px;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: 50%;
+    background: var(--color-glass-bg);
+    box-shadow: 0 16px 40px var(--alpha-navy-10);
+    color: var(--color-text-default);
+    backdrop-filter: blur(14px);
+  }
+
+  li + li {
+    margin-left: calc(-1 * var(--spacing-xl));
+  }
+
+  span {
+    color: var(--color-text-primary);
+    font: var(--text-loop-number);
+    letter-spacing: var(--tracking-h1);
+  }
+
+  strong {
+    font: var(--text-loop);
+    letter-spacing: var(--tracking-h3);
+  }
+
+  /* The steps in the middle are blue, orange and blue. */
+  li:not(:first-child, :last-child) {
+    border: 0;
+    background: linear-gradient(
+      135deg,
+      var(--color-shine-blue-from),
+      var(--color-shine-blue-to)
+    );
+    box-shadow:
+      0 18px 40px var(--alpha-blue-35),
+      inset 0 4px 12px var(--alpha-white-45);
+    color: var(--color-text-on-color);
+    backdrop-filter: none;
+
+    span {
+      color: inherit;
+    }
+  }
+
+  /* The darker color starts earlier than in Figma, under the white text. */
+  li:nth-child(3):not(:last-child) {
+    background: linear-gradient(
+      135deg,
+      var(--color-shine-orange-from),
+      var(--color-shine-orange-to) 70%
+    );
+    box-shadow:
+      0 18px 40px var(--alpha-orange-35),
+      inset 0 4px 12px var(--alpha-white-45);
+  }
+}
+
+.loop-line {
+  position: relative;
+
+  /* Wider than the window, as in Figma. */
+  > img {
+    position: absolute;
+    z-index: -1;
+    top: max(-92px, -7.2vw);
+    left: 60%;
+    width: 133.4vw;
+    max-width: none;
+    height: min(420px, 32.8vw);
+    translate: -50% 0;
+  }
+}
+
+@media (width < 768px) {
+  .loop {
+    gap: var(--spacing-2xl);
+
+    ol {
+      flex-wrap: wrap;
+      gap: var(--spacing-md) var(--spacing-sm);
+      justify-content: center;
+    }
+
+    li {
+      flex: none;
+      width: min(104px, (100% - 2 * var(--spacing-sm)) / 3);
+    }
+
+    li + li {
+      margin-left: 0;
+    }
+
+    /* Darker than in Figma, so that the small white text can be read. */
+    li:nth-child(3):not(:last-child) {
+      background: linear-gradient(
+        135deg,
+        var(--color-shine-orange-from),
+        var(--orange-600) 45%
+      );
+    }
+  }
+
+  .loop-line > img {
+    top: -15.1vw;
+  }
+}

@@ -34,6 +34,12 @@
     overflow-wrap: anywhere;
   }
 
+  p {
+    margin: 0;
+    color: var(--color-text-on-light);
+    font: var(--text-body-s);
+  }
+
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -44,6 +50,19 @@
   }
 }
 
+.process-steps-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.process-steps-detailed {
+  gap: var(--spacing-20);
+
+  > li {
+    border-top: 2px solid var(--color-text-on-light);
+  }
+}
+
 @media (width < 1024px) {
   .process-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -51,8 +70,28 @@
   }
 }
 
+@media (width < 1280px) {
+  .process-steps-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
 /* The longest names fit in half of a phone, and break in the narrowest windows. */
 @media (width < 768px) {
+  .process-steps-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    strong {
+      font-size: min(var(--type-h3), 5.4vw);
+    }
+  }
+
+  .process-steps-detailed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-20);
+  }
+
   .process-steps .tag {
     padding-inline: var(--spacing-10);
     white-space: normal;

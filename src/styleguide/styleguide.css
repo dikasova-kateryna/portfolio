@@ -21,7 +21,7 @@ body {
     padding: var(--space-gap-l) var(--spacing-xl) var(--space-section-y);
   }
 
-  section {
+  main > section {
     margin-top: var(--space-gap-l);
     padding-top: var(--spacing-xl);
     border-top: 1px solid var(--color-border-default);
@@ -302,6 +302,12 @@ body {
 .sg-wide {
   width: 100vw;
   margin: var(--spacing-md) calc(50% - 50vw) 0;
+}
+
+.sg .sg-sky {
+  padding-block: var(--spacing-4xl);
+  overflow: hidden;
+  background: var(--color-section-sky);
 }
 
 .sg .sg-on-color {
