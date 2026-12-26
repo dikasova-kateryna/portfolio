@@ -12,6 +12,7 @@ import {
   textStyles,
   tracking,
 } from './tokens.ts'
+import Buttons from './Buttons.tsx'
 import type { Token } from './tokens.ts'
 import './styleguide.css'
 
@@ -38,6 +39,7 @@ const copy = {
     token: 'Token',
     desktop: 'Desktop',
     mobile: 'Mobile (below 768px)',
+    components: 'Components',
   },
   uk: {
     intro: 'Усі дизайн-токени портфоліо, зчитані безпосередньо з tokens.css.',
@@ -58,6 +60,7 @@ const copy = {
     token: 'Токен',
     desktop: 'Компʼютер',
     mobile: 'Телефон (до 768px)',
+    components: 'Компоненти',
   },
 }
 
@@ -257,6 +260,11 @@ export default function Styleguide() {
               ))}
             </tbody>
           </table>
+        </section>
+
+        <section>
+          <h2>{t.components}</h2>
+          <Buttons lang={lang} />
         </section>
       </main>
     </div>
