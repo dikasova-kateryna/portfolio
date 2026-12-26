@@ -75,7 +75,7 @@ export default function Navigation({
           <div className="nav-language">
             <LanguageSwitch label={t.language} lang={lang} onChange={onLangChange} />
           </div>
-          <ThemeSwitch label={t.lightTheme} theme={theme} onChange={onThemeChange} />
+          <ThemeSwitch label={t.darkTheme} theme={theme} onChange={onThemeChange} />
           <Button
             className="nav-cv"
             variant="cta"
