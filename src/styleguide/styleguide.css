@@ -216,11 +216,18 @@ body {
   gap: var(--spacing-xl);
   margin-top: var(--spacing-md);
 
-  li > span {
+  li > span:first-child {
     display: block;
     margin-bottom: var(--spacing-sm);
     font: var(--text-body-s);
   }
+}
+
+.sg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
 }
 
 .sg .sg-states-light {
