@@ -250,3 +250,40 @@ body {
   background: var(--color-section-blue);
   color: var(--color-text-on-color);
 }
+
+.sg .sg-title {
+  margin-top: var(--spacing-3xl);
+}
+
+/* isolation keeps the sticky menu below the bar of the styleguide. */
+.sg-nav {
+  isolation: isolate;
+  margin-top: var(--spacing-md);
+  border: 1px solid var(--color-border-default);
+}
+
+/* The frame widths from Figma. A narrow window scrolls the desktop version sideways.
+   The token is 390px there, so the preview keeps its desktop value. */
+.sg-nav-desktop {
+  --size-page-width: 1280px;
+
+  overflow-x: auto;
+
+  > div {
+    width: 1280px;
+  }
+}
+
+.sg-nav-mobile {
+  box-sizing: content-box;
+  max-width: 390px;
+}
+
+/* In the narrowest windows the preview is smaller than a phone, so it scrolls. */
+.sg-nav-open {
+  overflow-x: auto;
+}
+
+.sg-nav-open .mobile-menu {
+  height: 844px;
+}

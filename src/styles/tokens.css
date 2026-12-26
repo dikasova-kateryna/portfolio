@@ -88,8 +88,12 @@
   --spacing-xs: 4px;
   --spacing-6: 6px; /* not a Figma variable */
   --spacing-sm: 8px;
+  --spacing-9: 9px; /* not a Figma variable */
+  --spacing-10: 10px; /* not a Figma variable */
   --spacing-md: 12px;
+  --spacing-14: 14px; /* not a Figma variable */
   --spacing-lg: 16px;
+  --spacing-18: 18px; /* not a Figma variable */
   --spacing-20: 20px; /* not a Figma variable */
   --spacing-xl: 24px;
   --spacing-2xl: 32px;
@@ -131,27 +135,27 @@
   --tracking-h1: -0.025em;
   --tracking-h2: -0.02em;
   --tracking-h3: -0.01em;
+  --tracking-menu: -0.02em;
   --tracking-eyebrow: 0.08em;
   --tracking-tag: 0.04em;
 }
 
 /* ---------- Typography ---------- */
-/* Declared on every [lang] element too, so that the --text-* shorthands pick up
-   the fonts of that language even when it is set on a part of the page. */
-:root,
-[lang] {
-  --font-heading: 'Lexend Deca', system-ui, sans-serif;
-  --font-body: 'Kumbh Sans', system-ui, sans-serif;
+/* The same fonts in every language. Lexend Deca is only for the "K" in the logo. */
+:root {
+  --font-heading: 'Geologica', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
 
   /* Text styles, used as `font: var(--text-h1); letter-spacing: var(--tracking-h1);`.
      Sizes with a --type-* variable are responsive; the rest are fixed in Figma. */
   --text-hero: 700 var(--type-hero) / 1 var(--font-heading);
   --text-hero-s: 700 var(--type-hero-s) / 1 var(--font-heading);
-  --text-hero-uk: 700 var(--type-hero-uk) / 1 var(--font-heading);
+  --text-hero-uk: 700 var(--type-hero-uk) / 1 var(--font-heading); /* the hero in Ukrainian */
   --text-display: 700 var(--type-display) / 1 var(--font-heading);
   --text-h1: 700 var(--type-h1) / 1.05 var(--font-heading);
   --text-h2: 700 var(--type-h2) / 1.1 var(--font-heading);
   --text-h3: 700 var(--type-h3) / 1.2 var(--font-heading);
+  --text-menu: 700 34px / 1.1 var(--font-heading); /* open mobile menu; not a Figma style */
   --text-lead: 300 var(--type-lead) / 1.45 var(--font-body);
   --text-body-l: 400 var(--type-body-l) / 1.55 var(--font-body);
   --text-body-m: 400 16px / 1.55 var(--font-body);
@@ -159,12 +163,8 @@
   --text-eyebrow: 600 13px / 1.4 var(--font-body); /* uppercase */
   --text-button: 600 16px / 1.2 var(--font-body);
   --text-tag: 500 13px / 1.2 var(--font-body); /* uppercase */
-}
-
-/* Lexend Deca and Kumbh Sans have no Cyrillic. Must stay after the rule above. */
-:lang(uk) {
-  --font-heading: 'Geologica', system-ui, sans-serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
+  /* The "K" in the logo; not a Figma style */
+  --text-logo: 400 28px / 35px 'Lexend Deca', system-ui, sans-serif;
 }
 
 /* ---------- Forced theme ---------- */

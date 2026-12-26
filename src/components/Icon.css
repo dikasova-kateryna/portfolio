@@ -25,3 +25,25 @@
 .icon-arrow-up-right::before {
   mask: url('../assets/icons/arrow-up-right.svg') center / 100% 100% no-repeat;
 }
+
+/* A 24px icon in a 25.5px file. */
+.icon-menu {
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+
+  &::before {
+    inset: -3.13%;
+    mask: url('../assets/icons/menu.svg') center / 100% 100% no-repeat;
+  }
+}
+
+.icon-sun::before {
+  inset: 0;
+  mask: url('../assets/icons/sun.svg') center / 100% 100% no-repeat;
+}
+
+/* The file is only the shape of the moon: 14 x 13.84px. */
+.icon-moon::before {
+  inset: 1.16px 1px 1px;
+  mask: url('../assets/icons/moon.svg') center / 100% 100% no-repeat;
+}

@@ -1,0 +1,50 @@
+/* From Figma: "Projekt Portfolio rok 3", component Przełącznik języka (198:1594).
+   --active is the index of the active option. */
+.language-switch {
+  position: relative;
+  display: flex;
+  flex: none;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+
+  /* The ball. */
+  &::before {
+    position: absolute;
+    width: 40px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-primary);
+    content: '';
+    translate: calc(var(--active) * 100%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate 200ms ease-out;
+    }
+  }
+
+  button {
+    position: relative;
+    width: 40px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--color-text-default);
+    font: var(--text-tag);
+    letter-spacing: var(--tracking-tag);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  button[aria-checked='true'] {
+    color: var(--color-text-on-color);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,43 @@
+/* From Figma: "Projekt Portfolio rok 3", component Przełącznik motywu (198:1611). */
+.theme-switch {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 60px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  cursor: pointer;
+
+  /* Makes the touch area 44px high. */
+  &::after {
+    position: absolute;
+    inset: -7px -1px;
+    content: '';
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+
+  &[aria-checked='true'] .theme-switch-ball {
+    translate: 28px;
+  }
+}
+
+.theme-switch-ball {
+  display: grid;
+  place-items: center;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  border-radius: var(--radius-full);
+  background: var(--color-text-default);
+  color: var(--color-text-inverse);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 200ms ease-out;
+  }
+}

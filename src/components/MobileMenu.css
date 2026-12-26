@@ -1,0 +1,107 @@
+/* From Figma: "Projekt Portfolio rok 3", frame Menu otwarte – Mobile (399:5246). */
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--spacing-md) var(--spacing-20) var(--spacing-2xl);
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: baseline;
+    padding-block: var(--spacing-14);
+    border-bottom: 1px solid var(--color-border-default);
+    color: var(--color-text-default);
+    font: var(--text-menu);
+    letter-spacing: var(--tracking-menu);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  li span {
+    color: var(--color-text-primary);
+    font: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+  }
+}
+
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--spacing-10);
+
+  > div {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+  }
+}
+
+/* 40px in Figma; the negative margin keeps that place and the touch area is 44px. */
+.mobile-menu-close {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-default);
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: calc(50% - 1.25px);
+    left: calc(50% - 13px);
+    width: 26px;
+    height: 2.5px;
+    background: currentColor;
+    content: '';
+    rotate: 45deg;
+  }
+
+  &::after {
+    rotate: -45deg;
+  }
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: -2px;
+  }
+}
+
+.mobile-menu-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-top: auto;
+
+  > div {
+    display: flex;
+    gap: var(--spacing-20);
+  }
+}

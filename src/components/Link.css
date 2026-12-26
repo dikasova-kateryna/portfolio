@@ -1,14 +1,9 @@
-/* From Figma: "Projekt Portfolio rok 3", component Link (134:725).
+/* From Figma: "Projekt Portfolio rok 3", component Link (134:725); nav and text from Menu
+   (135:720) and the open mobile menu (399:5290).
    Figma has only the default and hover states; focus is ours, the same as in Button.
    [data-state] forces a state for the preview in the styleguide. */
 .link {
-  display: inline-flex;
-  gap: var(--spacing-sm);
-  align-items: center;
-  padding-bottom: var(--spacing-6);
-  border-bottom: 1.5px solid var(--color-border-strong);
   color: var(--color-text-default);
-  font: var(--text-button);
   text-decoration: none;
 
   &:is(:hover, [data-state='hover']) {
@@ -20,4 +15,30 @@
     outline: 2px solid var(--color-border-primary);
     outline-offset: 2px;
   }
+}
+
+.link-arrow {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1.5px solid var(--color-border-strong);
+  font: var(--text-button);
+}
+
+.link-nav {
+  font: var(--text-button);
+  white-space: nowrap;
+
+  &[aria-current='page'] {
+    color: var(--color-text-primary);
+    text-decoration: underline from-font;
+    text-underline-position: from-font;
+  }
+}
+
+.link-text {
+  font: var(--text-body-m);
+  text-decoration: underline from-font;
+  text-underline-position: from-font;
 }
