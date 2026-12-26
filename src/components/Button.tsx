@@ -1,4 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
+import Icon from './Icon.tsx'
+import type { IconName } from './Icon.tsx'
 import './Button.css'
 
 /**
@@ -10,7 +12,7 @@ export type ButtonVariant = 'primary' | 'dark' | 'outline' | 'accent' | 'light'
 type OwnProps = {
   variant?: ButtonVariant
   /** arrow-down is meant for downloads. */
-  icon?: 'arrow-right' | 'arrow-down' | 'none'
+  icon?: IconName | 'none'
 }
 
 /** Renders a link when it gets an href, otherwise a button. */
@@ -31,9 +33,7 @@ export default function Button({
   const content = (
     <>
       {children}
-      {icon !== 'none' && (
-        <span className={`btn-icon btn-icon-${icon}`} aria-hidden="true" />
-      )}
+      {icon !== 'none' && <Icon name={icon} />}
     </>
   )
 

@@ -86,6 +86,7 @@
 
   /* ---------- Spacing ---------- */
   --spacing-xs: 4px;
+  --spacing-6: 6px; /* not a Figma variable */
   --spacing-sm: 8px;
   --spacing-md: 12px;
   --spacing-lg: 16px;
