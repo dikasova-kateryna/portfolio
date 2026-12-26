@@ -66,6 +66,12 @@ export default function Tags({ lang }: { lang: Lang }) {
               </p>
             </li>
           ))}
+          <li className="sg-on-color">
+            <span>glass + icon</span>
+            <Tag variant="glass" icon="F">
+              Figma
+            </Tag>
+          </li>
         </ul>
       </div>
       <div className="sg-component">

@@ -12,6 +12,7 @@
 
   /* ---------- Primitives ---------- */
   --base-white: #ffffff;
+  --base-black: #000000; /* not a Figma variable */
 
   --neutral-50: #f5f5f5;
   --neutral-100: #ebebeb;
@@ -42,7 +43,7 @@
   --alpha-dark-55: rgb(26 26 26 / 55%);
   --alpha-white-70: rgb(255 255 255 / 70%);
   --alpha-white-14: rgb(255 255 255 / 14%);
-  /* From the home page; not Figma variables */
+  /* From the pages; not Figma variables */
   --alpha-white-22: rgb(255 255 255 / 22%);
   --alpha-black-0: rgb(0 0 0 / 0%);
   --alpha-black-20: rgb(0 0 0 / 20%);
@@ -52,6 +53,7 @@
   --alpha-black-70: rgb(0 0 0 / 70%);
   --alpha-black-92: rgb(0 0 0 / 92%);
   --alpha-navy-25: rgb(0 13 77 / 25%);
+  --alpha-navy-10: rgb(0 26 128 / 10%);
 
   /* ---------- Semantic colors: light-dark(Light, Dark) ---------- */
   --color-bg-default: light-dark(var(--neutral-50), var(--neutral-950));
@@ -116,6 +118,7 @@
   --spacing-xl: 24px;
   --spacing-28: 28px; /* not a Figma variable */
   --spacing-2xl: 32px;
+  --spacing-36: 36px; /* not a Figma variable */
   --spacing-40: 40px; /* not a Figma variable */
   --spacing-3xl: 48px;
   --spacing-56: 56px; /* not a Figma variable */
@@ -132,7 +135,7 @@
   --radius-full: 999px;
 
   /* ---------- Responsive: Desktop ---------- */
-  /* hero, hero-s, hero-uk, lead, pill and watermark come from the design, not Figma variables */
+  /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement and note come from the design, not Figma variables */
   --type-hero: 136px;
   --type-hero-s: 112px;
   --type-hero-uk: 106px;
@@ -143,6 +146,9 @@
   --type-h2-s: 36px;
   --type-h3: 28px;
   --type-lead: 24px;
+  --type-timeline: 32px;
+  --type-statement: 30px;
+  --type-note: 22px;
   --type-body-l: 20px;
   --type-pill: 28px;
   --type-watermark: 300px;
@@ -161,6 +167,7 @@
   --tracking-h2: -0.02em;
   --tracking-h3: -0.01em;
   --tracking-menu: -0.02em;
+  --tracking-timeline: 0.005em;
   --tracking-stat: -0.02em;
   --tracking-watermark: -0.04em;
   --tracking-eyebrow: 0.08em;
@@ -184,17 +191,22 @@
   --text-h1: 700 var(--type-h1) / 1.05 var(--font-heading);
   --text-h2: 700 var(--type-h2) / 1.1 var(--font-heading);
   --text-h3: 700 var(--type-h3) / 1.2 var(--font-heading);
+  --text-number: 700 28px / 1.1 var(--font-heading); /* not a Figma style */
+  --text-timeline: 700 var(--type-timeline) / 1.1 var(--font-heading); /* not a Figma style */
+  --text-statement: 700 var(--type-statement) / 1.2 var(--font-heading); /* not a Figma style */
   --text-stat: 700 var(--type-stat) / 1 var(--font-heading);
   --text-pill: 700 var(--type-pill) / 1.2 var(--font-heading); /* not a Figma style */
   --text-watermark: 700 var(--type-watermark) / 1 var(--font-heading); /* not a Figma style */
   --text-menu: 700 34px / 1.1 var(--font-heading); /* open mobile menu; not a Figma style */
   --text-lead: 300 var(--type-lead) / 1.45 var(--font-body);
+  --text-note: 400 var(--type-note) / 1.55 var(--font-body); /* not a Figma style */
   --text-body-l: 400 var(--type-body-l) / 1.55 var(--font-body);
   --text-body-m: 400 16px / 1.55 var(--font-body);
   --text-body-s: 400 14px / 1.5 var(--font-body);
   --text-eyebrow: 600 13px / 1.4 var(--font-body); /* uppercase */
   --text-button: 600 16px / 1.2 var(--font-body);
   --text-tag: 500 13px / 1.2 var(--font-body); /* uppercase */
+  --text-tag-icon: 700 11px / 1 var(--font-body); /* not a Figma style */
   /* The "K" in the logo; not a Figma style */
   --text-logo: 400 28px / 35px 'Lexend Deca', system-ui, sans-serif;
 }
@@ -221,6 +233,9 @@
     --type-h2-s: 28px;
     --type-h3: 22px;
     --type-lead: 22px;
+    --type-timeline: 28px;
+    --type-statement: 22px;
+    --type-note: 17px;
     --type-body-l: 17px;
     --type-pill: 14px;
     --type-watermark: 90px;
@@ -244,6 +259,7 @@
     --type-stat: 6.25vw;
     --type-h1: 5.625vw;
     --type-pill: 2.19vw;
+    --type-statement: min(30px, 3.25vw);
     --type-watermark: 23.4vw;
 
     --space-page-x: 7.5vw;

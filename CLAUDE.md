@@ -32,8 +32,9 @@ Strona portfolio w React + TypeScript + Vite, budowana krok po kroku z projektu 
 - `src/styleguide/`: strona `/styleguide`. Listę tokenów czyta z `tokens.css`; token z nowym prefiksem trzeba dopisać w `tokens.ts`.
 - `public/cv/`: CV w trzech językach. Adresy są w `cvFiles` w `src/components/navigationItems.ts`.
 - `src/Page.tsx`: wybiera stronę na podstawie adresu.
-- `src/pages/`: strona główna. Teksty EN, PL i UA są w `homeContent.ts`, a wybór języka i motywu w `usePreferences.ts`.
-- `src/assets/home/`: zdjęcia strony głównej, zmniejszone i zapisane jako WebP bez metadanych.
+- `src/pages/`: strony. Teksty EN, PL i UA są w `homeContent.ts` i `experienceContent.ts`, wybór języka i motywu w `usePreferences.ts`, a tytuł strony i przewijanie do kotwicy (np. `#birdies`) w `usePageStart.ts`.
+- Filmy Birdies: kolejność jak w Figmie, lista w `birdiesVideos` w `src/pages/experienceImages.ts`.
+- `src/assets/home/`, `src/assets/experience/`: zdjęcia stron, zmniejszone i zapisane jako WebP bez metadanych.
 
 ## Komendy
 

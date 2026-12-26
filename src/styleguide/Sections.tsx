@@ -13,6 +13,7 @@ import SloganBanner from '../components/SloganBanner.tsx'
 import WorkTile from '../components/WorkTile.tsx'
 import { homeContent } from '../pages/homeContent.ts'
 import { EduOsemka, Rowelo } from '../pages/homeSections.tsx'
+import Preview from './Preview.tsx'
 
 const copy = {
   en: {
@@ -76,12 +77,9 @@ export default function Sections({ lang }: { lang: Lang }) {
   const home = homeContent[lang]
 
   const preview = (name: string, note: string, content: ReactNode, wide = true) => (
-    <div className="sg-component">
-      <p>
-        <code>{name}</code> <small>{note}</small>
-      </p>
-      <div className={wide ? 'sg-wide' : 'sg-preview'}>{content}</div>
-    </div>
+    <Preview name={name} note={note} wide={wide}>
+      {content}
+    </Preview>
   )
 
   return (

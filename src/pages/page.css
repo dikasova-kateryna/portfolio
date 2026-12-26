@@ -1,0 +1,21 @@
+/* Shared by every page of the site, but not by the styleguide. */
+:root {
+  scroll-padding-top: var(--spacing-80); /* the height of the sticky menu */
+}
+
+@media (width < 1200px) {
+  :root {
+    scroll-padding-top: var(--spacing-4xl);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-default);
+}

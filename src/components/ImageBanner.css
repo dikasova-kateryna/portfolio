@@ -45,6 +45,7 @@
   }
 
   p {
+    max-width: 720px;
     font: var(--text-body-l);
   }
 

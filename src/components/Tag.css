@@ -33,7 +33,7 @@
   background: var(--color-bg-accent-subtle);
 }
 
-/* From Figma: component Etykieta (211:2864), without its icon. */
+/* From Figma: component Etykieta (211:2864). */
 .tag-glass {
   position: relative;
   padding: var(--spacing-6) var(--spacing-14);
@@ -55,6 +55,18 @@
       linear-gradient(var(--base-white) 0 0);
     content: '';
   }
+}
+
+.tag-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--spacing-sm);
+  border-radius: 50%;
+  background: linear-gradient(to right, var(--orange-500), var(--blue-500));
+  color: var(--color-text-on-color);
+  font: var(--text-tag-icon);
 }
 
 .tag-filter {
