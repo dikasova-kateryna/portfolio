@@ -1,0 +1,60 @@
+/* From Figma: "Projekt Portfolio rok 3", component Język – wiersz (342:4094).
+   The quotes are darker than in Figma, so that they can be read on the colored section. */
+.language-list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-on-light);
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: var(--spacing-xl);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--spacing-28);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  div {
+    display: grid;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  h3,
+  strong {
+    margin: 0;
+    font: var(--text-h1);
+    line-height: 1;
+    letter-spacing: var(--tracking-h1);
+  }
+
+  strong {
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+    font: var(--text-body-l);
+    font-size: var(--type-lead);
+  }
+}
+
+@media (width < 768px) {
+  .language-list {
+    li {
+      padding-block: var(--spacing-lg);
+    }
+
+    h3,
+    strong {
+      font-size: var(--type-h2-s);
+    }
+
+    p {
+      font: var(--text-body-m);
+    }
+  }
+}
