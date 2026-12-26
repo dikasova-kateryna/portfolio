@@ -18,6 +18,7 @@ import Cards from './Cards.tsx'
 import Links from './Links.tsx'
 import Navigations from './Navigations.tsx'
 import ExperienceSections from './ExperienceSections.tsx'
+import ProcessSections from './ProcessSections.tsx'
 import Sections from './Sections.tsx'
 import Tags from './Tags.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
@@ -300,6 +301,7 @@ export default function Styleguide() {
           <Navigations key={lang} lang={lang} theme={theme} onThemeChange={setTheme} />
           <Sections lang={lang} />
           <ExperienceSections lang={lang} />
+          <ProcessSections lang={lang} />
         </section>
       </main>
     </div>

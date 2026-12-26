@@ -1,0 +1,82 @@
+/* From Figma: "Projekt Portfolio rok 3", component Etap – blok (319:4497). */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 504fr) minmax(0, 520fr);
+  gap: var(--space-gap-l);
+  align-items: center;
+  padding-block: var(--spacing-112);
+
+  h2 {
+    font: var(--text-h1);
+    letter-spacing: var(--tracking-h1);
+  }
+
+  > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 520 / 440;
+    object-fit: contain;
+  }
+
+  .stats strong {
+    font: var(--text-stat-l);
+  }
+}
+
+/* The small text is darker than in Figma, so that it can be read: at least 4.5:1. */
+.stage-sky,
+.stage-peach {
+  --color-text-muted: var(--color-text-on-light);
+}
+
+.stage-sky {
+  background: var(--color-section-sky);
+}
+
+.stage-peach {
+  /* Lighter than in Figma in the dark theme: at least 3:1 for the large numbers. */
+  --color-text-primary: light-dark(var(--blue-500), var(--sky-300));
+
+  background: var(--color-section-peach);
+}
+
+.stage-content {
+  display: grid;
+  gap: var(--spacing-20);
+}
+
+.stage-number {
+  color: var(--color-text-primary);
+  font: var(--text-stage);
+  letter-spacing: var(--tracking-display);
+}
+
+.stage-description {
+  font: var(--text-body-l);
+}
+
+.stage-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+/* Leaves enough space for the longest title. */
+@media (width < 1024px) {
+  .stage {
+    gap: var(--space-gap-m);
+  }
+}
+
+@media (width < 768px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-gap-l);
+    padding-block: var(--space-section-y);
+
+    h2 {
+      /* The longest title fits in the narrowest windows. */
+      font-size: min(var(--type-h1), 11vw);
+    }
+  }
+}

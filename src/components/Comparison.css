@@ -1,0 +1,88 @@
+/* From Figma: "Projekt Portfolio rok 3", component Porównanie – wiersz (342:4381). */
+.comparison {
+  display: flex;
+  gap: var(--space-gap-m);
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  strong {
+    margin-block: var(--spacing-20) var(--spacing-xs);
+    color: var(--color-text-primary);
+    font: var(--text-compare);
+    letter-spacing: var(--tracking-display);
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-default);
+    font: var(--text-body-m);
+  }
+}
+
+.comparison-chart {
+  display: flex;
+  gap: var(--spacing-20);
+  align-items: flex-end;
+
+  /* Darker than in Figma, so that the small text can be read: at least 4.5:1. */
+  span {
+    display: grid;
+    gap: var(--spacing-md);
+    justify-items: center;
+    width: 88px;
+    color: var(--color-text-on-light);
+    font: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* The bars. */
+  span::before {
+    box-sizing: border-box;
+    width: 100%;
+    height: 220px;
+    border: 1.5px solid var(--color-glass-border);
+    border-radius: var(--radius-full);
+    background: var(--color-glass-bg);
+    box-shadow: 0 16px 40px var(--alpha-navy-10);
+    content: '';
+  }
+
+  span:last-child::before {
+    height: calc(220px * var(--share));
+    border: 0;
+    background: linear-gradient(
+      var(--color-shine-orange-from),
+      var(--color-shine-orange-to)
+    );
+    box-shadow:
+      0 16px 32px var(--alpha-orange-35),
+      inset 0 4px 10px var(--alpha-white-45);
+  }
+}
+
+/* Narrower bars, so that the longest number fits next to them. */
+@media (768px <= width < 1024px) {
+  .comparison-chart span {
+    width: var(--spacing-56);
+  }
+}
+
+@media (width < 768px) {
+  .comparison {
+    flex-direction: column;
+    gap: var(--spacing-3xl);
+    align-items: center;
+  }
+}

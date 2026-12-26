@@ -1,0 +1,85 @@
+/* From Figma: "Projekt Portfolio rok 3", frames Mój proces (160:1078) and
+   Mój proces – Mobile (406:5411). Only the space between the components and the background
+   of the AI section are set here. */
+.process-overview {
+  display: grid;
+  gap: var(--spacing-3xl);
+  padding-block: var(--spacing-112) var(--spacing-xl);
+}
+
+.process-ai {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-56);
+  padding-block: var(--space-section-y);
+  overflow: hidden;
+  background: var(--color-section-sky);
+
+  /* A blurred light. */
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 400px;
+    left: max(376px, 50% - 264px);
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: var(--color-glow-orange);
+    filter: blur(80px);
+    opacity: 0.26;
+    translate: -50% -50%;
+    content: '';
+  }
+
+  .section-title .eyebrow {
+    color: var(--color-text-on-light);
+  }
+}
+
+.process-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.process-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-20);
+
+  h3 {
+    font: var(--text-h3);
+    letter-spacing: var(--tracking-h3);
+  }
+
+  .comparison {
+    padding-top: var(--spacing-28);
+  }
+}
+
+@media (width < 768px) {
+  .process-overview {
+    padding-block: var(--space-section-y);
+  }
+
+  .process-ai {
+    gap: var(--spacing-2xl);
+
+    &::before {
+      top: 230px;
+      left: 50%;
+      width: 248px;
+      height: 248px;
+    }
+  }
+
+  .process-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process-part .comparison {
+    padding-top: 0;
+  }
+}

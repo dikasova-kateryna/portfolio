@@ -17,6 +17,11 @@
   }
 }
 
+.section-title-description {
+  padding-top: var(--spacing-xs);
+  font: var(--text-body-l);
+}
+
 @media (width < 768px) {
   .section-title {
     text-align: center;
