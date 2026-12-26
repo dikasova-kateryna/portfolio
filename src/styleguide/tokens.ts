@@ -12,9 +12,8 @@ function parse(source: string): Token[] {
 const [base, mobile = ''] = css
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .split('@media')
-const [latin, cyrillic = ''] = base.split(':lang(uk)')
 
-const all = parse(latin)
+const all = parse(base)
 const mobileValues = new Map(parse(mobile).map((t) => [t.name, t.value]))
 
 const startingWith = (...prefixes: string[]) =>
@@ -34,7 +33,7 @@ export const textStyles = startingWith('--text-')
 export const spacing = startingWith('--spacing-')
 export const radius = startingWith('--radius-')
 export const tracking = startingWith('--tracking-')
-export const fonts = { en: startingWith('--font-'), uk: parse(cyrillic) }
+export const fonts = startingWith('--font-')
 export const responsive = startingWith('--type-', '--space-', '--size-').map(
   (t) => ({ ...t, mobile: mobileValues.get(t.name) ?? t.value }),
 )

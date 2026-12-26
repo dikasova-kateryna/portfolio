@@ -15,23 +15,24 @@ import {
 import Buttons from './Buttons.tsx'
 import Cards from './Cards.tsx'
 import Links from './Links.tsx'
+import Navigations from './Navigations.tsx'
 import Tags from './Tags.tsx'
+import type { Lang } from '../components/LanguageSwitch.tsx'
+import type { Theme } from '../components/ThemeSwitch.tsx'
 import type { Token } from './tokens.ts'
 import './styleguide.css'
 
-type Lang = 'en' | 'uk'
-type Theme = 'light' | 'dark'
 
 const copy = {
   en: {
-    intro: 'Every design token of the portfolio, read directly from tokens.css.',
+    intro: 'Every design token of the portfolio, read directly from tokens.css',
     theme: 'Theme',
     light: 'Light',
     dark: 'Dark',
     language: 'Language',
     primitives: 'Base colors',
     semantic: 'Semantic colors',
-    semanticNote: 'Values: light theme / dark theme.',
+    semanticNote: 'Values: light theme / dark theme',
     text: 'Text styles',
     sample: 'Design that works',
     fonts: 'Fonts',
@@ -44,15 +45,36 @@ const copy = {
     mobile: 'Mobile (below 768px)',
     components: 'Components',
   },
+  pl: {
+    intro: 'Wszystkie tokeny portfolio, wczytane prosto z tokens.css',
+    theme: 'Motyw',
+    light: 'Jasny',
+    dark: 'Ciemny',
+    language: 'Język',
+    primitives: 'Kolory bazowe',
+    semantic: 'Kolory semantyczne',
+    semanticNote: 'Wartości: motyw jasny / motyw ciemny',
+    text: 'Style tekstu',
+    sample: 'Projekt, który działa',
+    fonts: 'Fonty',
+    tracking: 'Odstępy między literami',
+    spacing: 'Odstępy',
+    radius: 'Zaokrąglenia',
+    responsive: 'Rozmiary responsywne',
+    token: 'Token',
+    desktop: 'Komputer',
+    mobile: 'Telefon (poniżej 768px)',
+    components: 'Komponenty',
+  },
   uk: {
-    intro: 'Усі дизайн-токени портфоліо, зчитані безпосередньо з tokens.css.',
+    intro: 'Усі дизайн-токени портфоліо, зчитані безпосередньо з tokens.css',
     theme: 'Тема',
     light: 'Світла',
     dark: 'Темна',
     language: 'Мова',
     primitives: 'Базові кольори',
     semantic: 'Семантичні кольори',
-    semanticNote: 'Значення: світла тема / темна тема.',
+    semanticNote: 'Значення: світла тема / темна тема',
     text: 'Стилі тексту',
     sample: 'Дизайн, що працює',
     fonts: 'Шрифти',
@@ -61,7 +83,7 @@ const copy = {
     radius: 'Заокруглення',
     responsive: 'Адаптивні розміри',
     token: 'Токен',
-    desktop: 'Компʼютер',
+    desktop: 'Комп’ютер',
     mobile: 'Телефон (до 768px)',
     components: 'Компоненти',
   },
@@ -155,6 +177,7 @@ export default function Styleguide() {
           value={lang}
           options={[
             ['en', 'EN'],
+            ['pl', 'PL'],
             ['uk', 'UA'],
           ]}
           onChange={setLang}
@@ -191,7 +214,7 @@ export default function Styleguide() {
         <section>
           <h2>{t.fonts}</h2>
           <ul className="sg-rows">
-            {fonts[lang].map(({ name, value }) => (
+            {fonts.map(({ name, value }) => (
               <li className="sg-row" key={name}>
                 <code>{name}</code>
                 <span style={{ fontFamily: `var(${name})` }}>{value}</span>
@@ -271,6 +294,8 @@ export default function Styleguide() {
           <Links lang={lang} />
           <Tags lang={lang} />
           <Cards lang={lang} />
+          {/* The key starts the preview again in the new language. */}
+          <Navigations key={lang} lang={lang} theme={theme} onThemeChange={setTheme} />
         </section>
       </main>
     </div>

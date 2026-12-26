@@ -4,13 +4,16 @@ import type { IconName } from './Icon.tsx'
 import './Button.css'
 
 /**
- * primary: the main action; dark: the CV download in the menu; outline: a secondary action;
- * accent: a single highlight; light: on colored sections (blue, orange).
+ * primary: the main action; dark: a dark main action; outline: a secondary action;
+ * accent: a single highlight; light: on colored sections (blue, orange);
+ * cta: the CV download in the menu.
  */
-export type ButtonVariant = 'primary' | 'dark' | 'outline' | 'accent' | 'light'
+export type ButtonVariant = 'primary' | 'dark' | 'outline' | 'accent' | 'light' | 'cta'
 
 type OwnProps = {
   variant?: ButtonVariant
+  /** small is meant for the menu bar. */
+  size?: 'default' | 'small'
   /** arrow-down is meant for downloads. */
   icon?: IconName | 'none'
 }
@@ -24,12 +27,15 @@ export type ButtonProps = OwnProps &
 
 export default function Button({
   variant = 'primary',
+  size = 'default',
   icon = 'arrow-right',
   className,
   children,
   ...props
 }: ButtonProps) {
-  const classes = ['btn', `btn-${variant}`, className].filter(Boolean).join(' ')
+  const classes = ['btn', `btn-${variant}`, size === 'small' && 'btn-small', className]
+    .filter(Boolean)
+    .join(' ')
   const content = (
     <>
       {children}

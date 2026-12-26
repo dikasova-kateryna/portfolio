@@ -1,0 +1,24 @@
+/* From Figma: "Projekt Portfolio rok 3", component Logo (134:675), style Color. */
+.logo {
+  display: flex;
+  color: var(--color-text-default);
+  font: var(--text-logo);
+
+  /* A 28 x 35px window; the painted D is larger and cropped the same way as in Figma. */
+  span {
+    position: relative;
+    width: 28px;
+    height: 35px;
+    margin-inline-start: -5px;
+    overflow: hidden;
+  }
+
+  img {
+    position: absolute;
+    top: -14.73%;
+    left: -1.07%;
+    width: 109.3%;
+    max-width: none;
+    height: 129.35%;
+  }
+}

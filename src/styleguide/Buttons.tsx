@@ -1,35 +1,49 @@
 import Button from '../components/Button.tsx'
 import type { ButtonVariant } from '../components/Button.tsx'
+import type { Lang } from '../components/LanguageSwitch.tsx'
+import { cvFiles } from '../components/navigationItems.ts'
 
 const copy = {
   en: {
     title: 'Button',
     label: 'View projects',
-    download: 'Download CV',
     noIcon: 'No icon',
-    link: 'Link',
-    icons: 'Icons and link',
+    icons: 'Icons and links',
     uses: {
-      primary: 'Main action.',
-      dark: 'CV download in the menu.',
-      outline: 'Secondary action.',
-      accent: 'A single highlight only, such as the portfolio PDF.',
-      light: 'On colored sections (blue, orange).',
+      primary: 'Main action',
+      dark: 'Dark main action',
+      outline: 'Secondary action',
+      accent: 'A single highlight only, such as the portfolio PDF',
+      light: 'On colored sections (blue, orange)',
+      cta: 'CV download: small in the menu bar, default in the open mobile menu',
+    },
+  },
+  pl: {
+    title: 'Przycisk',
+    label: 'Zobacz projekty',
+    noIcon: 'Bez ikony',
+    icons: 'Ikony i linki',
+    uses: {
+      primary: 'Główna akcja',
+      dark: 'Ciemna główna akcja',
+      outline: 'Akcja drugorzędna',
+      accent: 'Tylko pojedyncze wyróżnienie, np. portfolio PDF',
+      light: 'Na kolorowych sekcjach (niebieska, pomarańczowa)',
+      cta: 'Pobieranie CV: mały na pasku menu, zwykły w otwartym menu mobilnym',
     },
   },
   uk: {
     title: 'Кнопка',
     label: 'Переглянути проєкти',
-    download: 'Завантажити CV',
     noIcon: 'Без іконки',
-    link: 'Посилання',
     icons: 'Іконки та посилання',
     uses: {
-      primary: 'Головна дія.',
-      dark: 'Завантаження CV у меню.',
-      outline: 'Другорядна дія.',
-      accent: 'Лише одиничний акцент, наприклад PDF портфоліо.',
-      light: 'На кольорових секціях (синя, помаранчева).',
+      primary: 'Головна дія',
+      dark: 'Темна головна дія',
+      outline: 'Другорядна дія',
+      accent: 'Лише одиничний акцент, наприклад PDF портфоліо',
+      light: 'На кольорових секціях (синя, помаранчева)',
+      cta: 'Завантаження CV: мала на панелі меню, звичайна у відкритому мобільному меню',
     },
   },
 }
@@ -40,10 +54,16 @@ const variants: ButtonVariant[] = [
   'outline',
   'accent',
   'light',
+  'cta',
+]
+const cvs = [
+  ['CV (EN)', cvFiles.en],
+  ['CV (PL)', cvFiles.pl],
+  ['CV (UA)', cvFiles.uk],
 ]
 const states = ['default', 'hover', 'focus', 'disabled'] as const
 
-export default function Buttons({ lang }: { lang: 'en' | 'uk' }) {
+export default function Buttons({ lang }: { lang: Lang }) {
   const t = copy[lang]
 
   return (
@@ -60,6 +80,7 @@ export default function Buttons({ lang }: { lang: 'en' | 'uk' }) {
                 <span>{state}</span>
                 <Button
                   variant={variant}
+                  size={variant === 'cta' ? 'small' : 'default'}
                   disabled={state === 'disabled'}
                   data-state={state}
                 >
@@ -73,17 +94,17 @@ export default function Buttons({ lang }: { lang: 'en' | 'uk' }) {
       <div className="sg-component">
         <p>{t.icons}</p>
         <ul className="sg-states">
-          <li>
-            <span>arrow-down</span>
-            <Button icon="arrow-down">{t.download}</Button>
-          </li>
+          {cvs.map(([name, href]) => (
+            <li key={name}>
+              <span>arrow-down, href</span>
+              <Button variant="outline" icon="arrow-down" href={href} download>
+                {name}
+              </Button>
+            </li>
+          ))}
           <li>
             <span>none</span>
             <Button icon="none">{t.noIcon}</Button>
-          </li>
-          <li>
-            <span>href</span>
-            <Button href="/styleguide">{t.link}</Button>
           </li>
         </ul>
       </div>

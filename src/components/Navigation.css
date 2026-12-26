@@ -1,0 +1,111 @@
+/* From Figma: "Projekt Portfolio rok 3", component Menu (135:720).
+   The language and theme switches on desktop are ours: Figma has them only on mobile.
+   The version depends on the width of the menu itself, so the styleguide can show both. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  container: nav / inline-size;
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-default);
+}
+
+.nav-bar {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 63px; /* 64px with the border */
+  padding-inline: var(--spacing-20);
+}
+
+.nav-logo {
+  flex: none;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.nav-links ul {
+  display: flex;
+  gap: var(--spacing-2xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 24px icon in a 44px touch area; the margin keeps the icon in its place from Figma. */
+.nav-burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-default);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: -2px;
+  }
+}
+
+:is(.nav-links, .nav-language, .nav-cv) {
+  display: none;
+}
+
+@container nav (width >= 1200px) {
+  .nav-bar {
+    max-width: var(--size-page-width);
+    height: 79px; /* 80px with the border */
+    margin-inline: auto;
+    padding-inline: var(--spacing-3xl);
+  }
+
+  .nav-links,
+  .nav-language {
+    display: block;
+  }
+
+  .nav-cv {
+    display: inline-flex;
+    margin-inline-start: var(--spacing-xs);
+  }
+
+  .nav-burger {
+    display: none;
+  }
+}
+
+.nav-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg-default);
+}
+
+/* The page behind the open menu does not scroll. */
+:root:has(.nav-dialog[open]) {
+  overflow: hidden;
+}

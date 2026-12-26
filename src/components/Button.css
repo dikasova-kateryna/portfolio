@@ -50,6 +50,16 @@
   }
 }
 
+.btn-cta {
+  background: var(--color-bg-cta);
+  color: var(--color-text-on-color);
+}
+
+.btn-small {
+  gap: var(--spacing-sm);
+  padding: var(--spacing-9) var(--spacing-18);
+}
+
 .btn:is(:hover, [data-state='hover']) {
   background: var(--color-bg-inverse);
   color: var(--color-text-inverse);

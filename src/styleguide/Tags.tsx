@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { Lang } from '../components/LanguageSwitch.tsx'
 import Tag from '../components/Tag.tsx'
 import type { TagVariant } from '../components/Tag.tsx'
 
@@ -8,31 +9,43 @@ const copy = {
     filters: 'Filters (click to select)',
     states: 'Filter states',
     examples: {
-      default: ['Figma', 'Tools on cards.'],
-      active: ['Figma', 'The selected filter.'],
-      primary: ['UX/UI', 'Category.'],
-      accent: ['New', 'Highlight.'],
+      default: ['Figma', 'Tools on cards'],
+      active: ['Figma', 'The selected filter'],
+      primary: ['UX/UI', 'Category'],
+      accent: ['New', 'Highlight'],
     },
-    options: ['All', 'Graphics', 'AI'],
+    options: ['All', 'AI visuals', 'Posters', '2D illustration', 'Photography'],
+  },
+  pl: {
+    title: 'Tag',
+    filters: 'Filtry (kliknij, aby wybrać)',
+    states: 'Stany filtra',
+    examples: {
+      default: ['Figma', 'Narzędzia w kartach'],
+      active: ['Figma', 'Wybrany filtr'],
+      primary: ['UX/UI', 'Kategoria'],
+      accent: ['Nowe', 'Wyróżnienie'],
+    },
+    options: ['Wszystko', 'Wizualizacje AI', 'Plakaty', 'Ilustracja 2D', 'Fotografia'],
   },
   uk: {
     title: 'Тег',
     filters: 'Фільтри (натисни, щоб вибрати)',
     states: 'Стани фільтра',
     examples: {
-      default: ['Figma', 'Інструменти в картках.'],
-      active: ['Figma', 'Вибраний фільтр.'],
-      primary: ['UX/UI', 'Категорія.'],
-      accent: ['Нове', 'Акцент.'],
+      default: ['Figma', 'Інструменти в картках'],
+      active: ['Figma', 'Вибраний фільтр'],
+      primary: ['UX/UI', 'Категорія'],
+      accent: ['Нове', 'Акцент'],
     },
-    options: ['Усе', 'Графіка', 'AI'],
+    options: ['Усе', 'AI-візуали', 'Постери', '2D-ілюстрація', 'Фотографія'],
   },
 }
 
 const variants: TagVariant[] = ['default', 'active', 'primary', 'accent']
 const states = ['default', 'hover', 'focus'] as const
 
-export default function Tags({ lang }: { lang: 'en' | 'uk' }) {
+export default function Tags({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const [filter, setFilter] = useState(0)
 
