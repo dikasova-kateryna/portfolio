@@ -3,10 +3,10 @@
   position: relative;
   flex: none;
   box-sizing: border-box;
-  width: 60px;
-  height: 32px;
-  padding: 3px;
-  border: 1px solid var(--color-border-default);
+  width: var(--size-switch);
+  height: var(--spacing-2xl);
+  padding: var(--spacing-3);
+  border: var(--border-thin) solid var(--color-border-default);
   border-radius: var(--radius-full);
   background: var(--color-bg-subtle);
   cursor: pointer;
@@ -14,17 +14,17 @@
   /* Makes the touch area 44px high. */
   &::after {
     position: absolute;
-    inset: -7px -1px;
+    inset: calc((var(--spacing-2xl) - var(--size-touch)) / 2 - var(--border-thin)) calc(-1 * var(--border-thin));
     content: '';
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 
   &[aria-checked='true'] .theme-switch-ball {
-    translate: 28px;
+    translate: var(--spacing-28);
   }
 }
 

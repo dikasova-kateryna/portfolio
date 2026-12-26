@@ -14,7 +14,7 @@
   img {
     position: absolute;
     z-index: -1;
-    top: -40px;
+    top: calc(-1 * var(--spacing-40));
     left: -26.7%;
     width: 133.4%;
     max-width: none;
@@ -44,7 +44,7 @@
     padding: 0.643em 1.143em;
     border-radius: var(--radius-full);
     background: var(--base-white);
-    box-shadow: 0 10px 24px var(--alpha-navy-25);
+    box-shadow: var(--shadow-pill);
     color: var(--blue-500);
     font: var(--text-pill);
     white-space: nowrap;
@@ -59,7 +59,7 @@
     padding-block: var(--space-section-y);
 
     img {
-      top: -24px;
+      top: calc(-1 * var(--spacing-xl));
       left: -8.8%;
       width: 131.3%;
     }

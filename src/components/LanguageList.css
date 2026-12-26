@@ -3,7 +3,7 @@
 .language-list {
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--color-border-strong);
+  border-bottom: var(--border-thin) solid var(--color-border-strong);
   color: var(--color-text-on-light);
   list-style: none;
 
@@ -13,7 +13,7 @@
     align-items: center;
     justify-content: space-between;
     padding-block: var(--spacing-28);
-    border-top: 1px solid var(--color-border-strong);
+    border-top: var(--border-thin) solid var(--color-border-strong);
   }
 
   div {

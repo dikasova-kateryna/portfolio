@@ -119,7 +119,9 @@
 
   /* ---------- Spacing ---------- */
   --spacing-2: 2px; /* not a Figma variable */
+  --spacing-3: 3px; /* not a Figma variable */
   --spacing-xs: 4px;
+  --spacing-5: 5px; /* not a Figma variable */
   --spacing-6: 6px; /* not a Figma variable */
   --spacing-sm: 8px;
   --spacing-9: 9px; /* not a Figma variable */
@@ -147,6 +149,34 @@
   --radius-none: 0px;
   --radius-sm: 0px;
   --radius-full: 999px;
+
+  /* ---------- Borders, blur and shadows ---------- */
+  /* From the components in Figma, where they are not variables. */
+  --border-thin: 1px;
+  --border-medium: 1.5px;
+  --border-bold: 2px;
+  --border-focus: 2px; /* the ring of the element chosen with the keyboard */
+
+  --blur-glow-l: 80px;
+  --blur-glow-m: 45px;
+  --blur-glow-s: 50px;
+  --blur-glass-l: 28px;
+  --blur-glass-m: 14px;
+  --blur-glass-s: 8px;
+
+  --shadow-glass: 0 16px 40px var(--alpha-navy-10);
+  --shadow-card: 0 12px 32px var(--alpha-navy-10);
+  --shadow-pill: 0 10px 24px var(--alpha-navy-25);
+  --shadow-soft: 0 8px 24px -4px var(--alpha-ink-8), inset 6px 6px 18px var(--alpha-blue-14);
+  --shadow-shine-blue: 0 18px 40px var(--alpha-blue-35), inset 0 4px 12px var(--alpha-white-45);
+  --shadow-shine-orange: 0 18px 40px var(--alpha-orange-35), inset 0 4px 12px var(--alpha-white-45);
+  --shadow-shine-bar: 0 16px 32px var(--alpha-orange-35), inset 0 4px 10px var(--alpha-white-45);
+  --shadow-text: 0 2px 10px var(--alpha-black-55);
+  --shadow-outline-peach:
+    3px 0 var(--color-section-peach), -3px 0 var(--color-section-peach),
+    0 3px var(--color-section-peach), 0 -3px var(--color-section-peach),
+    2px 2px var(--color-section-peach), -2px 2px var(--color-section-peach),
+    2px -2px var(--color-section-peach), -2px -2px var(--color-section-peach);
 
   /* ---------- Responsive: Desktop ---------- */
   /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement, note, stage, stat-l, compare and loop come from the design, not Figma variables */
@@ -177,6 +207,39 @@
   --space-gap-l: 64px;
   --space-gap-m: 32px;
   --size-page-width: 1280px; /* use only as max-width */
+
+  /* Sizes of the components, not Figma variables. */
+  --size-touch: 44px; /* the smallest area for a finger */
+  --size-text: 720px;
+  --size-text-s: 600px;
+  --size-column: 480px;
+  --size-screen: 760px;
+  --size-banner: 480px;
+  --size-collection-min: 720px;
+  --size-collection-max: 900px;
+  --size-glow-l: 440px;
+  --size-glow-m: 248px;
+  --size-glow-s: 170px;
+  --size-hero-word: 461px;
+  --size-hero-button: 300px;
+  --size-signature: 300px;
+  --size-collage: 470px;
+  --size-contact-tile: 260px;
+  --size-contact-cvs: 240px;
+  --size-phone: 236px;
+  --size-phone-s: 180px;
+  --size-loop-step: 236px;
+  --size-bar-width: 88px;
+  --size-bar-height: 220px;
+  --size-path-photo: 96px;
+  --size-path-wave: 60px;
+  --size-profile-photo: 540px;
+  --size-thumbnail: 160px;
+  --size-edu-answer: 260px;
+  --size-logo: 35px;
+  --size-switch: 60px;
+  --size-cross: 26px;
+  --size-cross-line: 2.5px;
 
   /* ---------- Letter spacing ---------- */
   /* Styles not listed here have no letter spacing. */
@@ -273,6 +336,12 @@
     --space-gap-l: 32px;
     --space-gap-m: 20px;
     --size-page-width: 390px;
+    --size-collection-min: 640px;
+    --size-hero-word: 227px;
+    --size-contact-tile: 220px;
+    --size-phone-s: 230px;
+    --size-loop-step: 104px;
+    --size-path-photo: 124px;
   }
 }
 

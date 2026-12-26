@@ -1,4 +1,4 @@
-import strokes from '../assets/home/strokes.webp'
+import { strokes } from '../components/strokes.ts'
 import ArtStory from '../components/ArtStory.tsx'
 import ContactSection from '../components/ContactSection.tsx'
 import Footer from '../components/Footer.tsx'
@@ -15,6 +15,7 @@ import TimelineItem from '../components/TimelineItem.tsx'
 import { aboutContent } from './aboutContent.ts'
 import { outsidePhotos, pathLooks, portrait, storyMedia } from './aboutImages.ts'
 import { behance, homeContent } from './homeContent.ts'
+import { pageTitle } from './siteMeta.ts'
 import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
 import './page.css'
@@ -27,7 +28,7 @@ export default function About() {
   const { newTab } = navigationLabels[lang]
   const { languages, areas } = t.skills
 
-  usePageStart(`${t.hero.eyebrow} · Kateryna Dikasova`)
+  usePageStart(pageTitle(t.hero.eyebrow), t.hero.lead)
 
   return (
     <>
@@ -95,7 +96,7 @@ export default function About() {
           </div>
 
           <div className="about-part about-areas">
-            <img src={strokes} alt="" loading="lazy" />
+            <img {...strokes} sizes="134vw" alt="" loading="lazy" />
             <Intro {...areas} />
             <div>
               {areas.items.map((area) => (

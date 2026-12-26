@@ -11,6 +11,7 @@ import { graphicsContent } from './graphicsContent.ts'
 import { collections } from './graphicsImages.ts'
 import type { CollectionKind } from './graphicsImages.ts'
 import { homeContent } from './homeContent.ts'
+import { pageTitle } from './siteMeta.ts'
 import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
 import './page.css'
@@ -24,7 +25,7 @@ export default function Graphics() {
   const t = graphicsContent[lang]
   const [filter, setFilter] = useState<'all' | CollectionKind>('all')
 
-  usePageStart(`${t.hero.title} · Kateryna Dikasova`)
+  usePageStart(pageTitle(t.hero.title), t.hero.lead)
 
   return (
     <>

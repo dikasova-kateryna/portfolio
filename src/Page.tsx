@@ -2,7 +2,7 @@ import { lazy } from 'react'
 
 // Loaded separately, so that the styles of the site do not reach the styleguide.
 const Page = lazy(() => {
-  switch (window.location.pathname.replace(/\/$/, '')) {
+  switch (window.location.pathname.replace(/\/(index\.html)?$/, '')) {
     case '/styleguide':
       return import('./styleguide/Styleguide.tsx')
     case '/doswiadczenie':
@@ -13,8 +13,10 @@ const Page = lazy(() => {
       return import('./pages/Graphics.tsx')
     case '/o-mnie':
       return import('./pages/About.tsx')
-    default:
+    case '':
       return import('./pages/Home.tsx')
+    default:
+      return import('./pages/NotFound.tsx')
   }
 })
 

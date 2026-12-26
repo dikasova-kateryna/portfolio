@@ -13,8 +13,8 @@
   }
 
   :is(.contact-email, .contact-portfolio):focus-visible {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 }
 
@@ -42,7 +42,7 @@
   gap: var(--spacing-xl);
   justify-content: space-between;
   box-sizing: border-box;
-  min-height: 260px;
+  min-height: var(--size-contact-tile);
   padding: var(--spacing-40);
   background: var(--color-bg-primary);
   color: var(--color-text-on-color);
@@ -67,7 +67,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
-  width: 240px;
+  width: var(--size-contact-cvs);
 
   .btn {
     flex: 1;
@@ -92,10 +92,18 @@
     gap: var(--space-gap-m);
     padding-block: var(--space-section-y);
 
-    /* "Porozmawiajmy" is wider than a phone. */
+    /* "Porozmawiajmy" is wider than a phone; the other titles only than the narrowest ones. */
+    h2 {
+      font-size: min(var(--type-display), 15vw);
+    }
+
     &:lang(pl) h2 {
       font-size: min(var(--type-display), 11.7vw);
     }
+  }
+
+  .contact-email {
+    font-size: min(var(--type-lead), 6.5vw);
   }
 
   .contact-files {
@@ -104,7 +112,6 @@
 
   .contact-portfolio {
     flex: none;
-    min-height: 220px;
     padding: var(--spacing-xl);
   }
 

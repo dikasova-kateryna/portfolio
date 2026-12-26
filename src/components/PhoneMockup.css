@@ -6,7 +6,7 @@
   gap: var(--spacing-md);
   align-items: center;
   width: 100%;
-  max-width: 236px;
+  max-width: var(--size-phone);
   color: var(--color-text-default);
   font: var(--text-number);
   letter-spacing: var(--tracking-h3);
@@ -18,7 +18,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-border-primary);
+    outline: var(--border-focus) solid var(--color-border-primary);
     outline-offset: var(--spacing-sm);
   }
 }
@@ -70,7 +70,7 @@
   }
 
   .phone-mockup {
-    max-width: 180px;
+    max-width: var(--size-phone-s);
     color: var(--neutral-900);
     font: var(--text-button);
     letter-spacing: normal;
@@ -90,8 +90,5 @@
       padding: var(--spacing-2xl) var(--spacing-xl);
     }
 
-    .phone-mockup {
-      max-width: 230px;
-    }
   }
 }

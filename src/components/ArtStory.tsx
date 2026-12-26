@@ -1,4 +1,4 @@
-import strokes from '../assets/home/strokes.webp'
+import { strokes } from './strokes.ts'
 import VideoTile from './VideoTile.tsx'
 import './Section.css'
 import './ArtStory.css'
@@ -20,7 +20,13 @@ export type ArtStoryProps = {
 export default function ArtStory(props: ArtStoryProps) {
   return (
     <section className="section art-story">
-      <img className="art-story-strokes" src={strokes} alt="" loading="lazy" />
+      <img
+        className="art-story-strokes"
+        {...strokes}
+        sizes="(width < 768px) 231vw, 134vw"
+        alt=""
+        loading="lazy"
+      />
       <header>
         <p className="eyebrow">{props.eyebrow}</p>
         <h2>

@@ -4,6 +4,7 @@ import roweloLight from '../assets/experience/rowelo-light.webp'
 import skyfall from '../assets/experience/skyfall.webp'
 import thumbSkyDeliveries from '../assets/experience/thumb-sky-deliveries.webp'
 import thumbSkyfall from '../assets/experience/thumb-skyfall.webp'
+import Button from '../components/Button.tsx'
 import Gallery from '../components/Gallery.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import { navigationLabels } from '../components/navigationItems.ts'
@@ -18,12 +19,14 @@ import VideoTile from '../components/VideoTile.tsx'
 import WorkProject from '../components/WorkProject.tsx'
 import { experienceContent, experienceLinks } from '../pages/experienceContent.ts'
 import { birdiesGallery, birdiesVideos } from '../pages/experienceImages.ts'
+import { notFoundContent } from '../pages/notFoundContent.ts'
 import Preview from './Preview.tsx'
 
 const copy = {
   en: {
     title: 'Sections of the experience page',
     hero: 'The top of every page except the home page',
+    heroButton: 'With a button, on the 404 page',
     stats: 'Large numbers, three or four in a row',
     story: 'What a project had to solve and what came out of it',
     steps: 'The steps of a project with the methods used',
@@ -38,6 +41,7 @@ const copy = {
   pl: {
     title: 'Sekcje strony Doświadczenie',
     hero: 'Góra każdej strony oprócz głównej',
+    heroButton: 'Z przyciskiem, na stronie 404',
     stats: 'Duże liczby, trzy lub cztery w rzędzie',
     story: 'Co projekt miał rozwiązać i co z tego wyszło',
     steps: 'Etapy projektu z użytymi metodami',
@@ -52,6 +56,7 @@ const copy = {
   uk: {
     title: 'Секції сторінки «Досвід»',
     hero: 'Верх кожної сторінки, крім головної',
+    heroButton: 'З кнопкою, на сторінці 404',
     stats: 'Великі числа, три або чотири в ряд',
     story: 'Що проєкт мав вирішити і що з цього вийшло',
     steps: 'Етапи проєкту з використаними методами',
@@ -75,6 +80,11 @@ export default function ExperienceSections({ lang }: { lang: Lang }) {
       <h3 className="sg-title">{t.title}</h3>
       <Preview name="PageHero" note={t.hero} wide>
         <PageHero {...page.hero} />
+      </Preview>
+      <Preview name="PageHero" note={t.heroButton} wide>
+        <PageHero {...notFoundContent[lang].hero}>
+          <Button href="/">{notFoundContent[lang].button}</Button>
+        </PageHero>
       </Preview>
       <Preview name="Stats" note={t.stats}>
         <Stats items={page.rowelo.stats} />

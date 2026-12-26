@@ -7,9 +7,9 @@
   /* A 28 x 35px window; the painted D is larger and cropped the same way as in Figma. */
   span {
     position: relative;
-    width: 28px;
-    height: 35px;
-    margin-inline-start: -5px;
+    width: var(--spacing-28);
+    height: var(--size-logo);
+    margin-inline-start: calc(-1 * var(--spacing-5));
     overflow: hidden;
   }
 

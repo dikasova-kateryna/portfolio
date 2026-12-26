@@ -6,9 +6,7 @@
   box-sizing: border-box;
   padding: var(--spacing-28);
   background: var(--color-bg-default);
-  box-shadow:
-    0 8px 24px -4px var(--alpha-ink-8),
-    inset 6px 6px 18px var(--alpha-blue-14);
+  box-shadow: var(--shadow-soft);
   color: var(--color-text-default);
 
   header {

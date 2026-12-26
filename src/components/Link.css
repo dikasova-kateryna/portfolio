@@ -12,8 +12,8 @@
   }
 
   &:is(:focus-visible, [data-state='focus']) {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 }
 
@@ -22,7 +22,7 @@
   gap: var(--spacing-sm);
   align-items: center;
   padding-bottom: var(--spacing-6);
-  border-bottom: 1.5px solid var(--color-border-strong);
+  border-bottom: var(--border-medium) solid var(--color-border-strong);
   font: var(--text-button);
 }
 

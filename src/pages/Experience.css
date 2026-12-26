@@ -86,29 +86,33 @@
     position: absolute;
     z-index: -1;
     border-radius: 50%;
-    filter: blur(80px);
+    filter: blur(var(--blur-glow-l));
     translate: -50% -50%;
   }
 }
 
 .experience-commercial {
+  /* The lights lie behind small texts here: at least 4.5:1. */
+  --color-text-primary: light-dark(var(--blue-500), var(--sky-300));
+  --color-text-muted: light-dark(var(--neutral-700), var(--neutral-400));
+
   &::before {
     top: 880px;
     left: 26.6%;
-    width: 440px;
-    height: 440px;
+    width: var(--size-glow-l);
+    height: var(--size-glow-l);
     background: var(--color-glow-blue);
     opacity: 0.26;
     content: '';
   }
 
   &::after {
-    bottom: 20px;
+    bottom: var(--spacing-20);
     left: 17.2%;
-    width: 170px;
-    height: 170px;
+    width: var(--size-glow-s);
+    height: var(--size-glow-s);
     background: var(--color-glow-blue);
-    filter: blur(50px);
+    filter: blur(var(--blur-glow-s));
     opacity: 0.3;
     content: '';
   }
@@ -116,7 +120,7 @@
 
 .experience-phones {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 236px));
+  grid-template-columns: repeat(3, minmax(0, var(--size-phone)));
   gap: var(--space-gap-l);
   justify-content: center;
 }
@@ -130,16 +134,23 @@
   --color-text-primary: var(--blue-100);
   --color-text-muted: var(--neutral-200);
 
+  /* The build replaces light-dark() for older browsers, and then color-scheme below does
+     not change the tokens, so the ones used here are set directly. */
+  --color-text-default: var(--neutral-50);
+  --color-border-default: var(--neutral-700);
+  --color-border-strong: var(--neutral-50);
+  --color-border-primary: var(--blue-100);
+
   color-scheme: dark;
   background: var(--color-bg-primary);
 
   &::before {
     top: 180px;
     left: 71.9%;
-    width: 170px;
-    height: 170px;
+    width: var(--size-glow-s);
+    height: var(--size-glow-s);
     background: var(--color-glow-orange);
-    filter: blur(50px);
+    filter: blur(var(--blur-glow-s));
     opacity: 0.3;
     content: '';
   }
@@ -181,7 +192,7 @@
   }
 
   .experience-edu img:nth-child(4) {
-    width: 260px;
+    width: var(--size-edu-answer);
     margin-inline: auto;
   }
 
@@ -192,7 +203,7 @@
   }
 
   .experience-phones {
-    grid-template-columns: minmax(0, 236px);
+    grid-template-columns: minmax(0, var(--size-phone));
   }
 
   .experience-videos {

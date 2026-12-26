@@ -13,6 +13,7 @@ import Stats from '../components/Stats.tsx'
 import { homeContent } from './homeContent.ts'
 import { processContent } from './processContent.ts'
 import { stageLooks } from './processImages.ts'
+import { pageTitle } from './siteMeta.ts'
 import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
 import './page.css'
@@ -25,7 +26,7 @@ export default function Process() {
   const { lang } = preferences
   const t = processContent[lang]
 
-  usePageStart(`${t.hero.title} · Kateryna Dikasova`)
+  usePageStart(pageTitle(t.hero.title), t.hero.lead)
 
   return (
     <>

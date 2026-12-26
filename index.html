@@ -2,15 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- print: the page does not wait for the fonts, and gets them as soon as they are ready -->
     <link
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
       href="https://fonts.googleapis.com/css2?family=Geologica:wght@700&family=Lexend+Deca:wght@400&family=Manrope:wght@300..700&display=swap"
     />
-    <title>portfolio</title>
+    <!-- The build puts the title, description and link preview of each page here: vite.pages.ts -->
+    <title>Kateryna Dikasova</title>
   </head>
   <body>
     <div id="root"></div>

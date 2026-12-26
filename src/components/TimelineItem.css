@@ -19,7 +19,7 @@
   }
 
   &::before {
-    width: 1px;
+    width: var(--border-thin);
     height: 100%;
     background: var(--timeline-line, var(--color-border-default));
   }
@@ -62,15 +62,15 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-border-primary);
-      outline-offset: 2px;
+      outline: var(--border-focus) solid var(--color-border-primary);
+      outline-offset: var(--spacing-2);
     }
   }
 
   img {
     display: block;
-    width: 160px;
-    height: 100px;
+    width: var(--size-thumbnail);
+    aspect-ratio: 8 / 5;
     object-fit: cover;
   }
 }

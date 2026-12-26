@@ -14,10 +14,10 @@
   &::after {
     position: absolute;
     z-index: -1;
-    width: 170px;
-    height: 170px;
+    width: var(--size-glow-s);
+    height: var(--size-glow-s);
     border-radius: 50%;
-    filter: blur(50px);
+    filter: blur(var(--blur-glow-s));
     opacity: 0.3;
     translate: -50% -50%;
     content: '';
@@ -47,16 +47,21 @@
 
     &::after {
       flex: 1;
-      height: 1px;
+      height: var(--border-thin);
       background: var(--color-border-default);
       content: '';
     }
   }
 }
 
+.page-hero .btn {
+  justify-self: start;
+}
+
 .page-hero-lead {
-  max-width: 720px;
-  color: var(--color-text-muted);
+  max-width: var(--size-text);
+  /* Darker than the muted text in the light theme: a light lies behind it on a phone. */
+  color: light-dark(var(--neutral-700), var(--neutral-400));
   font: var(--text-lead);
 }
 

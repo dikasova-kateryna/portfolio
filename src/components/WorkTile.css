@@ -53,7 +53,7 @@
 
   a:focus-visible,
   &[data-state='focus'] a {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 }

@@ -14,8 +14,8 @@
   cursor: pointer;
 
   &:is(:focus-visible, [data-state='focus']) {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 }
 
@@ -30,13 +30,14 @@
 }
 
 .btn-outline {
-  border: 1.5px solid var(--color-border-strong);
+  border: var(--border-medium) solid var(--color-border-strong);
   background: transparent;
   color: var(--color-text-default);
 }
 
+/* Darker than in Figma, so that the text can be read: at least 4.5:1. */
 .btn-accent {
-  background: var(--color-bg-accent);
+  background: var(--color-bg-cta);
   color: var(--color-text-on-color);
 }
 
