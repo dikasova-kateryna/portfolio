@@ -1,3 +1,4 @@
+import './styleguide.css' // first, so that the styles of the components win
 import { useLayoutEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import {
@@ -16,11 +17,11 @@ import Buttons from './Buttons.tsx'
 import Cards from './Cards.tsx'
 import Links from './Links.tsx'
 import Navigations from './Navigations.tsx'
+import Sections from './Sections.tsx'
 import Tags from './Tags.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import type { Theme } from '../components/ThemeSwitch.tsx'
 import type { Token } from './tokens.ts'
-import './styleguide.css'
 
 
 const copy = {
@@ -296,6 +297,7 @@ export default function Styleguide() {
           <Cards lang={lang} />
           {/* The key starts the preview again in the new language. */}
           <Navigations key={lang} lang={lang} theme={theme} onThemeChange={setTheme} />
+          <Sections lang={lang} />
         </section>
       </main>
     </div>

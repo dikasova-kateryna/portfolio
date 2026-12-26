@@ -13,6 +13,7 @@ const copy = {
       active: ['Figma', 'The selected filter'],
       primary: ['UX/UI', 'Category'],
       accent: ['New', 'Highlight'],
+      glass: ['Research', 'On colored sections'],
     },
     options: ['All', 'AI visuals', 'Posters', '2D illustration', 'Photography'],
   },
@@ -25,6 +26,7 @@ const copy = {
       active: ['Figma', 'Wybrany filtr'],
       primary: ['UX/UI', 'Kategoria'],
       accent: ['Nowe', 'Wyróżnienie'],
+      glass: ['Badania', 'Na kolorowych sekcjach'],
     },
     options: ['Wszystko', 'Wizualizacje AI', 'Plakaty', 'Ilustracja 2D', 'Fotografia'],
   },
@@ -37,12 +39,13 @@ const copy = {
       active: ['Figma', 'Вибраний фільтр'],
       primary: ['UX/UI', 'Категорія'],
       accent: ['Нове', 'Акцент'],
+      glass: ['Дослідження', 'На кольорових секціях'],
     },
     options: ['Усе', 'AI-візуали', 'Постери', '2D-ілюстрація', 'Фотографія'],
   },
 }
 
-const variants: TagVariant[] = ['default', 'active', 'primary', 'accent']
+const variants: TagVariant[] = ['default', 'active', 'primary', 'accent', 'glass']
 const states = ['default', 'hover', 'focus'] as const
 
 export default function Tags({ lang }: { lang: Lang }) {
@@ -55,7 +58,7 @@ export default function Tags({ lang }: { lang: Lang }) {
       <div className="sg-component">
         <ul className="sg-states">
           {variants.map((variant) => (
-            <li key={variant}>
+            <li key={variant} className={variant === 'glass' ? 'sg-on-color' : undefined}>
               <span>{variant}</span>
               <Tag variant={variant}>{t.examples[variant][0]}</Tag>
               <p>

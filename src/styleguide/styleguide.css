@@ -4,6 +4,8 @@ body {
 
 .sg {
   min-height: 100vh;
+  /* .sg-wide is 100vw, which includes the scrollbar. */
+  overflow-x: clip;
   background: var(--color-bg-default);
   color: var(--color-text-default);
   font: var(--text-body-m);
@@ -286,4 +288,28 @@ body {
 
 .sg-nav-open .mobile-menu {
   height: 844px;
+}
+
+.sg-preview {
+  margin-top: var(--spacing-md);
+}
+
+.sg-painted {
+  max-width: 487px;
+}
+
+/* A section takes the whole width of the window, as on a page. */
+.sg-wide {
+  width: 100vw;
+  margin: var(--spacing-md) calc(50% - 50vw) 0;
+}
+
+.sg .sg-on-color {
+  padding: var(--spacing-md);
+  background: var(--color-section-sky);
+  color: var(--color-text-on-light);
+
+  small {
+    color: inherit;
+  }
 }

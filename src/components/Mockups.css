@@ -1,0 +1,172 @@
+/* From Figma: "Projekt Portfolio rok 3", components Karuzela telefonów (298:5827) and the
+   laptop (285:5219). Everything inside scales with the width of the mockup:
+   --u is one unit of the drawing, 560 units wide for the phones. */
+.phones {
+  container-type: inline-size;
+  width: 100%;
+
+  > div {
+    --u: calc(100cqw / 560);
+
+    position: relative;
+    aspect-ratio: 1;
+  }
+}
+
+.phone {
+  position: absolute;
+  top: calc(106 * var(--u));
+  box-sizing: border-box;
+  width: calc(180 * var(--u));
+  height: calc(370 * var(--u));
+  padding: calc(7 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: var(--color-device-frame);
+  box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) calc(-8 * var(--u)) var(--alpha-black-20);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(23 * var(--u));
+    object-fit: cover;
+  }
+
+  /* The dark island at the top of the screen. */
+  &::after {
+    position: absolute;
+    top: calc(13 * var(--u));
+    left: 50%;
+    width: calc(54 * var(--u));
+    height: calc(15 * var(--u));
+    border-radius: var(--radius-full);
+    background: var(--color-device-island);
+    translate: -50%;
+    content: '';
+  }
+}
+
+.phone-left {
+  left: calc(60.9 * var(--u));
+  rotate: -8deg;
+}
+
+.phone-right {
+  left: calc(313.4 * var(--u));
+  rotate: 8deg;
+}
+
+.phone-main {
+  top: calc(38 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(236 * var(--u));
+  height: calc(484 * var(--u));
+  padding: calc(10 * var(--u));
+  border-radius: calc(40 * var(--u));
+  filter: drop-shadow(0 calc(24 * var(--u)) calc(24 * var(--u)) var(--alpha-black-35));
+
+  img {
+    border-radius: calc(31 * var(--u));
+  }
+
+  &::after {
+    top: calc(18 * var(--u));
+    width: calc(72 * var(--u));
+    height: calc(20 * var(--u));
+  }
+}
+
+/* The laptop: the drawing is 1280 units wide. --s is a unit of the loose screens,
+   which are larger next to the laptop on a phone. */
+.laptop {
+  container-type: inline-size;
+  width: 100%;
+
+  > div {
+    --u: calc(100cqw / 1280);
+    --s: var(--u);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(560 * var(--u));
+  }
+}
+
+.laptop-lid {
+  box-sizing: border-box;
+  width: calc(720 * var(--u));
+  height: calc(450 * var(--u));
+  padding: calc(18 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
+  background: var(--color-device-frame);
+  box-shadow: 0 calc(18 * var(--u)) calc(36 * var(--u)) calc(-10 * var(--u)) var(--alpha-black-20);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(4 * var(--u));
+    object-fit: cover;
+    object-position: 50% 0.6%;
+  }
+}
+
+.laptop-base {
+  width: calc(850 * var(--u));
+  height: calc(20 * var(--u));
+  border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u));
+  background: linear-gradient(var(--color-device-metal-from), var(--color-device-metal-to));
+
+  &::before {
+    display: block;
+    width: calc(140 * var(--u));
+    height: calc(8 * var(--u));
+    margin-inline: auto;
+    border-radius: 0 0 calc(5 * var(--u)) calc(5 * var(--u));
+    background: var(--color-device-notch);
+    content: '';
+  }
+}
+
+.laptop-shot {
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(320 * var(--s));
+  height: calc(200 * var(--s));
+  border: calc(6 * var(--s)) solid var(--base-white);
+  box-shadow: 0 calc(20 * var(--s)) calc(40 * var(--s)) calc(-6 * var(--s)) var(--alpha-black-25);
+  object-fit: cover;
+}
+
+.laptop-shot-left {
+  bottom: calc(141.4 * var(--u));
+  left: calc(66.6 * var(--u));
+  rotate: -4deg;
+}
+
+.laptop-shot-right {
+  right: calc(67.4 * var(--u));
+  bottom: calc(119.1 * var(--u));
+  object-position: 50% 99.3%;
+  rotate: 4deg;
+}
+
+@media (width < 768px) {
+  .laptop > div {
+    --u: calc(100cqw / 1212);
+    --s: calc(100cqw / 960);
+  }
+
+  .laptop-shot-left {
+    bottom: calc(-13 * var(--s));
+    left: calc(41 * var(--s));
+  }
+
+  .laptop-shot-right {
+    right: calc(42 * var(--s));
+    bottom: calc(-35 * var(--s));
+  }
+}

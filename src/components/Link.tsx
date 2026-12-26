@@ -3,12 +3,14 @@ import Icon from './Icon.tsx'
 import './Link.css'
 
 export type LinkProps = ComponentPropsWithRef<'a'> & {
-  href: string
+  /** Without an address the link is a label for something that is not ready yet. */
+  href?: string
   /**
    * arrow: leads further, such as "View case study";
-   * nav: in the menu, marked with aria-current="page" when active; text: underlined, no arrow.
+   * nav: in the menu, marked with aria-current="page" when active; text: underlined, no arrow;
+   * small: in the footer.
    */
-  variant?: 'arrow' | 'nav' | 'text'
+  variant?: 'arrow' | 'nav' | 'text' | 'small'
 }
 
 /** A text link. */

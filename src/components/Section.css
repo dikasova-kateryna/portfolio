@@ -1,0 +1,36 @@
+/* Shared by the sections of a page: full width, with the content no wider than the page. */
+.section {
+  box-sizing: border-box;
+  padding-inline: max(
+    var(--space-page-x),
+    (100% - var(--size-page-width)) / 2 + var(--space-page-x)
+  );
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+
+  :is(h1, h2, h3, p, ul, dl, dd) {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+.eyebrow {
+  color: var(--color-text-primary);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.eyebrow-wide {
+  letter-spacing: var(--tracking-eyebrow-wide);
+}
+
+@media (width < 768px) {
+  .section {
+    padding-inline: var(--space-page-x);
+  }
+}

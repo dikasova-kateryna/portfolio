@@ -4,14 +4,14 @@ import LanguageSwitch from './LanguageSwitch.tsx'
 import type { Lang } from './LanguageSwitch.tsx'
 import Link from './Link.tsx'
 import Logo from './Logo.tsx'
-import { cvFiles, navigationItems, navigationLabels } from './navigationItems.ts'
+import {
+  cvFiles,
+  navigationItems,
+  navigationLabels,
+  socialLinks,
+} from './navigationItems.ts'
 import type { PageId } from './navigationItems.ts'
 import './MobileMenu.css'
-
-const social = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/kateryna-dikasova/' },
-  { name: 'Behance', href: 'https://www.behance.net/DIKASOVA_Kateryna' },
-]
 
 export type MobileMenuProps = {
   lang: Lang
@@ -71,7 +71,7 @@ export default function MobileMenu({
           {t.cv}
         </Button>
         <div>
-          {social.map(({ name, href }) => (
+          {socialLinks.map(({ name, href }) => (
             <Link
               key={name}
               variant="text"

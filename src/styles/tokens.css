@@ -42,6 +42,16 @@
   --alpha-dark-55: rgb(26 26 26 / 55%);
   --alpha-white-70: rgb(255 255 255 / 70%);
   --alpha-white-14: rgb(255 255 255 / 14%);
+  /* From the home page; not Figma variables */
+  --alpha-white-22: rgb(255 255 255 / 22%);
+  --alpha-black-0: rgb(0 0 0 / 0%);
+  --alpha-black-20: rgb(0 0 0 / 20%);
+  --alpha-black-25: rgb(0 0 0 / 25%);
+  --alpha-black-35: rgb(0 0 0 / 35%);
+  --alpha-black-55: rgb(0 0 0 / 55%);
+  --alpha-black-70: rgb(0 0 0 / 70%);
+  --alpha-black-92: rgb(0 0 0 / 92%);
+  --alpha-navy-25: rgb(0 13 77 / 25%);
 
   /* ---------- Semantic colors: light-dark(Light, Dark) ---------- */
   --color-bg-default: light-dark(var(--neutral-50), var(--neutral-950));
@@ -80,11 +90,19 @@
   --color-glow-peach: var(--peach-300);
   --color-glow-sky: var(--sky-300);
 
+  /* The phones and the laptop on the home page; not Figma variables */
+  --color-device-frame: #1f1f21;
+  --color-device-island: #0d0d0f;
+  --color-device-metal-from: #c7c7cc;
+  --color-device-metal-to: #8c8c94;
+  --color-device-notch: #73737a;
+
   --color-number-from: light-dark(rgb(227 85 2 / 20%), rgb(255 178 132 / 70%));
   --color-number-to: light-dark(rgb(0 44 224 / 20%), rgb(137 160 255 / 75%));
   --color-number-glow: light-dark(rgb(137 160 255 / 0%), rgb(137 160 255 / 55%));
 
   /* ---------- Spacing ---------- */
+  --spacing-2: 2px; /* not a Figma variable */
   --spacing-xs: 4px;
   --spacing-6: 6px; /* not a Figma variable */
   --spacing-sm: 8px;
@@ -96,11 +114,16 @@
   --spacing-18: 18px; /* not a Figma variable */
   --spacing-20: 20px; /* not a Figma variable */
   --spacing-xl: 24px;
+  --spacing-28: 28px; /* not a Figma variable */
   --spacing-2xl: 32px;
+  --spacing-40: 40px; /* not a Figma variable */
   --spacing-3xl: 48px;
+  --spacing-56: 56px; /* not a Figma variable */
   --spacing-4xl: 64px;
+  --spacing-72: 72px; /* not a Figma variable */
   --spacing-80: 80px; /* not a Figma variable */
   --spacing-5xl: 96px;
+  --spacing-112: 112px; /* not a Figma variable */
   --spacing-6xl: 128px;
 
   /* ---------- Radius ---------- */
@@ -109,7 +132,7 @@
   --radius-full: 999px;
 
   /* ---------- Responsive: Desktop ---------- */
-  /* hero, hero-s, hero-uk and lead come from text styles, not Figma variables */
+  /* hero, hero-s, hero-uk, lead, pill and watermark come from the design, not Figma variables */
   --type-hero: 136px;
   --type-hero-s: 112px;
   --type-hero-uk: 106px;
@@ -121,6 +144,8 @@
   --type-h3: 28px;
   --type-lead: 24px;
   --type-body-l: 20px;
+  --type-pill: 28px;
+  --type-watermark: 300px;
 
   --space-page-x: 96px;
   --space-section-y: 120px;
@@ -136,7 +161,11 @@
   --tracking-h2: -0.02em;
   --tracking-h3: -0.01em;
   --tracking-menu: -0.02em;
+  --tracking-stat: -0.02em;
+  --tracking-watermark: -0.04em;
   --tracking-eyebrow: 0.08em;
+  --tracking-eyebrow-wide: 0.12em;
+  --tracking-steps: 0.14em;
   --tracking-tag: 0.04em;
 }
 
@@ -155,6 +184,9 @@
   --text-h1: 700 var(--type-h1) / 1.05 var(--font-heading);
   --text-h2: 700 var(--type-h2) / 1.1 var(--font-heading);
   --text-h3: 700 var(--type-h3) / 1.2 var(--font-heading);
+  --text-stat: 700 var(--type-stat) / 1 var(--font-heading);
+  --text-pill: 700 var(--type-pill) / 1.2 var(--font-heading); /* not a Figma style */
+  --text-watermark: 700 var(--type-watermark) / 1 var(--font-heading); /* not a Figma style */
   --text-menu: 700 34px / 1.1 var(--font-heading); /* open mobile menu; not a Figma style */
   --text-lead: 300 var(--type-lead) / 1.45 var(--font-body);
   --text-body-l: 400 var(--type-body-l) / 1.55 var(--font-body);
@@ -190,11 +222,30 @@
     --type-h3: 22px;
     --type-lead: 22px;
     --type-body-l: 17px;
+    --type-pill: 14px;
+    --type-watermark: 90px;
 
     --space-page-x: 20px;
     --space-section-y: 64px;
     --space-gap-l: 32px;
     --space-gap-m: 20px;
     --size-page-width: 390px;
+  }
+}
+
+/* ---------- Responsive: between Mobile and Desktop ---------- */
+/* Not in Figma: the largest sizes shrink with the window, in proportion to the 1280px frame. */
+@media (768px <= width < 1280px) {
+  :root {
+    --type-hero: 10.625vw;
+    --type-hero-s: 8.75vw;
+    --type-hero-uk: 8.28vw;
+    --type-display: 8.75vw;
+    --type-stat: 6.25vw;
+    --type-h1: 5.625vw;
+    --type-pill: 2.19vw;
+    --type-watermark: 23.4vw;
+
+    --space-page-x: 7.5vw;
   }
 }
