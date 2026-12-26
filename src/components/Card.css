@@ -1,0 +1,162 @@
+/* From Figma: "Projekt Portfolio rok 3", component Karta (137:728).
+   Figma has only the desktop layout and no states; the mobile layout and
+   the hover and focus of a linked medium card are ours.
+   The width comes from the place where the card is used.
+   [data-state] forces a state for the preview in the styleguide. */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  color: var(--color-text-default);
+
+  :is(p, h3, ul) {
+    margin: 0;
+    padding: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    font: var(--text-h3);
+    letter-spacing: var(--tracking-h3);
+    overflow-wrap: break-word;
+  }
+
+  .card-description {
+    color: var(--color-text-muted);
+    font: var(--text-body-m);
+  }
+}
+
+.card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  font: var(--text-body-s);
+  object-fit: cover;
+}
+
+.card-eyebrow {
+  color: var(--color-text-primary);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+/* ---------- Large ---------- */
+.card-large {
+  display: grid;
+  grid-template-columns: minmax(0, 600fr) minmax(0, 440fr);
+  gap: var(--spacing-3xl);
+  align-items: start;
+  padding-bottom: var(--spacing-3xl);
+  border-bottom: 1px solid var(--color-border-default);
+
+  .card-image {
+    aspect-ratio: 600 / 340;
+  }
+
+  .card-title {
+    font: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+
+  .card-description {
+    font: var(--text-body-l);
+  }
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  align-items: flex-start;
+}
+
+.card-role {
+  display: grid;
+  gap: var(--spacing-6);
+  color: var(--color-text-muted);
+  font: var(--text-body-m);
+
+  p:first-child {
+    color: var(--color-text-default);
+    font: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  list-style: none;
+}
+
+/* ---------- Medium ---------- */
+.card-medium {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+
+  .card-image {
+    aspect-ratio: 520 / 340;
+  }
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+
+  /* Makes the whole card clickable. */
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  &:hover,
+  .card[data-state='hover'] & {
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible,
+  .card[data-state='focus'] & {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Small ---------- */
+.card-small {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-default);
+
+  .card-title {
+    font: var(--text-button);
+    letter-spacing: normal;
+  }
+
+  .card-description {
+    font: var(--text-body-s);
+  }
+}
+
+.card-number {
+  color: var(--color-text-primary);
+  font: var(--text-h3);
+  letter-spacing: var(--tracking-h3);
+}
+
+@media (width < 768px) {
+  .card-large {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
