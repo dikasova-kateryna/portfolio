@@ -113,7 +113,7 @@ export default function Navigations(props: {
           <li>
             <span>{t.theme}</span>
             <ThemeSwitch
-              label={labels.lightTheme}
+              label={labels.darkTheme}
               theme={props.theme}
               onChange={props.onThemeChange}
             />

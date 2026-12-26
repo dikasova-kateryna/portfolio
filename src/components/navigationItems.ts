@@ -20,7 +20,7 @@ export const cvFiles: Record<Lang, string> = {
 }
 
 type Labels = Record<
-  PageId | 'cv' | 'menu' | 'open' | 'close' | 'language' | 'lightTheme' | 'newTab',
+  PageId | 'cv' | 'menu' | 'open' | 'close' | 'language' | 'darkTheme' | 'newTab',
   string
 >
 
@@ -37,7 +37,7 @@ export const navigationLabels: Record<Lang, Labels> = {
     open: 'Open menu',
     close: 'Close menu',
     language: 'Language',
-    lightTheme: 'Light theme',
+    darkTheme: 'Dark theme',
     newTab: 'opens in a new tab',
   },
   pl: {
@@ -52,7 +52,7 @@ export const navigationLabels: Record<Lang, Labels> = {
     open: 'Otwórz menu',
     close: 'Zamknij menu',
     language: 'Język',
-    lightTheme: 'Jasny motyw',
+    darkTheme: 'Ciemny motyw',
     newTab: 'otwiera się w nowej karcie',
   },
   uk: {
@@ -67,7 +67,7 @@ export const navigationLabels: Record<Lang, Labels> = {
     open: 'Відкрити меню',
     close: 'Закрити меню',
     language: 'Мова',
-    lightTheme: 'Світла тема',
+    darkTheme: 'Темна тема',
     newTab: 'відкриється в новій вкладці',
   },
 }
