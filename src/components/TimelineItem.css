@@ -1,0 +1,96 @@
+/* From Figma: "Projekt Portfolio rok 3", component Oś czasu / Element (135:684).
+   Figma has no states; hover and focus are ours. */
+.timeline-item {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 0 var(--spacing-3xl) calc(var(--spacing-md) + var(--spacing-2xl));
+
+  /* The line and the dot at its top. */
+  &::before,
+  &::after {
+    position: absolute;
+    top: 0;
+    left: calc(var(--spacing-md) / 2);
+    translate: -50%;
+    content: '';
+  }
+
+  &::before {
+    width: 1px;
+    height: 100%;
+    background: var(--timeline-line, var(--color-border-default));
+  }
+
+  &::after {
+    width: var(--spacing-md);
+    height: var(--spacing-md);
+    border-radius: 50%;
+    background: var(--timeline-dot, var(--color-bg-primary));
+  }
+
+  h3 {
+    font: var(--text-timeline);
+    letter-spacing: var(--tracking-timeline);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+  }
+
+  li,
+  a {
+    display: grid;
+    gap: var(--spacing-6);
+    justify-items: start;
+    color: var(--color-text-muted);
+    font: var(--text-body-s);
+  }
+
+  a {
+    color: var(--color-text-primary);
+    text-decoration: underline from-font;
+    text-underline-position: from-font;
+
+    &:hover {
+      color: var(--color-text-default);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-border-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  img {
+    display: block;
+    width: 160px;
+    height: 100px;
+    object-fit: cover;
+  }
+}
+
+.timeline-role {
+  font: var(--text-button);
+}
+
+.timeline-description {
+  color: var(--color-text-muted);
+  font: var(--text-body-m);
+}
+
+@media (width < 768px) {
+  .timeline-item {
+    gap: var(--spacing-6);
+    padding-left: calc(var(--spacing-md) + var(--spacing-lg));
+
+    ul {
+      flex-direction: column;
+    }
+  }
+}

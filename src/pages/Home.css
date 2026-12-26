@@ -1,26 +1,5 @@
 /* From Figma: "Projekt Portfolio rok 3", frames Strona Główna (155:650) and
    Strona Główna – Mobile (405:5405). Only the space between the components is set here. */
-:root {
-  scroll-padding-top: var(--spacing-80); /* the height of the sticky menu */
-}
-
-@media (width < 1200px) {
-  :root {
-    scroll-padding-top: var(--spacing-4xl);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: smooth;
-  }
-}
-
-body {
-  margin: 0;
-  background: var(--color-bg-default);
-}
-
 .home-heading {
   padding-block: var(--spacing-112) var(--spacing-56);
 }

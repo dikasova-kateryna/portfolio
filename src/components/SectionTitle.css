@@ -1,0 +1,24 @@
+/* From Figma: "Projekt Portfolio rok 3", component Tytuł sekcji (304:4593). */
+.section-title {
+  display: grid;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-2xl);
+  border-bottom: 1px solid var(--color-border-default);
+  color: var(--color-text-default);
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+}
+
+@media (width < 768px) {
+  .section-title {
+    text-align: center;
+  }
+}

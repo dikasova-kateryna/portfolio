@@ -9,9 +9,22 @@ import { navigationLabels } from '../components/navigationItems.ts'
 import ProjectBlock from '../components/ProjectBlock.tsx'
 import { behance, homeContent } from './homeContent.ts'
 
-// The two projects with their pictures, used by the home page and the styleguide.
+// The two projects, used by the home page, the experience page and the styleguide.
+// Each page can show other screens.
 
-export function Rowelo({ lang }: { lang: Lang }) {
+type RoweloPictures = { left: string; right: string; main: string }
+type EduPictures = { screen: string; left: string; right: string }
+
+const roweloHome = { left: roweloMap, right: roweloScan, main: roweloFilters }
+const eduHome = { screen: eduTasks, left: eduAnswer, right: eduAnswer }
+
+export function Rowelo({
+  lang,
+  pictures = roweloHome,
+}: {
+  lang: Lang
+  pictures?: RoweloPictures
+}) {
   return (
     <ProjectBlock
       layout="side"
@@ -20,12 +33,18 @@ export function Rowelo({ lang }: { lang: Lang }) {
       newTab={navigationLabels[lang].newTab}
       {...homeContent[lang].rowelo}
     >
-      <PhonesMockup left={roweloMap} right={roweloScan} main={roweloFilters} />
+      <PhonesMockup {...pictures} />
     </ProjectBlock>
   )
 }
 
-export function EduOsemka({ lang }: { lang: Lang }) {
+export function EduOsemka({
+  lang,
+  pictures = eduHome,
+}: {
+  lang: Lang
+  pictures?: EduPictures
+}) {
   return (
     <ProjectBlock
       layout="below"
@@ -33,7 +52,7 @@ export function EduOsemka({ lang }: { lang: Lang }) {
       newTab={navigationLabels[lang].newTab}
       {...homeContent[lang].eduOsemka}
     >
-      <LaptopMockup screen={eduTasks} left={eduAnswer} right={eduAnswer} />
+      <LaptopMockup {...pictures} />
     </ProjectBlock>
   )
 }

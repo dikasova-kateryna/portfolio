@@ -1,0 +1,38 @@
+/* From Figma: "Projekt Portfolio rok 3", component Statystyka (270:3700). */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: var(--spacing-xs);
+    align-content: start;
+  }
+
+  strong {
+    color: var(--color-text-primary);
+    font: var(--text-stat);
+    letter-spacing: var(--tracking-stat);
+  }
+
+  span {
+    color: var(--color-text-muted);
+    font: var(--text-body-s);
+  }
+}
+
+.stats-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (width < 768px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl) var(--spacing-lg);
+  }
+}

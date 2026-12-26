@@ -6,10 +6,13 @@ export type TagVariant = 'default' | 'active' | 'primary' | 'accent' | 'glass'
 
 type LabelProps = ComponentPropsWithRef<'span'> & {
   variant?: TagVariant
+  /** One letter in a colored circle before the text, for glass tags. */
+  icon?: string
   selected?: undefined
 }
 type FilterProps = ComponentPropsWithRef<'button'> & {
   variant?: undefined
+  icon?: undefined
   /** Makes the tag a filter: a button that is on or off. */
   selected: boolean
 }
@@ -18,11 +21,20 @@ export type TagProps = LabelProps | FilterProps
 
 export default function Tag(props: TagProps) {
   if (props.selected === undefined) {
-    const { variant = 'default', selected: _, className, ...rest } = props
-    return <span {...rest} className={classes(variant, className)} />
+    const { variant = 'default', icon, selected: _, className, children, ...rest } = props
+    return (
+      <span {...rest} className={classes(variant, className)}>
+        {icon && (
+          <span className="tag-icon" aria-hidden="true">
+            {icon}
+          </span>
+        )}
+        {children}
+      </span>
+    )
   }
 
-  const { variant: _, selected, className, ...rest } = props
+  const { variant: _, icon: __, selected, className, ...rest } = props
   return (
     <button
       type="button"

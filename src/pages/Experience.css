@@ -1,0 +1,201 @@
+/* From Figma: "Projekt Portfolio rok 3", frames Praca w zespole (156:900) and
+   Praca w zespole – Mobile (405:5914). Only the space between the components, the pictures
+   of the projects and the backgrounds are set here. */
+.experience-heading {
+  padding-block: var(--spacing-5xl) var(--spacing-56);
+}
+
+.experience-details {
+  display: grid;
+  gap: var(--spacing-3xl);
+  padding-block: var(--spacing-5xl);
+}
+
+.experience-part {
+  display: grid;
+  gap: var(--spacing-xl);
+
+  h4 {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* The heights are known before the pictures load, so that #birdies stays in its place. */
+.experience-design-system {
+  aspect-ratio: 1087 / 507;
+  object-fit: cover;
+  object-position: top;
+}
+
+.experience-themes {
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 485fr);
+  gap: var(--spacing-40);
+
+  > img {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 485 / 460;
+    object-fit: cover;
+  }
+}
+
+.experience-edu {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 308fr) minmax(0, 492fr) minmax(0, 268fr);
+  gap: var(--spacing-sm) var(--spacing-10);
+  align-items: start;
+
+  img:nth-child(1) {
+    aspect-ratio: 760 / 914;
+  }
+
+  img:nth-child(2) {
+    grid-row: 2;
+    aspect-ratio: 760 / 590;
+  }
+
+  img:nth-child(3) {
+    grid-row: span 2;
+    aspect-ratio: 1000 / 1218;
+  }
+
+  img:nth-child(4) {
+    grid-row: span 2;
+    aspect-ratio: 760 / 1531;
+  }
+}
+
+.experience-commercial,
+.experience-earlier {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--spacing-72);
+  padding-block: var(--space-section-y) var(--spacing-5xl);
+  overflow: hidden;
+
+  /* Blurred lights. */
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(80px);
+    translate: -50% -50%;
+  }
+}
+
+.experience-commercial {
+  &::before {
+    top: 880px;
+    left: 26.6%;
+    width: 440px;
+    height: 440px;
+    background: var(--color-glow-blue);
+    opacity: 0.26;
+    content: '';
+  }
+
+  &::after {
+    bottom: 20px;
+    left: 17.2%;
+    width: 170px;
+    height: 170px;
+    background: var(--color-glow-blue);
+    filter: blur(50px);
+    opacity: 0.3;
+    content: '';
+  }
+}
+
+.experience-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 236px));
+  gap: var(--space-gap-l);
+  justify-content: center;
+}
+
+/* Always blue, so it uses the colors of the dark theme. */
+.experience-earlier {
+  --timeline-line: var(--color-border-strong);
+  --timeline-dot: var(--color-bg-accent);
+
+  /* Lighter than in Figma, so that the small texts can be read: at least 4.5:1 on blue. */
+  --color-text-primary: var(--blue-100);
+  --color-text-muted: var(--neutral-200);
+
+  color-scheme: dark;
+  background: var(--color-bg-primary);
+
+  &::before {
+    top: 180px;
+    left: 71.9%;
+    width: 170px;
+    height: 170px;
+    background: var(--color-glow-orange);
+    filter: blur(50px);
+    opacity: 0.3;
+    content: '';
+  }
+}
+
+.experience-own {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.experience-videos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+@media (width < 768px) {
+  .experience-heading {
+    padding-block: var(--space-section-y);
+  }
+
+  .experience-details {
+    gap: var(--spacing-56);
+    padding-block: var(--space-section-y);
+  }
+
+  .experience-screens h4 {
+    text-align: center;
+  }
+
+  .experience-themes,
+  .experience-edu {
+    grid-template: none / minmax(0, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .experience-edu img:nth-child(n) {
+    grid-row: auto;
+  }
+
+  .experience-edu img:nth-child(4) {
+    width: 260px;
+    margin-inline: auto;
+  }
+
+  .experience-commercial,
+  .experience-earlier {
+    gap: var(--spacing-2xl);
+    padding-block: var(--space-section-y);
+  }
+
+  .experience-phones {
+    grid-template-columns: minmax(0, 236px);
+  }
+
+  .experience-videos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

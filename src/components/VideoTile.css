@@ -1,0 +1,75 @@
+/* From Figma: "Projekt Portfolio rok 3", component Wideo (270:3695), without the play button:
+   the video plays by itself. The dark gradient behind the title is ours. */
+.video-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 352 / 198;
+  margin: 0;
+  padding: var(--spacing-lg);
+  overflow: hidden;
+  background: var(--base-black);
+  color: var(--base-white);
+
+  video,
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  img[hidden] {
+    display: none;
+  }
+
+  video:focus-visible {
+    outline: 2px solid var(--base-white);
+    outline-offset: -2px;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 60% 0 0;
+    background: linear-gradient(var(--alpha-black-0), var(--alpha-black-70) 50%);
+    pointer-events: none;
+    content: '';
+  }
+
+  figcaption {
+    position: relative;
+    z-index: 1;
+    font: var(--text-button);
+    pointer-events: none;
+  }
+}
+
+/* Leaves room for the controls. */
+.video-tile-still {
+  padding-bottom: var(--spacing-72);
+
+  &::after {
+    display: none;
+  }
+
+  figcaption {
+    padding: var(--spacing-xs) var(--spacing-10);
+    background: var(--alpha-black-55);
+  }
+}
+
+.video-tile-label {
+  position: relative;
+  padding: var(--spacing-xs) var(--spacing-10);
+  border-radius: var(--radius-full);
+  background: var(--alpha-black-55);
+  font: var(--text-tag);
+  letter-spacing: var(--tracking-tag);
+  text-transform: uppercase;
+  pointer-events: none;
+}

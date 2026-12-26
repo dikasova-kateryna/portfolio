@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import aiContent from '../assets/home/ai-visual-content.webp'
 import birdies from '../assets/home/birdies.webp'
 import chasingWaves from '../assets/home/chasing-waves.webp'
@@ -15,7 +14,9 @@ import SloganBanner from '../components/SloganBanner.tsx'
 import WorkTile from '../components/WorkTile.tsx'
 import { behance, homeContent, workPages } from './homeContent.ts'
 import { EduOsemka, Rowelo } from './homeSections.tsx'
+import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
+import './page.css'
 import './Home.css'
 
 export default function Home() {
@@ -24,9 +25,7 @@ export default function Home() {
   const t = homeContent[lang]
   const { newTab } = navigationLabels[lang]
 
-  useEffect(() => {
-    document.title = 'Kateryna Dikasova'
-  }, [])
+  usePageStart('Kateryna Dikasova')
 
   return (
     <>

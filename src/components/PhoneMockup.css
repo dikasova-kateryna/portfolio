@@ -1,0 +1,97 @@
+/* From Figma: "Projekt Portfolio rok 3", components Makieta telefonu (288:5430)
+   and Motywy (286:5223). Figma has no states; hover and focus are ours. */
+.phone-mockup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  align-items: center;
+  width: 100%;
+  max-width: 236px;
+  color: var(--color-text-default);
+  font: var(--text-number);
+  letter-spacing: var(--tracking-h3);
+  text-align: center;
+  text-decoration: none;
+
+  &:any-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: var(--spacing-sm);
+  }
+}
+
+/* The phone scales with its width; the drawing is 236 units wide. */
+.phone-mockup-device {
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+
+  .phone {
+    --u: calc(100cqw / 236);
+
+    position: relative;
+    top: auto;
+    display: block;
+    width: 100%;
+    height: calc(484 * var(--u));
+    padding: calc(10 * var(--u));
+    border-radius: calc(40 * var(--u));
+
+    img {
+      border-radius: calc(31 * var(--u));
+    }
+
+    &::after {
+      top: calc(18 * var(--u));
+      width: calc(72 * var(--u));
+      height: calc(20 * var(--u));
+    }
+  }
+}
+
+/* The panels keep their colors in both themes of the site. */
+.themes-mockup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-40);
+
+  > div {
+    display: grid;
+    place-items: center;
+    padding: var(--spacing-xl);
+    background: var(--neutral-50);
+  }
+
+  > div:last-child {
+    background: var(--neutral-900);
+  }
+
+  .phone-mockup {
+    max-width: 180px;
+    color: var(--neutral-900);
+    font: var(--text-button);
+    letter-spacing: normal;
+  }
+
+  > div:last-child .phone-mockup {
+    color: var(--neutral-50);
+  }
+}
+
+@media (width < 768px) {
+  .themes-mockup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+
+    > div {
+      padding: var(--spacing-2xl) var(--spacing-xl);
+    }
+
+    .phone-mockup {
+      max-width: 230px;
+    }
+  }
+}

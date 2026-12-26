@@ -1,0 +1,60 @@
+/* From Figma: "Projekt Portfolio rok 3", component Etap procesu (314:4702). */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    /* The painted line. */
+    &::before {
+      height: 18px;
+      background: url('../assets/experience/line.webp') center / 100% 100% no-repeat;
+      content: '';
+    }
+  }
+
+  span:not(.tag) {
+    color: var(--color-text-primary);
+    font: var(--text-number);
+    letter-spacing: var(--tracking-h2);
+  }
+
+  strong {
+    color: var(--color-text-default);
+    font: var(--text-h3);
+    letter-spacing: var(--tracking-h3);
+    overflow-wrap: anywhere;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@media (width < 1024px) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
+/* The longest names fit in half of a phone, and break in the narrowest windows. */
+@media (width < 768px) {
+  .process-steps .tag {
+    padding-inline: var(--spacing-10);
+    white-space: normal;
+  }
+}
