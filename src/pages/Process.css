@@ -23,11 +23,11 @@
     z-index: -1;
     top: 400px;
     left: max(376px, 50% - 264px);
-    width: 440px;
-    height: 440px;
+    width: var(--size-glow-l);
+    height: var(--size-glow-l);
     border-radius: 50%;
     background: var(--color-glow-orange);
-    filter: blur(80px);
+    filter: blur(var(--blur-glow-l));
     opacity: 0.26;
     translate: -50% -50%;
     content: '';
@@ -70,8 +70,8 @@
     &::before {
       top: 230px;
       left: 50%;
-      width: 248px;
-      height: 248px;
+      width: var(--size-glow-m);
+      height: var(--size-glow-m);
     }
   }
 

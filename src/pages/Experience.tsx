@@ -47,6 +47,7 @@ import {
 } from './experienceImages.ts'
 import { homeContent } from './homeContent.ts'
 import { EduOsemka, Rowelo } from './homeSections.tsx'
+import { pageTitle } from './siteMeta.ts'
 import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
 import './page.css'
@@ -58,7 +59,7 @@ export default function Experience() {
   const t = experienceContent[lang]
   const { newTab } = navigationLabels[lang]
 
-  usePageStart(`${t.hero.title} · Kateryna Dikasova`)
+  usePageStart(pageTitle(t.hero.title), t.hero.lead)
 
   return (
     <>

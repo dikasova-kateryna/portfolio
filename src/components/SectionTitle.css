@@ -3,7 +3,7 @@
   display: grid;
   gap: var(--spacing-md);
   padding-bottom: var(--spacing-2xl);
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: var(--border-thin) solid var(--color-border-default);
   color: var(--color-text-default);
 
   h2,

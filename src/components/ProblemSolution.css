@@ -26,12 +26,9 @@
   background: var(--color-section-peach);
   color: var(--color-text-on-light);
 
-  span,
-  h4 {
-    color: var(--color-text-accent);
-  }
-
+  /* The title is not orange as in Figma, so that it can be read: at least 4.5:1. */
   span {
+    color: var(--color-text-accent);
     font: var(--text-display);
     line-height: 0.8;
     letter-spacing: var(--tracking-display);
@@ -56,8 +53,8 @@
     align-items: center;
 
     &::before {
-      width: 14px;
-      height: 14px;
+      width: var(--spacing-14);
+      height: var(--spacing-14);
       border-radius: 50%;
       background: currentcolor;
       content: '';
@@ -76,7 +73,7 @@
 
 .result {
   background: var(--color-bg-default);
-  box-shadow: 0 12px 32px var(--alpha-navy-10);
+  box-shadow: var(--shadow-card);
   color: var(--color-text-default);
 
   h4 {

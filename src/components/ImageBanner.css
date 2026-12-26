@@ -4,7 +4,7 @@
   position: relative;
   display: grid;
   grid-template: 100% / 100%;
-  height: 480px;
+  height: var(--size-banner);
   overflow: hidden;
   color: var(--base-white);
 
@@ -36,7 +36,7 @@
     gap: var(--spacing-md);
     align-self: end;
     padding: var(--spacing-3xl);
-    text-shadow: 0 2px 12px var(--alpha-black-55);
+    text-shadow: var(--shadow-text);
   }
 
   h3 {
@@ -45,7 +45,7 @@
   }
 
   p {
-    max-width: 720px;
+    max-width: var(--size-text);
     font: var(--text-body-l);
   }
 
@@ -70,8 +70,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--base-white);
-      outline-offset: 2px;
+      outline: var(--border-focus) solid var(--base-white);
+      outline-offset: var(--spacing-2);
     }
   }
 }

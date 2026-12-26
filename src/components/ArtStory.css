@@ -41,6 +41,11 @@
     letter-spacing: var(--tracking-h3);
   }
 
+  /* An outline in the color of the section keeps the titles readable on the strokes. */
+  li h3 {
+    text-shadow: var(--shadow-outline-peach);
+  }
+
   h3 span {
     padding-bottom: var(--spacing-xs);
     color: var(--color-text-primary);
@@ -92,7 +97,7 @@
 
   /* The photo of the painting is above the video. */
   li:nth-child(2) {
-    padding-top: 120px;
+    padding-top: var(--space-section-y);
 
     .video-tile {
       order: 1;
@@ -156,7 +161,7 @@
     }
 
     ol {
-      grid-template-columns: minmax(0, 480px);
+      grid-template-columns: minmax(0, var(--size-column));
       gap: var(--spacing-3xl);
       justify-content: center;
     }

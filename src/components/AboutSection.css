@@ -73,7 +73,7 @@
   width: calc(150 * var(--u));
   height: calc(150 * var(--u));
   border-radius: 50%;
-  background: var(--color-bg-accent);
+  background: var(--color-bg-cta); /* darker than in Figma: at least 4.5:1 */
   color: var(--base-white);
   font: var(--text-button);
   font-size: calc(16 * var(--u));
@@ -156,7 +156,7 @@
 
     &::before {
       flex: 1;
-      height: 1px;
+      height: var(--border-thin);
       min-width: var(--spacing-sm);
       background: var(--color-border-strong);
       content: '';
@@ -176,7 +176,7 @@
 .about-signature {
   position: relative;
   display: block;
-  width: 300px;
+  width: var(--size-signature);
   max-width: 100%;
   aspect-ratio: 300 / 103;
   overflow: hidden;
@@ -206,7 +206,7 @@
 
   .about-collage {
     width: 100%;
-    max-width: 470px;
+    max-width: var(--size-collage);
     margin-inline: auto;
 
     > div {

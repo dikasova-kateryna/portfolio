@@ -52,10 +52,10 @@ export default function ContactSection(props: ContactSectionProps) {
             : {
                 target: '_blank',
                 rel: 'noreferrer',
-                'aria-label': `${portfolio.label}, ${t.newTab}`,
+                'aria-label': `${portfolio.note} ${portfolio.label}, ${t.newTab}`,
               })}
         >
-          <span>{portfolio.note}</span>
+          <span>{portfolio.note}</span>{' '}
           <strong>{portfolio.label}</strong>
         </a>
         <div className="contact-cvs">

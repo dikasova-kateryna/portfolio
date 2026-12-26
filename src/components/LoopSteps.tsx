@@ -1,4 +1,4 @@
-import strokes from '../assets/home/strokes.webp'
+import { strokes } from './strokes.ts'
 import './LoopSteps.css'
 
 /** Steps that repeat, in circles on a painted line. The section around it cuts the line off. */
@@ -7,7 +7,7 @@ export default function LoopSteps(props: { title: string; steps: string[]; note:
     <div className="loop">
       <h3>{props.title}</h3>
       <div className="loop-line">
-        <img src={strokes} alt="" loading="lazy" />
+        <img {...strokes} sizes="134vw" alt="" loading="lazy" />
         <ol>
           {props.steps.map((step, index) => (
             <li key={step}>

@@ -2,6 +2,8 @@ import './styleguide.css' // first, so that the styles of the components win
 import { useLayoutEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import {
+  blurs,
+  borders,
   describe,
   fonts,
   groupBy,
@@ -9,6 +11,7 @@ import {
   radius,
   responsive,
   semantic,
+  shadows,
   spacing,
   textStyles,
   tracking,
@@ -44,6 +47,9 @@ const copy = {
     tracking: 'Letter spacing',
     spacing: 'Spacing',
     radius: 'Radius',
+    borders: 'Borders',
+    blurs: 'Blur',
+    shadows: 'Shadows',
     responsive: 'Responsive sizes',
     token: 'Token',
     desktop: 'Desktop',
@@ -65,6 +71,9 @@ const copy = {
     tracking: 'Odstępy między literami',
     spacing: 'Odstępy',
     radius: 'Zaokrąglenia',
+    borders: 'Obramowania',
+    blurs: 'Rozmycie',
+    shadows: 'Cienie',
     responsive: 'Rozmiary responsywne',
     token: 'Token',
     desktop: 'Komputer',
@@ -86,6 +95,9 @@ const copy = {
     tracking: 'Міжлітерний інтервал',
     spacing: 'Відступи',
     radius: 'Заокруглення',
+    borders: 'Рамки',
+    blurs: 'Розмиття',
+    shadows: 'Тіні',
     responsive: 'Адаптивні розміри',
     token: 'Токен',
     desktop: 'Комп’ютер',
@@ -264,6 +276,53 @@ export default function Styleguide() {
                 <code>{name}</code>
                 <small>{value}</small>
                 <div className="sg-radius" style={{ borderRadius: `var(${name})` }} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t.borders}</h2>
+          <ul className="sg-rows">
+            {borders.map(({ name, value }) => (
+              <li className="sg-row" key={name}>
+                <code>{name}</code>
+                <small>{value}</small>
+                <div className="sg-border" style={{ borderTopWidth: `var(${name})` }} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t.blurs}</h2>
+          <ul className="sg-rows">
+            {blurs.map(({ name, value }) => (
+              <li className="sg-row" key={name}>
+                <code>{name}</code>
+                <small>{value}</small>
+                <div className="sg-blur" style={{ filter: `blur(var(${name}))` }} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t.shadows}</h2>
+          <ul className="sg-rows">
+            {shadows.map(({ name, value }) => (
+              <li className="sg-row" key={name}>
+                <code>{name}</code>
+                <small>{value}</small>
+                <div
+                  className="sg-shadow"
+                  // The tokens for texts are not shadows of a box.
+                  style={{
+                    [/text|outline/.test(name) ? 'textShadow' : 'boxShadow']: `var(${name})`,
+                  }}
+                >
+                  Aa
+                </div>
               </li>
             ))}
           </ul>

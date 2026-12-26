@@ -3,8 +3,8 @@
    height depends on the length of the text. Small text is darker than in Figma, so that it
    can be read on the colored section. */
 .life-path {
-  --photo: 96px;
-  --dot: 18px;
+  --photo: var(--size-path-photo);
+  --dot: var(--spacing-18);
   --gap: var(--spacing-6);
 
   display: grid;
@@ -32,8 +32,8 @@
     box-sizing: content-box;
     width: var(--dot);
     height: var(--dot);
-    margin-top: -4px;
-    border: 4px solid var(--color-bg-default);
+    margin-top: calc(-1 * var(--spacing-xs));
+    border: var(--spacing-xs) solid var(--color-bg-default);
     border-radius: 50%;
     background: var(--color-bg-primary);
     content: '';
@@ -46,8 +46,8 @@
     width: var(--photo);
     height: var(--photo);
     border-radius: 50%;
-    outline: 1.5px dashed var(--neutral-300);
-    outline-offset: -1.5px;
+    outline: var(--border-medium) dashed var(--neutral-300);
+    outline-offset: calc(-1 * var(--border-medium));
     object-fit: cover;
   }
 
@@ -82,12 +82,12 @@
     text-underline-position: from-font;
 
     &:hover {
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: var(--border-bold);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-text-on-light);
-      outline-offset: 2px;
+      outline: var(--border-focus) solid var(--color-text-on-light);
+      outline-offset: var(--spacing-2);
     }
   }
 
@@ -108,11 +108,11 @@
 }
 
 .life-path-wave {
-  top: calc(var(--photo) + var(--spacing-md) + var(--dot) / 2 - 30px);
+  top: calc(var(--photo) + var(--spacing-md) + var(--dot) / 2 - var(--size-path-wave) / 2);
   left: 50%;
   width: calc(100% + var(--gap));
-  height: 60px;
-  stroke-width: 3px;
+  height: var(--size-path-wave);
+  stroke-width: var(--spacing-3);
   stroke-dasharray: 2 10;
 
   li:nth-child(even) > & {
@@ -132,11 +132,9 @@
 
 @media (width < 768px) {
   .life-path {
-    --photo: 124px;
-
     grid-auto-columns: auto;
     grid-auto-flow: row;
-    grid-template-columns: minmax(0, 480px);
+    grid-template-columns: minmax(0, var(--size-column));
     gap: var(--spacing-72);
     justify-content: center;
 
@@ -176,7 +174,7 @@
     left: calc(var(--photo) / 2);
     width: calc(100% - var(--photo));
     height: var(--spacing-72);
-    stroke-width: 2px;
+    stroke-width: var(--border-bold);
     stroke-dasharray: 6 6;
 
     li:nth-child(even) > & {

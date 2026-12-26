@@ -24,7 +24,7 @@ body {
   main > section {
     margin-top: var(--space-gap-l);
     padding-top: var(--spacing-xl);
-    border-top: 1px solid var(--color-border-default);
+    border-top: var(--border-thin) solid var(--color-border-default);
   }
 
   h1,
@@ -59,7 +59,7 @@ body {
 
   code {
     font-family: ui-monospace, Consolas, monospace;
-    font-size: 13px;
+    font-size: 0.8125em;
     overflow-wrap: anywhere;
   }
 
@@ -76,7 +76,7 @@ body {
   th,
   td {
     padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 0;
-    border-bottom: 1px solid var(--color-border-default);
+    border-bottom: var(--border-thin) solid var(--color-border-default);
     text-align: start;
   }
 }
@@ -91,7 +91,7 @@ body {
   align-items: center;
   padding: var(--spacing-md) var(--spacing-xl);
   background: var(--color-bg-default);
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: var(--border-thin) solid var(--color-border-default);
 
   strong {
     margin-inline-end: auto;
@@ -100,10 +100,10 @@ body {
 
 .sg-switch {
   display: flex;
-  border: 1px solid var(--color-border-strong);
+  border: var(--border-thin) solid var(--color-border-strong);
 
   button {
-    min-height: 40px;
+    min-height: var(--spacing-40);
     padding: 0 var(--spacing-lg);
     border: 0;
     background: transparent;
@@ -118,8 +118,8 @@ body {
   }
 
   button:focus-visible {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 }
 
@@ -147,21 +147,21 @@ body {
 /* The stripes show through colors that are partly transparent. */
 .sg-swatch {
   margin-bottom: var(--spacing-sm);
-  border: 1px solid var(--color-border-default);
+  border: var(--border-thin) solid var(--color-border-default);
   background: repeating-linear-gradient(
     45deg,
-    var(--neutral-400) 0 6px,
-    var(--neutral-600) 6px 12px
+    var(--neutral-400) 0 var(--spacing-6),
+    var(--neutral-600) var(--spacing-6) var(--spacing-md)
   );
 
   div {
-    height: 80px;
+    height: var(--spacing-80);
   }
 }
 
 .sg-rows li {
   padding-block: var(--spacing-md);
-  border-bottom: 1px solid var(--color-border-default);
+  border-bottom: var(--border-thin) solid var(--color-border-default);
 }
 
 .sg-text {
@@ -181,12 +181,32 @@ body {
   align-items: center;
 
   code {
-    width: 160px;
+    width: var(--size-thumbnail);
   }
 
   small {
-    width: 64px;
+    min-width: var(--spacing-4xl);
   }
+}
+
+.sg-border {
+  width: var(--spacing-5xl);
+  border-top: 0 solid var(--color-border-strong);
+}
+
+.sg-blur {
+  width: var(--spacing-5xl);
+  height: var(--spacing-5xl);
+  margin: var(--spacing-3xl);
+  border-radius: 50%;
+  background: var(--color-glow-orange);
+}
+
+.sg-shadow {
+  margin: var(--spacing-lg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: var(--color-bg-default);
+  font: var(--text-h3);
 }
 
 .sg-tracking {
@@ -194,13 +214,13 @@ body {
 }
 
 .sg-space {
-  height: 24px;
+  height: var(--spacing-xl);
   background: var(--color-bg-primary);
 }
 
 .sg-radius {
-  width: 96px;
-  height: 48px;
+  width: var(--spacing-5xl);
+  height: var(--spacing-3xl);
   background: var(--color-bg-accent);
 }
 
@@ -261,7 +281,7 @@ body {
 .sg-nav {
   isolation: isolate;
   margin-top: var(--spacing-md);
-  border: 1px solid var(--color-border-default);
+  border: var(--border-thin) solid var(--color-border-default);
 }
 
 /* The frame widths from Figma. A narrow window scrolls the desktop version sideways.

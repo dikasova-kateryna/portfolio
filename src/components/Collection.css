@@ -4,7 +4,7 @@
 .collection {
   position: relative;
   display: grid;
-  min-height: clamp(720px, 56.25vw, 900px);
+  min-height: clamp(var(--size-collection-min), 56.25vw, var(--size-collection-max));
   overflow: hidden;
   background: var(--base-black);
 
@@ -36,7 +36,7 @@
     var(--alpha-black-92)
   );
   color: var(--base-white);
-  text-shadow: 0 2px 10px var(--alpha-black-55);
+  text-shadow: var(--shadow-text);
 
   .eyebrow,
   h2 {
@@ -68,8 +68,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--base-white);
-      outline-offset: 2px;
+      outline: var(--border-focus) solid var(--base-white);
+      outline-offset: var(--spacing-2);
     }
   }
 }
@@ -96,8 +96,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--base-white);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--base-white);
+    outline-offset: var(--spacing-2);
   }
 
   .video-tile {
@@ -110,7 +110,7 @@
 .collection-description {
   align-self: end;
   justify-self: end;
-  max-width: 600px;
+  max-width: var(--size-text-s);
   font: var(--text-body-l);
   text-align: right;
 }
@@ -133,7 +133,7 @@
 
 @media (width < 768px) {
   .collection {
-    min-height: 640px;
+    min-height: var(--size-collection-min);
   }
 
   .collection-content {

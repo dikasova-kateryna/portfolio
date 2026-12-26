@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import VideoTile from './VideoTile.tsx'
 import type { VideoTileProps } from './VideoTile.tsx'
@@ -30,6 +31,18 @@ export type CollectionProps = CollectionLook & {
 /** A series of works: one picture as wide as the window, with smaller ones on top of it. */
 export default function Collection(props: CollectionProps) {
   const { image, thumbnails, video, href } = props
+  const row = useRef<HTMLDivElement>(null)
+  const [scrolls, setScrolls] = useState(false)
+
+  // Not every browser lets the keyboard scroll a row, so it gets focus when it does not fit.
+  useEffect(() => {
+    const element = row.current!
+    const observer = new ResizeObserver(() =>
+      setScrolls(element.scrollWidth > element.clientWidth),
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <article className="collection" id={props.id}>
@@ -60,7 +73,11 @@ export default function Collection(props: CollectionProps) {
             </a>
           )}
         </h2>
-        <div className="collection-thumbnails">
+        <div
+          ref={row}
+          className="collection-thumbnails"
+          {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': props.title })}
+        >
           {thumbnails.map((thumbnail) => (
             <Thumbnail key={thumbnail.src} href={href}>
               <img {...thumbnail} alt="" loading="lazy" />

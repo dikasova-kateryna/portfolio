@@ -15,7 +15,7 @@
 
     /* The painted line. */
     &::before {
-      height: 18px;
+      height: var(--spacing-18);
       background: url('../assets/experience/line.webp') center / 100% 100% no-repeat;
       content: '';
     }
@@ -59,7 +59,7 @@
   gap: var(--spacing-20);
 
   > li {
-    border-top: 2px solid var(--color-text-on-light);
+    border-top: var(--border-bold) solid var(--color-text-on-light);
   }
 }
 

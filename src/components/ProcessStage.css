@@ -6,7 +6,7 @@
   align-items: center;
   padding-block: var(--spacing-112);
 
-  h2 {
+  h3 {
     font: var(--text-h1);
     letter-spacing: var(--tracking-h1);
   }

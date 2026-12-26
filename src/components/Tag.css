@@ -15,7 +15,7 @@
 }
 
 .tag-default {
-  border: 1px solid var(--color-border-default);
+  border: var(--border-thin) solid var(--color-border-default);
   background: transparent;
 }
 
@@ -41,13 +41,13 @@
   font: var(--text-button);
   letter-spacing: normal;
   text-transform: none;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(var(--blur-glass-s));
 
   /* A gradient border: the mask leaves only the edge. */
   &::before {
     position: absolute;
     inset: 0;
-    padding: 0.75px;
+    padding: calc(var(--border-medium) / 2);
     border-radius: inherit;
     background: linear-gradient(to right, var(--orange-500), var(--blue-500));
     mask:
@@ -60,8 +60,8 @@
 .tag-icon {
   display: inline-grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: var(--spacing-20);
+  height: var(--spacing-20);
   margin-right: var(--spacing-sm);
   border-radius: 50%;
   background: linear-gradient(to right, var(--orange-500), var(--blue-500));
@@ -77,12 +77,12 @@
   }
 
   &:is(:focus-visible, [data-state='focus']) {
-    outline: 2px solid var(--color-border-primary);
-    outline-offset: 2px;
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-2);
   }
 
   /* Keeps the size of a filter when it is selected. */
   &.tag-active {
-    border: 1px solid var(--color-bg-inverse);
+    border: var(--border-thin) solid var(--color-bg-inverse);
   }
 }

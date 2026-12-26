@@ -20,7 +20,7 @@ export default function ProcessStage(props: ProcessStageProps) {
     <section className={`section stage stage-${props.background ?? 'default'}`}>
       <div className="stage-content">
         <p className="stage-number">{props.number}</p>
-        <h2>{props.title}</h2>
+        <h3>{props.title}</h3>
         <p className="stage-description">{props.description}</p>
         <ul className="stage-methods">
           {props.methods.map((method) => (

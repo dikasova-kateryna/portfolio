@@ -1,6 +1,8 @@
 import aiContent from '../assets/home/ai-visual-content.webp'
 import birdies from '../assets/home/birdies.webp'
+import chasingWavesSmall from '../assets/home/chasing-waves-720.webp'
 import chasingWaves from '../assets/home/chasing-waves.webp'
+import stillLifeSmall from '../assets/home/still-life-720.webp'
 import stillLife from '../assets/home/still-life.webp'
 import AboutSection from '../components/AboutSection.tsx'
 import ContactSection from '../components/ContactSection.tsx'
@@ -14,6 +16,7 @@ import SloganBanner from '../components/SloganBanner.tsx'
 import WorkTile from '../components/WorkTile.tsx'
 import { behance, homeContent, workPages } from './homeContent.ts'
 import { EduOsemka, Rowelo } from './homeSections.tsx'
+import { role, siteName } from './siteMeta.ts'
 import { usePageStart } from './usePageStart.ts'
 import { usePreferences } from './usePreferences.ts'
 import './page.css'
@@ -25,7 +28,7 @@ export default function Home() {
   const t = homeContent[lang]
   const { newTab } = navigationLabels[lang]
 
-  usePageStart('Kateryna Dikasova')
+  usePageStart(`${siteName} · ${role}`, t.about.description)
 
   return (
     <>
@@ -33,8 +36,8 @@ export default function Home() {
       <main>
         <Hero
           lang={lang}
-          name="Kateryna Dikasova"
-          role="UI/UX & 2D Designer"
+          name={siteName}
+          role={role}
           projectsHref="#projekty"
           {...t.hero}
         />
@@ -57,6 +60,7 @@ export default function Home() {
           <div className="home-works">
             <WorkTile
               image={chasingWaves}
+              imageSmall={chasingWavesSmall}
               href={workPages.chasingWaves}
               {...t.chasingWaves}
             />
@@ -68,6 +72,7 @@ export default function Home() {
             />
             <WorkTile
               image={stillLife}
+              imageSmall={stillLifeSmall}
               href={behance.stillLife}
               newTab={newTab}
               {...t.stillLife}

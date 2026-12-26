@@ -1,10 +1,20 @@
 import { useEffect } from 'react'
 
-/** Sets the title of the page and goes to the section from the address, such as #birdies. */
-export function usePageStart(title: string) {
+/**
+ * Sets the title and the description in the language of the page, and goes to the section from
+ * the address, such as #birdies. Before that the page has the English ones from vite.pages.ts.
+ */
+export function usePageStart(title: string, description: string) {
   useEffect(() => {
     document.title = title
-  }, [title])
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.name = 'description'
+      document.head.append(meta)
+    }
+    meta.content = description
+  }, [title, description])
 
   // The browser looks for the section before the page is ready, so it has to be done here.
   // The fonts can change the height of the page, so it is repeated when they are loaded,
@@ -22,10 +32,13 @@ export function usePageStart(title: string) {
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
 
     scroll()
-    void document.fonts.ready.then(() => active && scroll())
+    const again = () => active && scroll()
+    void document.fonts.ready.then(again)
+    document.fonts.addEventListener('loadingdone', again)
     events.forEach((name) => window.addEventListener(name, stop, { passive: true }))
     return () => {
       stop()
+      document.fonts.removeEventListener('loadingdone', again)
       events.forEach((name) => window.removeEventListener(name, stop))
     }
   }, [])

@@ -1,7 +1,7 @@
 /* From Figma: "Projekt Portfolio rok 3", component Projekt z doświadczenia (284:5248). */
 .work-project {
   display: grid;
-  grid-template-columns: minmax(0, 236px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--size-phone)) minmax(0, 1fr);
   gap: var(--space-gap-l);
   align-items: center;
   width: 100%;

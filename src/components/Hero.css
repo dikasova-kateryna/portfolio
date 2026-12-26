@@ -6,7 +6,7 @@
 
   /* The painted word looks equally wide in every language, and its letters start
      at the same distance under the baseline of the slogan. */
-  --word-width: min(461px, 36vw);
+  --word-width: min(var(--size-hero-word), 36vw);
   --word-offset: calc(0.117 * var(--word-width));
 
   display: flex;
@@ -14,7 +14,7 @@
   gap: var(--spacing-xl);
   align-items: center;
   justify-content: center;
-  min-height: 760px;
+  min-height: var(--size-screen);
   padding-block: var(--spacing-5xl);
   overflow: hidden;
   text-align: center;
@@ -32,20 +32,20 @@
   &::before {
     top: 350px;
     left: 26.6%;
-    width: 440px;
-    height: 440px;
+    width: var(--size-glow-l);
+    height: var(--size-glow-l);
     background: var(--color-glow-orange);
-    filter: blur(80px);
+    filter: blur(var(--blur-glow-l));
     opacity: 0.26;
   }
 
   &::after {
     top: 560px;
     left: 81.25%;
-    width: 170px;
-    height: 170px;
+    width: var(--size-glow-s);
+    height: var(--size-glow-s);
     background: var(--color-glow-blue);
-    filter: blur(50px);
+    filter: blur(var(--blur-glow-s));
     opacity: 0.3;
   }
 
@@ -98,7 +98,7 @@
   /* The same size in every language, whatever the length of the text. */
   .btn {
     justify-content: center;
-    width: 300px;
+    width: var(--size-hero-button);
     padding-inline: var(--spacing-sm);
     white-space: nowrap;
   }
@@ -121,7 +121,7 @@
 
 @media (width < 768px) {
   .hero {
-    --word-width: 227px;
+    --word-width: var(--size-hero-word);
     --word-offset: calc(0.014 * var(--word-width));
 
     min-height: 0;
@@ -130,9 +130,9 @@
     &::before {
       top: 200px;
       left: 45.8%;
-      width: 248px;
-      height: 248px;
-      filter: blur(45px);
+      width: var(--size-glow-m);
+      height: var(--size-glow-m);
+      filter: blur(var(--blur-glow-m));
     }
 
     &::after {

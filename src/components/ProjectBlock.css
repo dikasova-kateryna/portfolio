@@ -4,6 +4,11 @@
   overflow: hidden;
   color: var(--color-text-on-light);
 
+  /* The small texts are darker than in Figma, so that they can be read: at least 4.5:1. */
+  .eyebrow {
+    color: inherit;
+  }
+
   h3 {
     font: var(--text-display);
     letter-spacing: var(--tracking-display);
@@ -27,7 +32,6 @@
     font: var(--text-eyebrow);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    opacity: 0.6;
   }
 
   dd {
@@ -78,6 +82,10 @@
   letter-spacing: var(--tracking-watermark);
   white-space: nowrap;
   user-select: none;
+
+  &::before {
+    content: attr(data-text);
+  }
 }
 
 .project-side .project-inner {
@@ -85,7 +93,7 @@
   grid-template-columns: minmax(0, 504fr) minmax(0, 672fr);
   align-items: center;
   padding: var(--spacing-40) var(--spacing-sm) var(--spacing-40) var(--space-page-x);
-  min-height: 760px;
+  min-height: var(--size-screen);
 }
 
 .project-side .project-watermark {

@@ -30,9 +30,7 @@ export default function ProjectBlock(props: ProjectBlockProps) {
   return (
     <article className={`section project project-${props.layout}`} aria-labelledby={titleId}>
       <div className="project-inner">
-        <span className="project-watermark" aria-hidden="true">
-          {props.title}
-        </span>
+        <span className="project-watermark" data-text={props.title} aria-hidden="true" />
         <div className="project-content">
           <p className="eyebrow eyebrow-wide">{props.eyebrow}</p>
           <h3 id={titleId}>{props.title}</h3>

@@ -1,4 +1,4 @@
-import strokes from '../assets/home/strokes.webp'
+import { strokes } from './strokes.ts'
 import './Section.css'
 import './SloganBanner.css'
 
@@ -6,7 +6,7 @@ import './SloganBanner.css'
 export default function SloganBanner(props: { slogan: string[]; skills: string[] }) {
   return (
     <section className="section slogan">
-      <img src={strokes} alt="" loading="lazy" />
+      <img {...strokes} sizes="134vw" alt="" loading="lazy" />
       <p>
         {props.slogan.map((word) => (
           <span key={word}>{word} </span>

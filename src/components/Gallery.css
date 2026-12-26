@@ -28,8 +28,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--gallery-focus, var(--color-border-primary));
-    outline-offset: 4px;
+    outline: var(--border-focus) solid var(--gallery-focus, var(--color-border-primary));
+    outline-offset: var(--spacing-xs);
   }
 }
 

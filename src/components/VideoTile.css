@@ -29,8 +29,8 @@
   }
 
   video:focus-visible {
-    outline: 2px solid var(--base-white);
-    outline-offset: -2px;
+    outline: var(--border-focus) solid var(--base-white);
+    outline-offset: calc(-1 * var(--spacing-2));
   }
 
   &::after {
