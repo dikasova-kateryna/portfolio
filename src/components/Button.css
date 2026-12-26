@@ -70,26 +70,3 @@
   border-color: var(--color-border-default);
   background: transparent;
 }
-
-/* The files are 17.5px: a 16px icon plus the ends of its lines. The color comes from the text. */
-.btn-icon {
-  position: relative;
-  flex: none;
-  width: var(--spacing-lg);
-  height: var(--spacing-lg);
-
-  &::before {
-    position: absolute;
-    inset: -4.69%;
-    background: currentColor;
-    content: '';
-  }
-}
-
-.btn-icon-arrow-right::before {
-  mask: url('../assets/icons/arrow-right.svg') center / 100% 100% no-repeat;
-}
-
-.btn-icon-arrow-down::before {
-  mask: url('../assets/icons/arrow-down.svg') center / 100% 100% no-repeat;
-}

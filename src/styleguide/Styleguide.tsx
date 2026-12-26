@@ -13,6 +13,7 @@ import {
   tracking,
 } from './tokens.ts'
 import Buttons from './Buttons.tsx'
+import Links from './Links.tsx'
 import type { Token } from './tokens.ts'
 import './styleguide.css'
 
@@ -265,6 +266,7 @@ export default function Styleguide() {
         <section>
           <h2>{t.components}</h2>
           <Buttons lang={lang} />
+          <Links lang={lang} />
         </section>
       </main>
     </div>

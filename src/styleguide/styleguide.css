@@ -204,6 +204,10 @@ body {
 
 .sg-component {
   margin-top: var(--spacing-xl);
+
+  & + h3 {
+    margin-top: var(--spacing-3xl);
+  }
 }
 
 .sg .sg-states {

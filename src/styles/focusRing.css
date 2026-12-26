@@ -1,0 +1,6 @@
+/* data-pointer is set in focusRing.ts. Form fields keep their ring, also after a click.
+   [data-state='focus'] is the preview in the styleguide. */
+:root[data-pointer]
+  :focus-visible:not(input, textarea, select, [data-state='focus']) {
+  outline: none;
+}

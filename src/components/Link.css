@@ -1,0 +1,23 @@
+/* From Figma: "Projekt Portfolio rok 3", component Link (134:725).
+   Figma has only the default and hover states; focus is ours, the same as in Button.
+   [data-state] forces a state for the preview in the styleguide. */
+.link {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1.5px solid var(--color-border-strong);
+  color: var(--color-text-default);
+  font: var(--text-button);
+  text-decoration: none;
+
+  &:is(:hover, [data-state='hover']) {
+    border-color: var(--color-border-primary);
+    color: var(--color-text-primary);
+  }
+
+  &:is(:focus-visible, [data-state='focus']) {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}
