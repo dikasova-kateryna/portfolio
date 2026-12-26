@@ -1,0 +1,95 @@
+/* From Figma: "Projekt Portfolio rok 3", component Przycisk (134:712).
+   Figma has only the default and hover states; focus and disabled are ours.
+   [data-state] forces a state for the preview in the styleguide. */
+.btn {
+  display: inline-flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border: 0;
+  border-radius: var(--radius-none);
+  font: var(--text-button);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:is(:focus-visible, [data-state='focus']) {
+    outline: 2px solid var(--color-border-primary);
+    outline-offset: 2px;
+  }
+}
+
+.btn-primary {
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-color);
+}
+
+.btn-dark {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text-default);
+}
+
+.btn-accent {
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-color);
+}
+
+.btn-light {
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+
+  /* This variant sits on colored sections, where a blue ring would not show. */
+  &:is(:focus-visible, [data-state='focus']) {
+    outline-color: var(--color-text-on-color);
+  }
+}
+
+.btn:is(:hover, [data-state='hover']) {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.btn-dark:is(:hover, [data-state='hover']) {
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-color);
+}
+
+.btn:disabled {
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.btn-outline:disabled {
+  border-color: var(--color-border-default);
+  background: transparent;
+}
+
+/* The files are 17.5px: a 16px icon plus the ends of its lines. The color comes from the text. */
+.btn-icon {
+  position: relative;
+  flex: none;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
+
+  &::before {
+    position: absolute;
+    inset: -4.69%;
+    background: currentColor;
+    content: '';
+  }
+}
+
+.btn-icon-arrow-right::before {
+  mask: url('../assets/icons/arrow-right.svg') center / 100% 100% no-repeat;
+}
+
+.btn-icon-arrow-down::before {
+  mask: url('../assets/icons/arrow-down.svg') center / 100% 100% no-repeat;
+}

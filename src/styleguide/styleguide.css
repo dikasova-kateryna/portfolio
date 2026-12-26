@@ -201,3 +201,26 @@ body {
   height: 48px;
   background: var(--color-bg-accent);
 }
+
+.sg-component {
+  margin-top: var(--spacing-xl);
+}
+
+.sg .sg-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-md);
+
+  li > span {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font: var(--text-body-s);
+  }
+}
+
+.sg .sg-states-light {
+  padding: var(--spacing-xl);
+  background: var(--color-section-blue);
+  color: var(--color-text-on-color);
+}
