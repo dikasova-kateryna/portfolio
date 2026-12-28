@@ -1,7 +1,7 @@
 import Button from '../components/Button.tsx'
 import type { ButtonVariant } from '../components/Button.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
-import { cvFiles } from '../components/navigationItems.ts'
+import { cvFiles, fileName } from '../components/navigationItems.ts'
 
 const copy = {
   en: {
@@ -97,7 +97,12 @@ export default function Buttons({ lang }: { lang: Lang }) {
           {cvs.map(([name, href]) => (
             <li key={name}>
               <span>arrow-down, href</span>
-              <Button variant="outline" icon="arrow-down" href={href} download>
+              <Button
+                variant="outline"
+                icon="arrow-down"
+                href={href}
+                download={fileName(href)}
+              >
                 {name}
               </Button>
             </li>

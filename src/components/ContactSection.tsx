@@ -3,6 +3,7 @@ import type { Lang } from './LanguageSwitch.tsx'
 import Link from './Link.tsx'
 import {
   cvFiles,
+  fileName,
   navigationLabels,
   portfolioHref,
   socialLinks,
@@ -39,7 +40,11 @@ export default function ContactSection(props: ContactSectionProps) {
         {email}
       </a>
       <div className="contact-files">
-        <a className="contact-portfolio" href={portfolioHref[props.lang]} download>
+        <a
+          className="contact-portfolio"
+          href={portfolioHref[props.lang]}
+          download={fileName(portfolioHref[props.lang])}
+        >
           <span>{props.portfolioNote}</span> <strong>{props.portfolioLabel}</strong>
         </a>
         <div className="contact-cvs">
@@ -49,7 +54,7 @@ export default function ContactSection(props: ContactSectionProps) {
               variant="outline"
               icon="arrow-down"
               href={cvFiles[lang]}
-              download
+              download={fileName(cvFiles[lang])}
             >
               {label}
             </Button>

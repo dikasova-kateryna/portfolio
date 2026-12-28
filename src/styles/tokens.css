@@ -188,6 +188,13 @@
   --motion-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-reveal-distance: 24px;
   --motion-reveal-blur: 8px;
+  --motion-hover-duration: 250ms;
+  --motion-path-scale: 1.46; /* from Figma: 96px becomes 140px */
+  --motion-loop-delay: 160ms; /* between the circles */
+  --motion-loop-line: 1400ms;
+  --motion-breathe-duration: 5s;
+  --motion-breathe-delay: 300ms;
+  --motion-breathe-scale: 1.025;
 
   /* ---------- Responsive: Desktop ---------- */
   /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement, note, stage, stat-l, compare and loop come from the design, not Figma variables */
@@ -353,6 +360,7 @@
     --size-phone-s: 230px;
     --size-loop-step: 104px;
     --size-path-photo: 124px;
+    --motion-path-scale: 1.08;
   }
 }
 
