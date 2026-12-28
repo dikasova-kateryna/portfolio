@@ -28,23 +28,49 @@
     list-style: none;
   }
 
-  /* Each circle lies on the one before it. */
   li {
     position: relative;
-    display: flex;
     flex: 0 1 var(--size-loop-step);
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--color-text-default);
+  }
+
+  li:focus-visible {
+    outline: none;
+
+    > .loop-disc {
+      outline: var(--border-focus) solid var(--color-text-link-on-sky);
+      outline-offset: var(--spacing-3);
+    }
+  }
+
+  /* The text of every circle lies over all the circles, so that a circle that grows never covers
+     the word of its neighbour. */
+  li > div {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
     align-items: center;
     justify-content: center;
+    pointer-events: none;
+  }
+
+  /* Each circle lies on the one before it. */
+  .loop-disc {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
     box-sizing: border-box;
-    min-width: 0;
-    aspect-ratio: 1;
     border: var(--border-medium) solid var(--color-glass-border);
     border-radius: 50%;
     background: var(--color-glass-bg);
     box-shadow: var(--shadow-glass);
-    color: var(--color-text-default);
+    pointer-events: none;
     backdrop-filter: blur(var(--blur-glass-m));
   }
 
@@ -64,7 +90,16 @@
   }
 
   /* The steps in the middle are blue, orange and blue. */
+  /* Pure white: a contrast of 4.5:1 also while the circle moves. */
   li:not(:first-child, :last-child) {
+    color: var(--base-white);
+
+    span {
+      color: inherit;
+    }
+  }
+
+  li:not(:first-child, :last-child) .loop-disc {
     border: 0;
     background: linear-gradient(
       135deg,
@@ -72,16 +107,11 @@
       var(--color-shine-blue-to)
     );
     box-shadow: var(--shadow-shine-blue);
-    color: var(--color-text-on-color);
     backdrop-filter: none;
-
-    span {
-      color: inherit;
-    }
   }
 
   /* Darker than in Figma, so that the white text has a contrast of 4.5:1 at every width. */
-  li:nth-child(3):not(:last-child) {
+  li:nth-child(3):not(:last-child) .loop-disc {
     background: linear-gradient(
       135deg,
       var(--color-shine-orange-from),
@@ -107,35 +137,196 @@
   }
 }
 
+/* The layers of a circle in motion:
+   ::before is the glow and the light on the upper edge, .loop-shine passes over the glass,
+   ::after keeps the contrast of the text when the circle is dimmed.
+   The light stays away from the text. */
+.loop-disc {
+  --glow: var(--color-loop-glow-blue);
+  --veil: var(--color-loop-veil);
+
+  li:is(:first-child, :last-child) > & {
+    --veil: var(--color-loop-veil-glass);
+  }
+
+  li:nth-child(3):not(:last-child) > & {
+    --glow: var(--color-loop-glow-orange);
+  }
+
+  &::before,
+  &::after,
+  .loop-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  &::before {
+    background: radial-gradient(
+      ellipse 58% 58% at 50% 60%,
+      transparent 82%,
+      var(--color-loop-shine)
+    );
+    box-shadow: var(--shadow-loop-glow) var(--glow);
+    content: '';
+    opacity: 0;
+  }
+
+  &::after {
+    background: var(--veil);
+    content: '';
+    opacity: 0;
+  }
+
+  .loop-shine {
+    overflow: hidden;
+    mask: radial-gradient(ellipse 64% 39%, transparent 85%, var(--neutral-900) 125%);
+  }
+
+  .loop-shine::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, var(--color-loop-shine) 50%, transparent 70%);
+    content: '';
+    transform: translateY(-75%);
+    opacity: 0;
+  }
+}
+
 /* The circles appear in turn from left to right and the line is painted behind them. Then the
-   circles breathe. useReveal.ts leaves data-reveal on the line, so that nothing starts again. */
+   circles float, each at its own pace, and light up in turn: useLoopPulse.ts. useReveal.ts leaves
+   data-reveal on the line, so that nothing starts again.
+   The float uses translate, the pulse scale and the hover transform, so they add up. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .loop-line {
-    --start: 0s;
-
     li {
-      animation: loop-breathe var(--motion-breathe-duration) ease-in-out
-        calc(var(--start) + var(--order) * var(--motion-breathe-delay)) infinite;
+      &:nth-child(2) {
+        --pace: 1.28;
+        --phase: -0.45;
+      }
+
+      &:nth-child(3) {
+        --pace: 1.12;
+        --phase: -0.8;
+      }
+
+      &:nth-child(4) {
+        --pace: 1.4;
+        --phase: -0.25;
+      }
+
+      &:nth-child(5) {
+        --pace: 1.2;
+        --phase: -0.62;
+      }
+    }
+
+    /* The circle and its text move together. */
+    li > * {
+      --float: loop-float calc(var(--motion-loop-float) * var(--pace, 1)) ease-in-out
+        calc(var(--motion-loop-float) * var(--phase, 0)) infinite;
+
+      animation: var(--float);
+      transition:
+        transform var(--motion-loop-hover-duration) var(--motion-reveal-easing),
+        opacity var(--motion-loop-hover-duration) ease,
+        z-index 0s var(--motion-loop-hover-duration);
+    }
+
+    .loop-disc::before,
+    .loop-disc::after {
+      transition: opacity var(--motion-loop-hover-duration) ease;
+    }
+
+    strong {
+      transition: scale var(--motion-loop-hover-duration) var(--motion-reveal-easing);
+    }
+
+    [data-pulse] > * {
+      animation:
+        var(--float),
+        loop-pulse var(--motion-loop-pulse) ease-in-out;
+    }
+
+    [data-pulse] strong {
+      animation: loop-word var(--motion-loop-pulse) ease-in-out;
+    }
+
+    li:has(+ [data-pulse]) strong {
+      --word: var(--motion-loop-squeeze);
+
+      animation: loop-word var(--motion-loop-pulse) ease-in-out;
+    }
+
+    ol:not([data-moving]) li > * {
+      animation-play-state: paused;
+    }
+
+    /* Added to the glow of the hover, so that neither of them jumps. */
+    [data-pulse] .loop-disc::before {
+      animation: loop-glow var(--motion-loop-pulse) ease-in-out;
+      animation-composition: add;
+    }
+
+    [data-pulse] .loop-shine::before {
+      animation: loop-shine var(--motion-loop-pulse) ease-in-out;
     }
   }
 
   .loop-line[data-reveal='shown'] {
-    --start: var(--motion-loop-line);
-
     animation: none;
 
     li {
-      animation:
-        loop-step var(--motion-reveal-duration) var(--motion-reveal-easing)
-          calc(var(--order) * var(--motion-loop-delay)) backwards,
-        loop-breathe var(--motion-breathe-duration) ease-in-out
-          calc(var(--start) + var(--order) * var(--motion-breathe-delay)) infinite;
+      animation: loop-step var(--motion-reveal-duration) var(--motion-reveal-easing)
+        calc(var(--order) * var(--motion-loop-delay)) backwards;
     }
 
     > img {
       mask: linear-gradient(90deg, var(--neutral-900) 40%, transparent 60%) 0 0 / 250% 100% no-repeat;
       animation: loop-line var(--motion-loop-line) ease-in-out backwards;
     }
+  }
+}
+
+/* data-front is the circle under the mouse or with the keyboard focus: useLoopPulse.ts. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .loop-line [data-front] {
+    > * {
+      transform: scale(var(--motion-loop-hover-scale));
+    }
+
+    > .loop-disc {
+      z-index: 1;
+      transition-delay: 0s;
+    }
+
+    .loop-disc::before {
+      opacity: 1;
+    }
+  }
+
+  .loop-line :is([data-front] + li, li:has(+ [data-front])) {
+    > * {
+      opacity: var(--motion-loop-dim);
+    }
+
+    .loop-disc::after {
+      opacity: 1;
+    }
+
+    strong {
+      scale: var(--motion-loop-squeeze);
+      transform-origin: right;
+    }
+  }
+
+  /* On the glass only the circle is dimmed: the blue number needs all of its color. */
+  .loop-line li:is(:first-child, :last-child) > div {
+    opacity: 1;
+  }
+
+  .loop-line li:has(+ [data-front]) strong {
+    transform-origin: left;
   }
 }
 
@@ -152,9 +343,51 @@
   }
 }
 
-@keyframes loop-breathe {
+@keyframes loop-float {
+  0%,
+  100% {
+    translate: 0 var(--motion-loop-float-distance);
+  }
+
   50% {
-    scale: var(--motion-breathe-scale);
+    translate: 0 calc(-1 * var(--motion-loop-float-distance));
+  }
+}
+
+@keyframes loop-pulse {
+  40%,
+  60% {
+    scale: var(--motion-loop-pulse-scale);
+  }
+}
+
+@keyframes loop-word {
+  40%,
+  60% {
+    scale: var(--word, var(--motion-loop-pulse-word));
+  }
+}
+
+@keyframes loop-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  40%,
+  60% {
+    opacity: var(--motion-loop-pulse-glow);
+  }
+}
+
+@keyframes loop-shine {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(75%);
   }
 }
 
@@ -178,7 +411,7 @@
     }
 
     /* Here the word is almost as wide as the circle. */
-    li:nth-child(3):not(:last-child) {
+    li:nth-child(3):not(:last-child) .loop-disc {
       background: linear-gradient(
         135deg,
         var(--color-shine-orange-from),
