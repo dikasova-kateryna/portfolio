@@ -68,6 +68,8 @@ export function staticPages(): Plugin {
         const template = files.find(({ fileName }) => fileName === 'index.html')
         if (template?.type !== 'asset') throw new Error('index.html is missing')
         const html = String(template.source)
+        const mainScript = /<script type="module"[^>]*><\/script>/
+        const mainTag = html.match(mainScript)![0].replace(' ', ' blocking="render" ')
 
         const chunkOf = (source: string) =>
           files.find(
@@ -83,24 +85,32 @@ export function staticPages(): Plugin {
           return `/${file.fileName}`
         }
 
-        // The browser finds the code of a page and its styles without waiting for main.tsx.
+        // The code of a page and its styles come before main.tsx, and the browser waits for all of
+        // them with the first picture. So the change of pages (motion.css) shows the new page and
+        // not an empty one.
         const early = (source: string) => {
           const chunk = chunkOf(source)
           if (!chunk) throw new Error(`${source} is missing`)
-          const scripts = [chunk.fileName, ...chunk.imports]
-          const styles = new Set(
-            scripts.flatMap((name) => {
-              const file = bundle[name]
-              return file?.type === 'chunk' ? [...(file.viteMetadata?.importedCss ?? [])] : []
-            }),
-          )
+          // Every part after the parts it needs, so that the styles of the page are the last ones.
+          const scripts = new Set<string>()
+          const styles = new Set<string>()
+          const add = (name: string) => {
+            const file = bundle[name]
+            if (file?.type !== 'chunk' || scripts.has(name)) return
+            scripts.add(name)
+            file.imports.forEach(add)
+            file.viteMetadata?.importedCss.forEach((style) => styles.add(style))
+          }
+          add(chunk.fileName)
           return [
-            ...scripts
-              .filter((name) => !html.includes(name))
+            ...[...scripts]
+              .filter((name) => name !== chunk.fileName && !html.includes(name))
               .map((name) => `<link rel="modulepreload" crossorigin href="/${name}" />`),
             ...[...styles]
               .filter((name) => !html.includes(name))
-              .map((name) => `<link rel="preload" as="style" crossorigin href="/${name}" />`),
+              .map((name) => `<link rel="stylesheet" crossorigin href="/${name}" />`),
+            // main.tsx takes it from here, without waiting.
+            `<script type="module" blocking="render">import * as page from '/${chunk.fileName}'; window.loadedPage = page</script>`,
           ]
         }
 
@@ -135,7 +145,11 @@ export function staticPages(): Plugin {
             ...early(page.source),
             ...(page.file === 'index.html' ? [paintedWord()] : []),
           ].join('\n    ')
-          const source = html.replace(/<title>.*<\/title>/, () => tags)
+          // At the end of the head: the styles of a page are after the shared ones.
+          const source = html
+            .replace(/ *<title>.*<\/title>\r?\n/, '')
+            .replace(mainScript, '')
+            .replace('</head>', () => `  ${tags}\n    ${mainTag}\n  </head>`)
 
           if (page.file === 'index.html') template.source = source
           else this.emitFile({ type: 'asset', fileName: page.file, source })

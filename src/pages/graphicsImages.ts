@@ -1,4 +1,4 @@
-import type { CollectionLook } from '../components/Collection.tsx'
+import type { FolderLook } from '../components/CollectionFolder.tsx'
 import coffeeVideo from '../assets/graphics/coffee-video.mp4'
 import lipstickVideo from '../assets/graphics/lipstick-video.mp4'
 import { behance } from './homeContent.ts'
@@ -9,33 +9,27 @@ const files = import.meta.glob<string>('../assets/graphics/*.webp', {
 })
 const picture = (name: string) => files[`../assets/graphics/${name}.webp`]
 
-type Size = [width: number, height: number]
+/** The height of the photos in the strip; the widths are in the list below. */
+const height = 440
 
-/** The background and the small pictures: jewelry-wide, jewelry-tall, jewelry-1, jewelry-2… */
-const look = (name: string, sizes: Size[]): CollectionLook => ({
-  image: { wide: picture(`${name}-wide`), tall: picture(`${name}-tall`) },
-  thumbnails: sizes.map(([width, height], index) => ({
+/**
+ * The strip: jewelry-1, jewelry-2… and the same with "-small" for the closed folder, with their
+ * widths and the three photos that look out of the folder, from Figma.
+ */
+const look = (name: string, widths: number[], peek: number[]): FolderLook => ({
+  photos: widths.map((width, index) => ({
     src: picture(`${name}-${index + 1}`),
+    small: picture(`${name}-${index + 1}-small`),
     width,
     height,
   })),
+  peek,
 })
-
-// The formats of the small pictures in Figma.
-const square: Size = [160, 160] // 1:1
-const photo: Size = [165, 220] // 3:4
-const product: Size = [176, 220] // 4:5
-const poster: Size = [147, 220] // 2:3
-const story: Size = [124, 220] // 9:16
-const wide: Size = [293, 220] // 4:3
-const cover: Size = [330, 220] // 3:2
-
-const repeat = (size: Size, count: number) => Array.from({ length: count }, () => size)
 
 export type CollectionKind = 'ai' | 'posters' | 'illustration' | 'photography'
 
 /** The collections, in the same order as their texts in graphicsContent.ts. */
-export const collections: (CollectionLook & {
+export const collections: (FolderLook & {
   kind: CollectionKind
   id?: string
   href?: string
@@ -43,64 +37,64 @@ export const collections: (CollectionLook & {
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('jewelry', repeat(photo, 5)),
+    ...look('jewelry', [440, 330, 440, 330, 440], [2, 3, 4]),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('lipstick', [product, product, product, photo, photo]),
+    ...look('lipstick', [440, 330, 351, 330, 351], [2, 3, 4]),
     video: {
       src: lipstickVideo,
       poster: picture('lipstick-video'),
       picture: [0.6, 25],
-      width: 165,
-      height: 220,
+      width: 351,
+      height,
     },
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('coffee', repeat(photo, 3)),
+    ...look('coffee', [440, 330, 440], [0, 1, 2]),
     video: {
       src: coffeeVideo,
       poster: picture('coffee-video'),
       picture: [1, 15],
-      width: 165,
-      height: 220,
+      width: 330,
+      height,
     },
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('lora', [wide, photo, wide, photo]),
+    ...look('lora', [440, 330, 586, 587], [2, 1, 3]),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('marionettes', repeat(photo, 6)),
+    ...look('marionettes', [440, 330, 440, 330, 440, 330], [3, 4, 5]),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('light', repeat(story, 7)),
+    ...look('light', Array.from({ length: 7 }, () => 247.5), [4, 5, 6]),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('retouching', repeat(wide, 3)),
+    ...look('retouching', [585, 587, 587], [2, 1, 0]),
   },
   {
     kind: 'posters',
     id: 'posters', // the home page links here
-    ...look('posters', [poster, poster, cover]),
+    ...look('posters', [660, 293, 293], [0, 1, 2]),
   },
   {
     kind: 'illustration',
-    ...look('characters', repeat(square, 6)),
+    ...look('characters', [280, 440, 440, 440, 440, 440], [3, 4, 5]),
   },
   {
     kind: 'photography',
     href: behance.stillLife,
-    ...look('still-life', [poster, photo, poster, photo, photo, photo]),
+    ...look('still-life', Array.from({ length: 6 }, () => 330), [1, 4, 5]),
   },
 ]

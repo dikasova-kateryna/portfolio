@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Collection from '../components/Collection.tsx'
+import CollectionFolder from '../components/CollectionFolder.tsx'
 import ContactSection from '../components/ContactSection.tsx'
 import Footer from '../components/Footer.tsx'
 import Navigation from '../components/Navigation.tsx'
@@ -46,13 +46,15 @@ export default function Graphics() {
 
         {collections.map(({ kind, ...look }, index) => (
           <div key={index} hidden={filter !== 'all' && filter !== kind}>
-            <Collection
+            <CollectionFolder
               // Only the AI series have numbers, and they are the first ones.
               eyebrow={
                 kind === 'ai' ? `${t.filters.ai} · 0${index + 1}` : t.filters[kind]
               }
               videoLabel={t.video}
+              linkLabel={t.link}
               newTab={navigationLabels[lang].newTab}
+              texts={t.folder}
               {...t.collections[index]}
               {...look}
             />

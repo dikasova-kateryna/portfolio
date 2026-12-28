@@ -63,6 +63,21 @@
   }
 }
 
+/* The line is painted from left to right, with a soft edge, when the step appears. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .process-steps > li::before {
+    mask: linear-gradient(90deg, var(--base-white) 46%, transparent 54%) 0 0 / 220% 100%
+      no-repeat;
+    transition: mask-position var(--motion-draw-duration) ease-in-out
+      calc((var(--reveal-order, 0) + 2) * var(--motion-reveal-delay));
+  }
+
+  .process-steps > li[data-reveal='waiting']::before {
+    mask-position: 100% 0;
+    transition: none;
+  }
+}
+
 @media (width < 1024px) {
   .process-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));

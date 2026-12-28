@@ -1,0 +1,150 @@
+/* Movement shared by the whole site; what belongs to one component is in its own file.
+   Nothing here for visitors who ask for less motion. The values are --motion-* in tokens.css. */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Between pages, and between the themes ---------- */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-page-duration);
+  }
+
+  /* The menu stays where it is. Only on the pages: the styleguide shows many of them. */
+  #root > .nav {
+    view-transition-name: menu;
+  }
+
+  /* ---------- Buttons and tags ---------- */
+  .btn,
+  .tag-filter {
+    transition:
+      background-color var(--motion-hover-duration) ease-out,
+      border-color var(--motion-hover-duration) ease-out,
+      color var(--motion-hover-duration) ease-out,
+      scale var(--motion-press-duration) ease-out;
+
+    &:not(:disabled):active {
+      scale: var(--motion-press-scale);
+    }
+  }
+
+  .tag-glass {
+    transition: translate var(--motion-hover-duration) ease-out;
+  }
+
+  /* ---------- Blurred lights: they drift, and move slower than the page ---------- */
+  :is(.hero, .page-hero, .experience-commercial, .experience-earlier, .process-ai) {
+    &::before,
+    &::after {
+      animation: drift var(--motion-drift-duration) ease-in-out infinite alternate;
+    }
+
+    &::after {
+      animation-name: drift-back;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    :is(.hero, .page-hero, .experience-commercial, .experience-earlier, .process-ai) {
+      view-timeline: --lights;
+
+      &::before,
+      &::after {
+        animation:
+          drift var(--motion-drift-duration) ease-in-out infinite alternate,
+          parallax linear both;
+        animation-timeline: auto, --lights;
+      }
+
+      &::after {
+        animation-name: drift-back, parallax;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .tag-glass:hover {
+    translate: 0 var(--motion-tag-lift);
+  }
+
+  /* ---------- Links: the line is drawn from left to right ---------- */
+  :root
+    :is(
+      .link-nav:not([aria-current]),
+      .link-small,
+      .link-text,
+      .contact-email,
+      .life-path a,
+      .timeline-item a:not(:has(img))
+    ):any-link:hover {
+    --line: 0.07em;
+
+    background: linear-gradient(currentcolor 0 0) 0 calc(100% - 0.1em) / 100% var(--line)
+      no-repeat;
+    text-decoration-color: transparent;
+    animation: draw-line var(--motion-line-duration) ease-out;
+  }
+
+  :root .link-arrow:any-link:hover {
+    --line: var(--border-medium);
+
+    border-bottom-color: transparent;
+    background: linear-gradient(var(--color-border-primary) 0 0) 0 100% / 100% var(--line)
+      no-repeat border-box;
+    animation: draw-line var(--motion-line-duration) ease-out;
+  }
+
+  /* ---------- Projects and small pictures ---------- */
+  .project-mockup,
+  .phone-mockup-device,
+  :is(.work-tile, .card, .gallery, .timeline-item) img {
+    transition:
+      translate var(--motion-hover-duration) ease-out,
+      scale var(--motion-hover-duration) ease-out,
+      box-shadow var(--motion-hover-duration) ease-out;
+  }
+
+  .project:hover .project-mockup,
+  .phone-mockup:any-link:hover .phone-mockup-device {
+    translate: 0 var(--motion-hover-lift);
+    scale: var(--motion-hover-scale);
+  }
+
+  :is(.work-tile:has(a), .card:has(.card-link)):hover img,
+  .gallery-link:hover img,
+  .timeline-item img:hover {
+    box-shadow: var(--shadow-folder);
+    translate: 0 var(--motion-hover-lift);
+    scale: var(--motion-hover-scale);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    background-size: 0 var(--line);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(var(--motion-drift-distance), calc(-0.6 * var(--motion-drift-distance)));
+  }
+}
+
+@keyframes drift-back {
+  to {
+    transform: translate(calc(-1 * var(--motion-drift-distance)), calc(0.6 * var(--motion-drift-distance)));
+  }
+}
+
+@keyframes parallax {
+  from {
+    translate: -50% calc(-50% - var(--motion-parallax));
+  }
+
+  to {
+    translate: -50% calc(-50% + var(--motion-parallax));
+  }
+}

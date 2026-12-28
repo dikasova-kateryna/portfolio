@@ -70,6 +70,20 @@
   }
 }
 
+/* The bars grow when the pair appears. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .comparison-chart span::before {
+    transform-origin: bottom;
+    transition: scale var(--motion-draw-duration) var(--motion-reveal-easing)
+      calc((var(--reveal-order, 0) + 2) * var(--motion-reveal-delay));
+  }
+
+  [data-reveal='waiting'] .comparison-chart span::before {
+    scale: 1 0;
+    transition: none;
+  }
+}
+
 /* Narrower bars, so that the longest number fits next to them. */
 @media (768px <= width < 1024px) {
   .comparison-chart span {

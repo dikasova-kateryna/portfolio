@@ -47,3 +47,14 @@
   inset: 1.16px 1px 1px;
   mask: url('../assets/icons/moon.svg') center / 100% 100% no-repeat;
 }
+
+/* The other two arrows, turned. */
+.icon-arrow-up {
+  mask: url('../assets/icons/arrow-down.svg') center / 100% 100% no-repeat;
+  rotate: 180deg;
+}
+
+.icon-arrow-left {
+  mask: url('../assets/icons/arrow-right.svg') center / 100% 100% no-repeat;
+  rotate: 180deg;
+}

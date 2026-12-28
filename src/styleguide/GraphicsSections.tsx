@@ -1,4 +1,4 @@
-import Collection from '../components/Collection.tsx'
+import CollectionFolder from '../components/CollectionFolder.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import { navigationLabels } from '../components/navigationItems.ts'
 import { graphicsContent } from '../pages/graphicsContent.ts'
@@ -8,45 +8,49 @@ import Preview from './Preview.tsx'
 const copy = {
   en: {
     title: 'Sections of the graphics page',
-    video: 'A series of works with a video on dark glass, the whole section is a link',
-    plain: 'Without a link',
+    folder: 'Click the folder or the empty place to unzip the photos',
+    plain: 'Without a link and without the hint under the strip',
   },
   pl: {
     title: 'Sekcje strony Grafika i AI',
-    video: 'Seria prac z wideo na ciemnym szkle, cała sekcja jest linkiem',
-    plain: 'Bez linku',
+    folder: 'Kliknij folder albo puste miejsce, żeby rozpakować zdjęcia',
+    plain: 'Bez linku i bez podpowiedzi pod paskiem',
   },
   uk: {
     title: 'Секції сторінки «Графіка та AI»',
-    video: 'Серія робіт з відео на темному склі, уся секція є посиланням',
-    plain: 'Без посилання',
+    folder: 'Натисни на папку або порожнє місце, щоб розпакувати фото',
+    plain: 'Без посилання й без підказки під стрічкою',
   },
 }
 
 export default function GraphicsSections({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const page = graphicsContent[lang]
-  const collection = (index: number, eyebrow: string) => {
-    const { image, thumbnails, video, href } = collections[index]
-    return (
-      <Collection
-        eyebrow={eyebrow}
-        videoLabel={page.video}
-        newTab={navigationLabels[lang].newTab}
-        {...page.collections[index]}
-        {...{ image, thumbnails, video, href }}
-      />
-    )
-  }
+  const collection = (index: number, eyebrow: string) => ({
+    eyebrow,
+    videoLabel: page.video,
+    newTab: navigationLabels[lang].newTab,
+    ...page.collections[index],
+    ...collections[index],
+    id: undefined,
+  })
 
   return (
     <div>
       <h3 className="sg-title">{t.title}</h3>
-      <Preview name="Collection" note={t.video} wide>
-        {collection(1, `${page.filters.ai} · 02`)}
+      <Preview name="CollectionFolder" note={t.folder} wide>
+        <CollectionFolder
+          {...collection(1, `${page.filters.ai} · 02`)}
+          linkLabel={page.link}
+          texts={page.folder}
+        />
       </Preview>
-      <Preview name="Collection" note={t.plain} wide>
-        {collection(8, page.filters.illustration)}
+      <Preview name="CollectionFolder" note={t.plain} wide>
+        <CollectionFolder
+          {...collection(7, page.filters.posters)}
+          linkLabel={page.link}
+          texts={page.folder}
+        />
       </Preview>
     </div>
   )

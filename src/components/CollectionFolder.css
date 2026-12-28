@@ -1,0 +1,414 @@
+/* From Figma: "Projekt Portfolio rok 3", components Kolekcja – folder · 01…10 (548:26981)
+   and Kolekcja – folder mobile · 01…10 (563:28263), here for windows narrower than 1024px.
+   In windows wider than the strip the photos get larger, so that the strip still reaches both
+   edges. Hover and focus are ours. */
+.collection-folder {
+  --strip-height: clamp(
+    var(--size-strip),
+    100cqi / var(--strip-ratio),
+    var(--size-strip-max)
+  );
+
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+}
+
+.collection-folder-fits {
+  --strip-height: min(100cqi / var(--strip-ratio), var(--size-strip-max));
+}
+
+/* ---------- Text and folder ---------- */
+.folder-head {
+  display: grid;
+  grid-template-columns: minmax(0, var(--size-folder-text)) var(--size-folder);
+  gap: var(--spacing-3xl);
+  align-items: start;
+  justify-content: space-between;
+  padding-block: var(--spacing-5xl) var(--spacing-4xl);
+  background: none;
+}
+
+.folder-text {
+  display: grid;
+  gap: var(--spacing-20);
+  justify-items: start;
+
+  h2 {
+    font: var(--text-h1);
+    letter-spacing: var(--tracking-h1);
+    overflow-wrap: break-word;
+  }
+
+  .link {
+    display: inline-flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+  }
+}
+
+.folder-description {
+  color: var(--color-text-muted);
+  font: var(--text-body-l);
+}
+
+.folder {
+  position: relative;
+  width: 100%;
+  height: var(--size-folder-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-on-color);
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible .folder-front {
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: var(--spacing-3);
+  }
+}
+
+/* The back with its tab, both a little transparent. */
+.folder-back {
+  &,
+  &::before {
+    position: absolute;
+    background: var(--color-bg-primary);
+    opacity: 0.55;
+  }
+
+  position: absolute;
+  inset: auto 0 var(--spacing-20);
+  height: var(--size-folder-back);
+  border-radius: var(--radius-xl);
+  background: none;
+  opacity: 1;
+
+  &::before {
+    inset: 0;
+    border-radius: inherit;
+    content: '';
+  }
+
+  &::after {
+    position: absolute;
+    bottom: calc(100% - var(--spacing-3xl) + var(--spacing-18));
+    left: 0;
+    width: var(--size-folder-tab);
+    height: var(--spacing-3xl);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-primary);
+    opacity: 0.55;
+    content: '';
+  }
+}
+
+/* top and left are the middle of the photo; the flight in CollectionFolder.tsx starts there. */
+.folder-photo {
+  position: absolute;
+  z-index: 1;
+  top: 70%;
+  left: 50%;
+  height: var(--size-folder-photo);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-folder);
+  object-fit: cover;
+  translate: -50% -50%;
+
+  /* Still measured, for the start of the flight. */
+  &[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  &[data-place='left'] {
+    top: 47%;
+    left: 14%;
+    rotate: 9deg;
+  }
+
+  &[data-place='middle'] {
+    top: 36%;
+    left: 51%;
+    rotate: -2deg;
+  }
+
+  &[data-place='right'] {
+    top: 36%;
+    left: 86%;
+    rotate: -10deg;
+  }
+}
+
+/* In front of the photos, also when they fly. */
+.folder-front {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--spacing-md);
+  align-content: start;
+  box-sizing: border-box;
+  height: var(--size-folder-front);
+  padding: var(--spacing-28);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-primary);
+  box-shadow: var(--shadow-folder);
+}
+
+.folder-label {
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.folder-action,
+.folder-slot-title {
+  font: var(--text-h3);
+  letter-spacing: var(--tracking-h3);
+
+  /* The last word and the arrow. */
+  span {
+    white-space: nowrap;
+  }
+
+  .icon {
+    width: var(--spacing-xl);
+    height: var(--spacing-xl);
+    margin-inline-start: var(--spacing-sm);
+    vertical-align: -0.15em;
+  }
+}
+
+/* ---------- Place for the photos ---------- */
+.folder-place {
+  position: relative;
+  height: var(--strip-height);
+}
+
+.folder-slot {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: max(
+    var(--space-page-x),
+    (100% - var(--size-page-width)) / 2 + var(--space-page-x)
+  );
+  display: grid;
+  gap: var(--spacing-sm);
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font: var(--text-body-m);
+  text-align: center;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  /* The dashes of a CSS border are shorter than in Figma. */
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-border-default);
+    stroke-width: var(--border-medium);
+    stroke-dasharray: 10 8;
+  }
+
+  rect {
+    x: calc(var(--border-medium) / 2);
+    y: calc(var(--border-medium) / 2);
+    width: calc(100% - var(--border-medium));
+    height: calc(100% - var(--border-medium));
+    rx: calc(var(--radius-xl) - var(--border-medium) / 2);
+  }
+}
+
+.folder-strip {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &[data-scrolls='true'] {
+    cursor: grab;
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  &:focus-visible {
+    outline: var(--border-focus) solid var(--color-border-primary);
+    outline-offset: calc(-1 * var(--border-focus));
+  }
+}
+
+/* The photos leave the strip, and the folder can still be clicked. */
+.folder-strip-flying {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.folder-track {
+  display: flex;
+  justify-content: safe center;
+  height: 100%;
+
+  > * {
+    flex: none;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg-muted) center / cover;
+    object-fit: cover;
+  }
+
+  .video-tile {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* Only read out: in Figma the video has no badge. */
+  .video-tile-label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* It has its place under the strip also when it is hidden, so the page does not move. */
+.folder-hint {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  height: var(--spacing-5xl);
+  margin: 0;
+  padding-block: var(--spacing-xl) var(--spacing-3xl);
+  background: none;
+  color: var(--color-text-muted);
+  font: var(--text-body-s);
+
+  &[data-shown='false'] {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folder-photo {
+    transition: translate var(--motion-hover-duration) ease-out;
+  }
+
+  :is(.folder:hover, .collection-folder:has(.folder-slot:hover)) .folder-photo[data-place] {
+    translate: -50% calc(-50% - var(--spacing-sm));
+  }
+
+  .folder-slot {
+    transition: opacity var(--motion-hover-duration) ease-out;
+
+    &[data-leaving='true'] {
+      opacity: 0;
+    }
+  }
+}
+
+/* The text, the folder under it and the strip, which snaps to the photos. */
+@media (width < 1024px) {
+  .collection-folder-fits {
+    --strip-height: clamp(
+      var(--size-strip),
+      100cqi / var(--strip-ratio),
+      var(--size-strip-max)
+    );
+  }
+
+  .folder-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4xl);
+    padding-block: var(--spacing-3xl) var(--spacing-20);
+  }
+
+  .folder-text {
+    gap: var(--spacing-lg);
+  }
+
+  .folder {
+    max-width: var(--size-folder);
+  }
+
+  .folder-back {
+    bottom: var(--spacing-lg);
+
+    &::after {
+      bottom: calc(100% - var(--spacing-40) + var(--spacing-lg));
+      height: var(--spacing-40);
+    }
+  }
+
+  .folder-photo {
+    &[data-place='left'] {
+      top: 41%;
+    }
+
+    &[data-place='middle'] {
+      top: 30%;
+    }
+
+    &[data-place='right'] {
+      top: 31%;
+    }
+  }
+
+  .folder-front {
+    gap: var(--spacing-6);
+    padding: var(--spacing-20);
+  }
+
+  .folder-action {
+    font: var(--text-button);
+    letter-spacing: normal;
+
+    .icon {
+      width: var(--spacing-lg);
+      height: var(--spacing-lg);
+    }
+  }
+
+  .folder-strip {
+    scroll-snap-type: x mandatory;
+
+    &[data-dragging] {
+      scroll-snap-type: none;
+    }
+  }
+
+  .folder-track > * {
+    scroll-snap-align: start;
+  }
+
+  .folder-hint {
+    height: var(--spacing-56);
+    padding-block: var(--spacing-lg);
+  }
+}

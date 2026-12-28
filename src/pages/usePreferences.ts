@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import type { Theme } from '../components/ThemeSwitch.tsx'
 
@@ -49,7 +50,10 @@ export function usePreferences() {
     },
     onThemeChange(next: Theme) {
       write('theme', next)
-      setTheme(next)
+      // The old look fades into the new one, where the browser can do it.
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (still || !('startViewTransition' in document)) setTheme(next)
+      else document.startViewTransition(() => flushSync(() => setTheme(next)))
     },
   }
 }
