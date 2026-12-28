@@ -1,7 +1,5 @@
-import { lazy } from 'react'
-
-// Loaded separately, so that the styles of the site do not reach the styleguide.
-const Page = lazy(() => {
+/** Loaded separately, so that the styles of the site do not reach the styleguide. */
+export function loadPage() {
   switch (window.location.pathname.replace(/\/(index\.html)?$/, '')) {
     case '/styleguide':
       return import('./styleguide/Styleguide.tsx')
@@ -18,6 +16,4 @@ const Page = lazy(() => {
     default:
       return import('./pages/NotFound.tsx')
   }
-})
-
-export default Page
+}

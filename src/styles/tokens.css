@@ -195,6 +195,17 @@
   --motion-reveal-blur: 8px;
   --motion-hover-duration: 250ms;
   --motion-path-scale: 1.46; /* from Figma: 96px becomes 140px */
+  --motion-hover-scale: 1.04;
+  --motion-hover-lift: -4px;
+  --motion-press-scale: 0.97;
+  --motion-press-duration: 120ms;
+  --motion-tag-lift: -2px;
+  --motion-line-duration: 350ms; /* under the links */
+  --motion-draw-duration: 1100ms; /* the bars and the painted lines */
+  --motion-page-duration: 300ms;
+  --motion-drift-duration: 14s; /* the blurred lights */
+  --motion-drift-distance: 48px;
+  --motion-parallax: 60px;
   --motion-folder-duration: 600ms; /* the flight of one photo, from Figma */
   --motion-folder-delay: 90ms; /* between the photos */
   --motion-loop-delay: 160ms; /* between the circles */
