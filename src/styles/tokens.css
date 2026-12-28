@@ -44,9 +44,11 @@
   --alpha-white-70: rgb(255 255 255 / 70%);
   --alpha-white-14: rgb(255 255 255 / 14%);
   /* From the pages; not Figma variables */
+  --alpha-white-18: rgb(255 255 255 / 18%);
   --alpha-white-22: rgb(255 255 255 / 22%);
   --alpha-black-0: rgb(0 0 0 / 0%);
   --alpha-black-10: rgb(0 0 0 / 10%);
+  --alpha-black-12: rgb(0 0 0 / 12%);
   --alpha-black-16: rgb(0 0 0 / 16%);
   --alpha-black-20: rgb(0 0 0 / 20%);
   --alpha-black-25: rgb(0 0 0 / 25%);
@@ -58,6 +60,7 @@
   --alpha-black-92: rgb(0 0 0 / 92%);
   --alpha-navy-25: rgb(0 13 77 / 25%);
   --alpha-navy-10: rgb(0 26 128 / 10%);
+  --alpha-white-55: rgb(255 255 255 / 55%);
   --alpha-white-45: rgb(255 255 255 / 45%);
   --alpha-ink-8: rgb(41 41 41 / 8%);
   --alpha-blue-14: rgb(0 44 224 / 14%);
@@ -93,8 +96,12 @@
   --color-section-blue: var(--blue-500);
   --color-section-orange: var(--orange-500);
   --color-section-peach: light-dark(var(--peach-300), var(--peach-dim));
+  /* Under the glass note, where the painted lines pass: keeps the text at 4.5:1; ours */
+  --color-note-base: light-dark(rgb(255 178 132 / 60%), rgb(77 53 40 / 88%));
   --color-section-sky: light-dark(var(--sky-300), var(--sky-dim));
 
+  /* The number in a glass circle: lighter in the dark theme, because paint passes under it; ours */
+  --color-loop-number: light-dark(var(--blue-500), #9db0ff);
   --color-glass-bg: light-dark(var(--alpha-light-60), var(--alpha-dark-55));
   --color-glass-border: light-dark(var(--alpha-white-70), var(--alpha-white-14));
 
@@ -134,6 +141,7 @@
   --spacing-lg: 16px;
   --spacing-18: 18px; /* not a Figma variable */
   --spacing-20: 20px; /* not a Figma variable */
+  --spacing-22: 22px; /* not a Figma variable */
   --spacing-xl: 24px;
   --spacing-28: 28px; /* not a Figma variable */
   --spacing-2xl: 32px;
@@ -154,6 +162,7 @@
   --radius-md: 8px; /* not a Figma variable */
   --radius-lg: 14px; /* not a Figma variable */
   --radius-xl: 20px; /* not a Figma variable */
+  --radius-note: 14px; /* not a Figma variable */
   --radius-full: 999px;
 
   /* ---------- Borders, blur and shadows ---------- */
@@ -170,10 +179,13 @@
   --blur-glass-m: 14px;
   --blur-glass-s: 8px;
   --blur-glass-backdrop: 24px;
+  --blur-glass-note: 16px;
 
   --shadow-glass: 0 16px 40px var(--alpha-navy-10);
   --shadow-card: 0 12px 32px var(--alpha-navy-10);
   --shadow-folder: 0 12px 32px var(--alpha-black-16);
+  --shadow-note: 0 8px 24px var(--alpha-black-12);
+  --shadow-pin: 2px 4px 6px var(--alpha-black-35), inset -2px -3px 4px var(--alpha-black-25);
   --shadow-pill: 0 10px 24px var(--alpha-navy-25);
   --shadow-soft: 0 8px 24px -4px var(--alpha-ink-8), inset 6px 6px 18px var(--alpha-blue-14);
   --shadow-shine-blue: 0 18px 40px var(--alpha-blue-35), inset 0 4px 12px var(--alpha-white-45);
@@ -251,6 +263,7 @@
   --size-column: 480px;
   --size-screen: 760px;
   --size-banner: 480px;
+  --size-banner-half: 400px; /* on a phone */
   --size-folder: 340px;
   --size-folder-height: 280px;
   --size-folder-front: 170px;
@@ -258,6 +271,9 @@
   --size-folder-tab: 130px;
   --size-folder-photo: 150px; /* the height */
   --size-folder-text: 640px;
+  --size-works-photo: 118px; /* the width of a work in the folder on the home page */
+  --size-works-slot: 380px; /* the empty place, in narrow windows */
+  --size-pin: 22px;
   --size-strip: 440px;
   --size-strip-max: 720px; /* in very wide windows */
   --size-glow-l: 440px;
@@ -382,6 +398,7 @@
     --size-contact-tile: 220px;
     --size-phone-s: 230px;
     --size-loop-step: 104px;
+    --shadow-shine-orange: 0 18px 40px var(--alpha-orange-35), inset 0 3px 4px -2px var(--alpha-white-45);
     --size-path-photo: 124px;
     --motion-path-scale: 1.08;
   }
@@ -422,6 +439,7 @@
     --size-folder-back: 168px;
     --size-folder-tab: 100px;
     --size-folder-photo: 110px;
+    --size-works-photo: 91px;
     --size-strip: 300px;
   }
 }

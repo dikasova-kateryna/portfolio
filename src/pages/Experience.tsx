@@ -194,7 +194,7 @@ export default function Experience() {
               ))}
             </div>
           </div>
-          <div className="experience-own">
+          <div className="experience-own" id="woodies">
             <ImageBanner image={woodies} {...t.woodies} />
             <Gallery images={woodiesGallery} name={t.woodies.title} />
           </div>

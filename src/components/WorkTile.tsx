@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from 'react'
 import './Section.css'
 import './WorkTile.css'
 
-export type WorkTileProps = Pick<ComponentPropsWithRef<'article'>, 'className' | 'ref'> & {
+export type WorkTileProps = Pick<ComponentPropsWithRef<'article'>, 'className' | 'ref' | 'style'> & {
   image: string
   /** The same picture 720px wide, for phones; the large one is 1000px. */
   imageSmall?: string

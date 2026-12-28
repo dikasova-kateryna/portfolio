@@ -95,6 +95,6 @@ export const collections: (FolderLook & {
   {
     kind: 'photography',
     href: behance.stillLife,
-    ...look('still-life', Array.from({ length: 6 }, () => 330), [1, 4, 5]),
+    ...look('still-life', Array.from({ length: 6 }, () => 330), [3, 4, 5]),
   },
 ]

@@ -114,6 +114,44 @@
   }
 }
 
+/* A glass card held by a pin. */
+.art-note {
+  position: relative;
+  .art-story & {
+    padding: var(--spacing-22) var(--spacing-18) var(--spacing-14);
+  }
+  border: var(--border-thin) solid var(--alpha-white-55);
+  border-radius: var(--radius-note);
+  background: linear-gradient(var(--alpha-white-18), var(--alpha-white-18))
+    var(--color-note-base);
+  box-shadow: var(--shadow-note);
+  font: var(--text-body-m);
+  -webkit-backdrop-filter: blur(var(--blur-glass-note));
+  backdrop-filter: blur(var(--blur-glass-note));
+
+  &::before {
+    position: absolute;
+    top: calc(-1 * var(--spacing-10));
+    left: 50%;
+    width: var(--size-pin);
+    height: var(--size-pin);
+    border-radius: var(--radius-full);
+    background:
+      radial-gradient(16% 11% at 39% 30%, var(--alpha-white-70) 70%, transparent),
+      var(--color-bg-cta);
+    box-shadow: var(--shadow-pin);
+    translate: -50%;
+    content: '';
+  }
+}
+
+/* As in Figma: at these widths no paint passes under the note. */
+@media (1100px <= width < 1500px) {
+  .art-note {
+    background-color: transparent;
+  }
+}
+
 /* The paint strokes, wider than the section. */
 .art-story-strokes {
   position: absolute;
@@ -156,7 +194,8 @@
       font-size: min(var(--type-display), 13.4vw);
     }
 
-    h3 {
+    h3,
+    .art-note {
       text-align: center;
     }
 

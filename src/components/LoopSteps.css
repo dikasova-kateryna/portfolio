@@ -53,7 +53,7 @@
   }
 
   span {
-    color: var(--color-text-primary);
+    color: var(--color-loop-number);
     font: var(--text-loop-number);
     letter-spacing: var(--tracking-h1);
   }
@@ -80,12 +80,12 @@
     }
   }
 
-  /* The darker color starts earlier than in Figma, under the white text. */
+  /* Darker than in Figma, so that the white text has a contrast of 4.5:1 at every width. */
   li:nth-child(3):not(:last-child) {
     background: linear-gradient(
       135deg,
       var(--color-shine-orange-from),
-      var(--color-shine-orange-to) 48%
+      var(--orange-600) 28%
     );
     box-shadow: var(--shadow-shine-orange);
   }
@@ -177,12 +177,12 @@
       margin-left: 0;
     }
 
-    /* Darker than in Figma, so that the small white text can be read. */
+    /* Here the word is almost as wide as the circle. */
     li:nth-child(3):not(:last-child) {
       background: linear-gradient(
         135deg,
         var(--color-shine-orange-from),
-        var(--orange-600) 38%
+        var(--orange-600) 16%
       );
     }
   }

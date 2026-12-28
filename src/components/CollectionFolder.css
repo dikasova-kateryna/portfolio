@@ -55,193 +55,17 @@
   font: var(--text-body-l);
 }
 
-.folder {
-  position: relative;
-  width: 100%;
-  height: var(--size-folder-height);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-on-color);
-  text-align: start;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: none;
-  }
-
-  &:focus-visible .folder-front {
-    outline: var(--border-focus) solid var(--color-border-primary);
-    outline-offset: var(--spacing-3);
-  }
-}
-
-/* The back with its tab, both a little transparent. */
-.folder-back {
-  &,
-  &::before {
-    position: absolute;
-    background: var(--color-bg-primary);
-    opacity: 0.55;
-  }
-
-  position: absolute;
-  inset: auto 0 var(--spacing-20);
-  height: var(--size-folder-back);
-  border-radius: var(--radius-xl);
-  background: none;
-  opacity: 1;
-
-  &::before {
-    inset: 0;
-    border-radius: inherit;
-    content: '';
-  }
-
-  &::after {
-    position: absolute;
-    bottom: calc(100% - var(--spacing-3xl) + var(--spacing-18));
-    left: 0;
-    width: var(--size-folder-tab);
-    height: var(--spacing-3xl);
-    border-radius: var(--radius-lg);
-    background: var(--color-bg-primary);
-    opacity: 0.55;
-    content: '';
-  }
-}
-
-/* top and left are the middle of the photo; the flight in CollectionFolder.tsx starts there. */
-.folder-photo {
-  position: absolute;
-  z-index: 1;
-  top: 70%;
-  left: 50%;
-  height: var(--size-folder-photo);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-folder);
-  object-fit: cover;
-  translate: -50% -50%;
-
-  /* Still measured, for the start of the flight. */
-  &[hidden] {
-    display: block;
-    visibility: hidden;
-  }
-
-  &[data-place='left'] {
-    top: 47%;
-    left: 14%;
-    rotate: 9deg;
-  }
-
-  &[data-place='middle'] {
-    top: 36%;
-    left: 51%;
-    rotate: -2deg;
-  }
-
-  &[data-place='right'] {
-    top: 36%;
-    left: 86%;
-    rotate: -10deg;
-  }
-}
-
-/* In front of the photos, also when they fly. */
-.folder-front {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 0;
-  display: grid;
-  gap: var(--spacing-md);
-  align-content: start;
-  box-sizing: border-box;
-  height: var(--size-folder-front);
-  padding: var(--spacing-28);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-primary);
-  box-shadow: var(--shadow-folder);
-}
-
-.folder-label {
-  font: var(--text-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-.folder-action,
-.folder-slot-title {
-  font: var(--text-h3);
-  letter-spacing: var(--tracking-h3);
-
-  /* The last word and the arrow. */
-  span {
-    white-space: nowrap;
-  }
-
-  .icon {
-    width: var(--spacing-xl);
-    height: var(--spacing-xl);
-    margin-inline-start: var(--spacing-sm);
-    vertical-align: -0.15em;
-  }
-}
-
 /* ---------- Place for the photos ---------- */
 .folder-place {
   position: relative;
   height: var(--strip-height);
 }
 
-.folder-slot {
-  position: absolute;
-  inset-block: 0;
+.folder-place > .folder-slot {
   inset-inline: max(
     var(--space-page-x),
     (100% - var(--size-page-width)) / 2 + var(--space-page-x)
   );
-  display: grid;
-  gap: var(--spacing-sm);
-  align-content: center;
-  justify-items: center;
-  box-sizing: border-box;
-  padding: var(--spacing-xl);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
-  font: var(--text-body-m);
-  text-align: center;
-  cursor: pointer;
-
-  &[hidden] {
-    display: none;
-  }
-
-  p {
-    margin: 0;
-  }
-
-  /* The dashes of a CSS border are shorter than in Figma. */
-  svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--color-border-default);
-    stroke-width: var(--border-medium);
-    stroke-dasharray: 10 8;
-  }
-
-  rect {
-    x: calc(var(--border-medium) / 2);
-    y: calc(var(--border-medium) / 2);
-    width: calc(100% - var(--border-medium));
-    height: calc(100% - var(--border-medium));
-    rx: calc(var(--radius-xl) - var(--border-medium) / 2);
-  }
 }
 
 .folder-strip {
@@ -315,24 +139,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .folder-photo {
-    transition: translate var(--motion-hover-duration) ease-out;
-  }
-
-  :is(.folder:hover, .collection-folder:has(.folder-slot:hover)) .folder-photo[data-place] {
-    translate: -50% calc(-50% - var(--spacing-sm));
-  }
-
-  .folder-slot {
-    transition: opacity var(--motion-hover-duration) ease-out;
-
-    &[data-leaving='true'] {
-      opacity: 0;
-    }
-  }
-}
-
 /* The text, the folder under it and the strip, which snaps to the photos. */
 @media (width < 1024px) {
   .collection-folder-fits {
@@ -351,48 +157,6 @@
 
   .folder-text {
     gap: var(--spacing-lg);
-  }
-
-  .folder {
-    max-width: var(--size-folder);
-  }
-
-  .folder-back {
-    bottom: var(--spacing-lg);
-
-    &::after {
-      bottom: calc(100% - var(--spacing-40) + var(--spacing-lg));
-      height: var(--spacing-40);
-    }
-  }
-
-  .folder-photo {
-    &[data-place='left'] {
-      top: 41%;
-    }
-
-    &[data-place='middle'] {
-      top: 30%;
-    }
-
-    &[data-place='right'] {
-      top: 31%;
-    }
-  }
-
-  .folder-front {
-    gap: var(--spacing-6);
-    padding: var(--spacing-20);
-  }
-
-  .folder-action {
-    font: var(--text-button);
-    letter-spacing: normal;
-
-    .icon {
-      width: var(--spacing-lg);
-      height: var(--spacing-lg);
-    }
   }
 
   .folder-strip {
