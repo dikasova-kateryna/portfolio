@@ -10,12 +10,6 @@
   padding-block: var(--spacing-112);
 }
 
-.home-works {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-xl);
-}
-
 @media (width < 768px) {
   .home-heading,
   .home-beyond {
@@ -23,13 +17,6 @@
   }
 
   .home-beyond {
-    gap: var(--spacing-40);
-  }
-}
-
-@media (width < 600px) {
-  .home-works {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-40);
   }
 }

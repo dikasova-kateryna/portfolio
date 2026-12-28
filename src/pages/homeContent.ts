@@ -3,6 +3,7 @@ import type { ContactSectionProps } from '../components/ContactSection.tsx'
 import type { HeroProps } from '../components/Hero.tsx'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import type { ProjectBlockProps } from '../components/ProjectBlock.tsx'
+import type { WorksFolderTexts } from '../components/WorksFolder.tsx'
 
 type Project = Omit<ProjectBlockProps, 'layout' | 'title' | 'href' | 'newTab' | 'children'>
 type Work = { title: string; category: string }
@@ -16,6 +17,8 @@ type HomeContent = {
   skills: string[]
   beyondUi: string
   birdies: { eyebrow: string; description: string }
+  woodies: { eyebrow: string; description: string }
+  worksFolder: WorksFolderTexts
   chasingWaves: Work
   aiContent: Work
   stillLife: Work
@@ -31,9 +34,10 @@ export const behance = {
 }
 
 /** Works shown on other pages of the site. The experience page needs
-    id="birdies", the graphics page id="posters". */
+    id="birdies" and id="woodies", the graphics page id="posters". */
 export const workPages = {
   birdies: '/doswiadczenie#birdies',
+  woodies: '/doswiadczenie#woodies',
   chasingWaves: '/grafika-i-ai#posters',
 }
 
@@ -73,7 +77,19 @@ export const homeContent: Record<Lang, HomeContent> = {
     beyondUi: 'BEYOND UI',
     birdies: {
       eyebrow: 'OWN PROJECT · NFT',
-      description: 'NFT characters, collections and animations I co-created (+ Woodies)',
+      description: 'NFT characters, collections and animations I co-created',
+    },
+    woodies: {
+      eyebrow: 'OWN PROJECT · NFT',
+      description:
+        'Our second NFT collection on Solana. Three character styles, same team. This one was profitable',
+    },
+    worksFolder: {
+      packed: '3 projects · zip',
+      click: 'Click to unzip',
+      tap: 'Tap to unzip',
+      inside: 'Posters, AI visuals and photography are packed inside',
+      zip: 'Zip back',
     },
     chasingWaves: { title: 'Chasing Waves', category: 'Poster' },
     aiContent: { title: 'AI Visual Content', category: 'AI visuals' },
@@ -133,7 +149,19 @@ export const homeContent: Record<Lang, HomeContent> = {
     beyondUi: 'POZA UI',
     birdies: {
       eyebrow: 'WŁASNY PROJEKT · NFT',
-      description: 'Postacie, kolekcje i animacje NFT, które współtworzyłam (+ Woodies)',
+      description: 'Postacie, kolekcje i animacje NFT, które współtworzyłam',
+    },
+    woodies: {
+      eyebrow: 'WŁASNY PROJEKT · NFT',
+      description:
+        'Nasza druga kolekcja NFT na Solanie. Trzy style postaci, ten sam zespół. Ta przyniosła zysk',
+    },
+    worksFolder: {
+      packed: '3 projekty · zip',
+      click: 'Kliknij, by rozpakować',
+      tap: 'Dotknij, by rozpakować',
+      inside: 'W środku plakaty, grafiki AI i fotografia',
+      zip: 'Spakuj z powrotem',
     },
     chasingWaves: { title: 'Chasing Waves', category: 'Plakat' },
     aiContent: { title: 'Treści AI', category: 'Grafika AI' },
@@ -193,7 +221,19 @@ export const homeContent: Record<Lang, HomeContent> = {
     beyondUi: 'ПОЗА UI',
     birdies: {
       eyebrow: 'ВЛАСНИЙ ПРОЄКТ · NFT',
-      description: 'NFT-персонажі, колекції та анімації, які я співстворювала (+ Woodies)',
+      description: 'NFT-персонажі, колекції та анімації, які я співстворювала',
+    },
+    woodies: {
+      eyebrow: 'ВЛАСНИЙ ПРОЄКТ · NFT',
+      description:
+        'Наша друга NFT-колекція на Solana. Три стилі персонажів, та сама команда. Ця принесла прибуток',
+    },
+    worksFolder: {
+      packed: '3 проєкти · zip',
+      click: 'Натисни, щоб розпакувати',
+      tap: 'Торкнись, щоб розпакувати',
+      inside: 'Усередині постери, AI-візуали та фотографія',
+      zip: 'Запакувати назад',
     },
     chasingWaves: { title: 'Chasing Waves', category: 'Постер' },
     aiContent: { title: 'AI-контент', category: 'AI-графіка' },

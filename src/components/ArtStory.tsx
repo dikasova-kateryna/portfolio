@@ -11,7 +11,7 @@ export type ArtStoryProps = {
   /** The word on the videos, such as "Video". */
   videoLabel: string
   /** Three steps, in the order of time. */
-  steps: { title: string; videoTitle: string }[]
+  steps: { title: string; videoTitle: string; note?: string }[]
   /** The pictures and the video of each step. */
   media: { video: { src: string; poster: string }; images: string[] }[]
 }
@@ -37,7 +37,7 @@ export default function ArtStory(props: ArtStoryProps) {
         <p>{props.lead}</p>
       </header>
       <ol>
-        {props.steps.map(({ title, videoTitle }, index) => {
+        {props.steps.map(({ title, videoTitle, note }, index) => {
           const { video, images } = props.media[index]
           return (
             <li key={title}>
@@ -55,6 +55,7 @@ export default function ArtStory(props: ArtStoryProps) {
                   />
                 ))}
               </div>
+              {note !== undefined && <p className="art-note">{note}</p>}
             </li>
           )
         })}

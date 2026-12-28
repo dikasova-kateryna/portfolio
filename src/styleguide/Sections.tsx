@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react'
+import woodies from '../assets/experience/woodies.webp'
 import birdies from '../assets/home/birdies.webp'
 import chasingWaves from '../assets/home/chasing-waves.webp'
 import AboutSection from '../components/AboutSection.tsx'
@@ -13,6 +14,7 @@ import SloganBanner from '../components/SloganBanner.tsx'
 import WorkTile from '../components/WorkTile.tsx'
 import { homeContent } from '../pages/homeContent.ts'
 import { EduOsemka, Rowelo } from '../pages/homeSections.tsx'
+import Works from '../pages/homeWorks.tsx'
 import Preview from './Preview.tsx'
 
 const copy = {
@@ -23,6 +25,8 @@ const copy = {
     heading: 'Title above a group of works',
     tile: 'A single work. With an address the whole tile is a link',
     banner: 'A project shown as one wide picture. With an address the whole banner is a link',
+    half: 'Two banners next to each other, on a phone one under another',
+    works: 'Three works in a folder. Click it to unzip them, and the text under the works to pack them again',
     hero: 'The first screen',
     side: 'A large project with the picture next to the text',
     below: 'A large project with the picture under the text. Without an address the link is only a label',
@@ -38,6 +42,8 @@ const copy = {
     heading: 'Tytuł nad grupą prac',
     tile: 'Pojedyncza praca. Z adresem cały kafel jest linkiem',
     banner: 'Projekt pokazany jako jeden szeroki obraz. Z adresem cały baner jest linkiem',
+    half: 'Dwa banery obok siebie, na telefonie jeden pod drugim',
+    works: 'Trzy prace w folderze. Kliknij go, żeby je rozpakować, a tekst pod pracami, żeby je spakować',
     hero: 'Pierwszy ekran',
     side: 'Duży projekt z obrazem obok tekstu',
     below: 'Duży projekt z obrazem pod tekstem. Bez adresu link jest tylko podpisem',
@@ -53,6 +59,8 @@ const copy = {
     heading: 'Заголовок над групою робіт',
     tile: 'Окрема робота. З адресою вся плитка є посиланням',
     banner: 'Проєкт, показаний одним широким зображенням. З адресою весь банер є посиланням',
+    half: 'Два банери поруч, на телефоні один під одним',
+    works: 'Три роботи в папці. Натисни на неї, щоб розпакувати їх, а на текст під роботами, щоб запакувати назад',
     hero: 'Перший екран',
     side: 'Великий проєкт із зображенням поруч із текстом',
     below: 'Великий проєкт із зображенням під текстом. Без адреси посилання є лише підписом',
@@ -131,6 +139,28 @@ export default function Sections({ lang }: { lang: Lang }) {
         />,
         false,
       )}
+      {preview(
+        'ImageBanner half',
+        t.half,
+        <div className="image-banners">
+          <ImageBanner
+            half
+            image={birdies}
+            title="Birdies"
+            href="/styleguide"
+            {...home.birdies}
+          />
+          <ImageBanner
+            half
+            image={woodies}
+            title="Woodies"
+            href="/styleguide"
+            {...home.woodies}
+          />
+        </div>,
+        false,
+      )}
+      {preview('WorksFolder', t.works, <Works lang={lang} />, false)}
       {preview(
         'Hero',
         t.hero,

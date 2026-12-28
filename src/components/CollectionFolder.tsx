@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
-import { flushSync } from 'react-dom'
+import Folder, { FolderSlot, WithArrow } from './Folder.tsx'
 import Icon from './Icon.tsx'
-import type { IconName } from './Icon.tsx'
 import Link from './Link.tsx'
 import VideoTile from './VideoTile.tsx'
 import type { VideoTileProps } from './VideoTile.tsx'
 import { useMedia } from './useMedia.ts'
+import { useUnzip } from './useUnzip.ts'
 import './Section.css'
 import './CollectionFolder.css'
 
@@ -57,8 +57,6 @@ export type CollectionFolderProps = FolderLook & {
   texts: FolderTexts
 }
 
-const reducedMotion = '(prefers-reduced-motion: reduce)'
-
 /**
  * A series of works packed in a folder. A click on the folder, or on the empty
  * place under it, sends the photos to a strip as wide as the window; another click packs them
@@ -66,15 +64,27 @@ const reducedMotion = '(prefers-reduced-motion: reduce)'
  */
 export default function CollectionFolder(props: CollectionFolderProps) {
   const { photos, video, peek, href, title, texts } = props
-  const [open, setOpen] = useState(() => window.matchMedia(reducedMotion).matches)
-  const [flying, setFlying] = useState(false)
   const [scrolls, setScrolls] = useState(false)
   const folder = useRef<HTMLButtonElement>(null)
   const strip = useRef<HTMLDivElement>(null)
-  const flight = useRef<Animation[]>([])
-  const target = useRef(open)
+  const scrolled = useRef(0)
   const wide = useMedia('(width >= 1024px)')
   const hints = wide ? texts.click : texts.tap
+
+  const { open, flying, toggle } = useUnzip(
+    () => {
+      // Flying photos can leave the strip, so it cannot be scrolled then.
+      const track = strip.current!.firstElementChild as HTMLElement
+      track.style.translate = `${-scrolled.current}px`
+      return { folder: folder.current!, items: [...track.children] as HTMLElement[] }
+    },
+    (isOpen) => {
+      if (!isOpen) return
+      const element = strip.current!
+      ;(element.firstElementChild as HTMLElement).style.translate = ''
+      element.scrollLeft = scrolled.current
+    },
+  )
 
   const items = video ? [...photos, { ...video, small: video.poster }] : photos
   const looksOut = wide ? peek : [3, 2, 1].map((fromEnd) => items.length - fromEnd)
@@ -93,43 +103,9 @@ export default function CollectionFolder(props: CollectionFolderProps) {
     return () => observer.disconnect()
   }, [unpacked, flying])
 
-  useEffect(() => () => flight.current.forEach((animation) => animation.cancel()), [])
-
-  const toggle = () => {
-    const next = !target.current
-    target.current = next
-
-    if (window.matchMedia(reducedMotion).matches) {
-      setOpen(next)
-      return
-    }
-    // A click during the flight sends the photos back from where they are.
-    if (flight.current.length > 0) {
-      setOpen(next)
-      flight.current.forEach((animation) => animation.reverse())
-      return
-    }
-
-    const scrolled = strip.current?.scrollLeft ?? 0
-    flushSync(() => {
-      setOpen(next)
-      setFlying(true)
-    })
-    const track = strip.current!.firstElementChild as HTMLElement
-    track.style.translate = `${-scrolled}px`
-    flight.current = fly(folder.current!, [...track.children] as HTMLElement[])
-    if (!next) flight.current.forEach((animation) => animation.reverse())
-
-    Promise.all(flight.current.map(({ finished }) => finished)).then(
-      () => {
-        flushSync(() => setFlying(false))
-        flight.current.forEach((animation) => animation.cancel())
-        flight.current = []
-        track.style.translate = ''
-        if (target.current && strip.current) strip.current.scrollLeft = scrolled
-      },
-      () => {}, // the page was left during the flight
-    )
+  const onClick = () => {
+    if (!flying) scrolled.current = strip.current?.scrollLeft ?? 0
+    toggle()
   }
 
   const style = { '--strip-ratio': width / height } as CSSProperties
@@ -164,15 +140,20 @@ export default function CollectionFolder(props: CollectionFolderProps) {
             </Link>
           )}
         </div>
-        <button
+        <Folder
           ref={folder}
-          type="button"
-          className="folder"
           aria-expanded={open}
           aria-controls={unpacked ? stripId(title) : undefined}
-          onClick={toggle}
+          onClick={onClick}
+          label={open ? texts.unpacked : texts.packed(items.length)}
+          action={
+            open ? (
+              <WithArrow text={texts.zip} arrow="arrow-up" />
+            ) : (
+              <WithArrow text={hints.unzip} arrow="arrow-down" />
+            )
+          }
         >
-          <span className="folder-back" />
           {/* All of them, also behind the front: the flight starts from their places. */}
           {items.map((item, index) => (
             <img
@@ -186,30 +167,16 @@ export default function CollectionFolder(props: CollectionFolderProps) {
               style={{ aspectRatio: `${item.width} / ${item.height}` }}
             />
           ))}
-          <span className="folder-front">
-            <span className="folder-label">
-              {open ? texts.unpacked : texts.packed(items.length)}
-            </span>
-            <span className="folder-action">
-              {open
-                ? withArrow(texts.zip, 'arrow-up')
-                : withArrow(hints.unzip, 'arrow-down')}
-            </span>
-          </span>
-        </button>
+        </Folder>
       </div>
 
       <div className="folder-place">
-        {/* The folder does the same for the keyboard. */}
-        <div className="folder-slot" hidden={open && !flying} data-leaving={open} onClick={toggle}>
-          <svg aria-hidden="true">
-            <rect />
-          </svg>
+        <FolderSlot hidden={open && !flying} leaving={open} onClick={onClick}>
           <p className="folder-slot-title">
-            {withArrow(texts.slotTitle(items.length), 'arrow-up-right')}
+            <WithArrow text={texts.slotTitle(items.length)} arrow="arrow-up-right" />
           </p>
           <p>{hints.slot}</p>
-        </div>
+        </FolderSlot>
         {unpacked && (
           <div
             ref={strip}
@@ -259,69 +226,6 @@ export default function CollectionFolder(props: CollectionFolderProps) {
 }
 
 const stripId = (title: string) => `strip-${title.replace(/[^\p{L}\d]+/gu, '-').toLowerCase()}`
-
-/** The arrow never goes to a new line without the last word. */
-function withArrow(text: string, arrow: IconName) {
-  const lastWord = text.lastIndexOf(' ') + 1
-  return (
-    <>
-      {text.slice(0, lastWord)}
-      <span>
-        {text.slice(lastWord)}
-        <Icon name={arrow} />
-      </span>
-    </>
-  )
-}
-
-/**
- * Every photo starts where it is in the folder, rises over it and falls to its place in the
- * strip, one after another. All the flights end together, so they can also be played back.
- */
-function fly(folder: HTMLElement, items: HTMLElement[]) {
-  const tokens = getComputedStyle(folder)
-  // The build may write 600ms as .6s.
-  const token = (name: string) => {
-    const value = tokens.getPropertyValue(name).trim()
-    return parseFloat(value) * (/[\d.]s$/.test(value) ? 1000 : 1)
-  }
-  const duration = token('--motion-folder-duration')
-  const step = token('--motion-folder-delay')
-  const radius = token('--radius-md')
-  const area = folder.getBoundingClientRect()
-  const packed = folder.querySelectorAll<HTMLElement>('.folder-photo')
-
-  return items.map((item, index) => {
-    const place = item.getBoundingClientRect()
-    // offsetLeft and offsetTop are the middle of the photo, see CollectionFolder.css.
-    const { offsetLeft, offsetTop, offsetHeight } = packed[index]
-    const { rotate } = getComputedStyle(packed[index])
-    const scale = offsetHeight / place.height
-    const x = area.left + offsetLeft - (place.left + place.width / 2)
-    const y = area.top + offsetTop - (place.top + place.height / 2)
-    const above = y - offsetTop + area.height * 0.15
-    const small = { rotate, scale, borderRadius: `${radius / scale}px` }
-
-    return item.animate(
-      [
-        { ...small, translate: `${x}px ${y}px`, easing: 'ease-out' },
-        {
-          ...small,
-          offset: 0.35,
-          translate: `${x}px ${above}px`,
-          easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
-        },
-        { rotate: '0deg', scale: 1, borderRadius: '0px', translate: '0px 0px' },
-      ],
-      {
-        duration,
-        delay: index * step,
-        endDelay: (items.length - 1 - index) * step,
-        fill: 'both',
-      },
-    )
-  })
-}
 
 /** Moves the strip with a mouse; fingers and pens scroll it by themselves. */
 function drag(event: PointerEvent<HTMLElement>) {

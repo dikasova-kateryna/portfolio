@@ -124,7 +124,11 @@ export const aboutContent: Record<Lang, AboutContent> = {
       lead: 'From a brush at art school to pixels and screens',
       videoLabel: 'Video',
       steps: [
-        { title: 'Art school', videoTitle: 'Art school · video' },
+        {
+          title: 'Art school',
+          videoTitle: 'Art school · video',
+          note: 'I also helped paint murals at the largest zoo in Ukraine, and the mayor of my city gave me a letter of thanks for it. The video is from there',
+        },
         { title: 'Painting', videoTitle: 'Painting · video' },
         { title: 'Digital art', videoTitle: 'Digital art · video' },
       ],
@@ -285,7 +289,11 @@ export const aboutContent: Record<Lang, AboutContent> = {
       lead: 'Od pędzla w szkole plastycznej do pikseli i ekranów',
       videoLabel: 'Wideo',
       steps: [
-        { title: 'Szkoła plastyczna', videoTitle: 'Szkoła plastyczna · wideo' },
+        {
+          title: 'Szkoła plastyczna',
+          videoTitle: 'Szkoła plastyczna · wideo',
+          note: 'Pomagałam też malować murale w największym zoo na Ukrainie, a mer mojego miasta wręczył mi za to podziękowanie. Wideo jest właśnie stamtąd',
+        },
         { title: 'Malarstwo', videoTitle: 'Malarstwo · wideo' },
         { title: 'Grafika cyfrowa', videoTitle: 'Grafika cyfrowa · wideo' },
       ],
@@ -447,7 +455,11 @@ export const aboutContent: Record<Lang, AboutContent> = {
       lead: 'Від пензля в художній школі до пікселів і екранів',
       videoLabel: 'Відео',
       steps: [
-        { title: 'Художня школа', videoTitle: 'Художня школа · відео' },
+        {
+          title: 'Художня школа',
+          videoTitle: 'Художня школа · відео',
+          note: 'Ще я допомагала розмальовувати стіни в найбільшому зоопарку України, і мер мого міста нагородив мене за це подякою. Відео саме звідти',
+        },
         { title: 'Живопис', videoTitle: 'Живопис · відео' },
         { title: 'Цифрове мистецтво', videoTitle: 'Цифровий арт · відео' },
       ],
