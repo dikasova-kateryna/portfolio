@@ -237,7 +237,7 @@ export const processContent: Record<Lang, ProcessContent> = {
         title: 'Prototyp',
         description: 'Ożywiam projekt',
         methods: ['Prototyp w Figmie', 'Figma Make', 'Claude + Figma MCP'],
-        stat: { value: '50+', label: 'prototypy' },
+        stat: { value: '50+', label: 'prototypów' },
         withAi: {
           description: 'Działające prototypy w kodzie prosto z Figmy',
           tags: ['Figma Make', 'Figma MCP'],
@@ -378,7 +378,7 @@ export const processContent: Record<Lang, ProcessContent> = {
         title: 'Прототип',
         description: 'Оживлюю дизайн',
         methods: ['Прототип у Figma', 'Figma Make', 'Claude + Figma MCP'],
-        stat: { value: '50+', label: 'прототипи' },
+        stat: { value: '50+', label: 'прототипів' },
         withAi: {
           description: 'Робочі прототипи в коді прямо з Figma',
           tags: ['Figma Make', 'Figma MCP'],
