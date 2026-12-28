@@ -7,6 +7,7 @@ import {
   describe,
   fonts,
   groupBy,
+  motion,
   primitives,
   radius,
   responsive,
@@ -17,9 +18,11 @@ import {
   tracking,
 } from './tokens.ts'
 import Buttons from './Buttons.tsx'
+import '../styles/reveal.css'
 import Cards from './Cards.tsx'
 import Links from './Links.tsx'
 import AboutSections from './AboutSections.tsx'
+import MotionDemo from './MotionDemo.tsx'
 import Navigations from './Navigations.tsx'
 import ExperienceSections from './ExperienceSections.tsx'
 import GraphicsSections from './GraphicsSections.tsx'
@@ -50,6 +53,8 @@ const copy = {
     borders: 'Borders',
     blurs: 'Blur',
     shadows: 'Shadows',
+    motion: 'Motion',
+    play: 'Play again',
     responsive: 'Responsive sizes',
     token: 'Token',
     desktop: 'Desktop',
@@ -74,6 +79,8 @@ const copy = {
     borders: 'Obramowania',
     blurs: 'Rozmycie',
     shadows: 'Cienie',
+    motion: 'Ruch',
+    play: 'Odtwórz ponownie',
     responsive: 'Rozmiary responsywne',
     token: 'Token',
     desktop: 'Komputer',
@@ -98,6 +105,8 @@ const copy = {
     borders: 'Рамки',
     blurs: 'Розмиття',
     shadows: 'Тіні',
+    motion: 'Рух',
+    play: 'Програти ще раз',
     responsive: 'Адаптивні розміри',
     token: 'Токен',
     desktop: 'Комп’ютер',
@@ -326,6 +335,19 @@ export default function Styleguide() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section>
+          <h2>{t.motion}</h2>
+          <ul className="sg-rows">
+            {motion.map(({ name, value }) => (
+              <li className="sg-row" key={name}>
+                <code>{name}</code>
+                <small>{value}</small>
+              </li>
+            ))}
+          </ul>
+          <MotionDemo label={t.play} />
         </section>
 
         <section>

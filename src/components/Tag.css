@@ -36,6 +36,9 @@
 /* From Figma: component Etykieta (211:2864). */
 .tag-glass {
   position: relative;
+  display: inline-flex;
+  gap: var(--spacing-sm);
+  align-items: center;
   padding: var(--spacing-6) var(--spacing-14);
   background: var(--color-glass-bg);
   font: var(--text-button);
@@ -58,15 +61,12 @@
 }
 
 .tag-icon {
-  display: inline-grid;
-  place-items: center;
+  flex: none;
   width: var(--spacing-20);
   height: var(--spacing-20);
-  margin-right: var(--spacing-sm);
   border-radius: 50%;
-  background: linear-gradient(to right, var(--orange-500), var(--blue-500));
-  color: var(--color-text-on-color);
-  font: var(--text-tag-icon);
+  background: var(--base-white);
+  object-fit: cover;
 }
 
 .tag-filter {

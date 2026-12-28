@@ -81,13 +81,13 @@ export default function AboutSections({ lang }: { lang: Lang }) {
               {
                 name: languages.ukrainian,
                 level: languages.native,
-                quote: '„Дуже приємно!”',
+                quote: 'Дуже приємно!',
                 lang: 'uk',
               },
               {
                 name: languages.polish,
                 level: 'B2',
-                quote: '„Miło Cię poznać!”',
+                quote: 'Miło Cię poznać!',
                 lang: 'pl',
               },
             ]}

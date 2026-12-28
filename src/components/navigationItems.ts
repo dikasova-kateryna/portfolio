@@ -19,18 +19,11 @@ export const cvFiles: Record<Lang, string> = {
   uk: '/cv/cv-ua.pdf',
 }
 
-/**
- * The large blue button in the contact section. Behance until the PDF is ready; then put the
- * file in public and its address here, such as '/portfolio.pdf', and it will be downloaded.
- * The texts from Figma then come back by themselves.
- */
-export const portfolioHref: string = 'https://www.behance.net/DIKASOVA_Kateryna'
-
-/** The texts of that button until the PDF is ready; not from Figma. */
-export const portfolioOnBehance: Record<Lang, { note: string; label: string }> = {
-  en: { note: 'Case studies, UI and visuals', label: 'Full portfolio on Behance' },
-  pl: { note: 'Case studies, UI i grafika', label: 'Całe portfolio na Behance' },
-  uk: { note: 'Кейси, UI та візуали', label: 'Усе портфоліо на Behance' },
+/** The large blue button in the contact section, in public/portfolio. English until the others are ready. */
+export const portfolioHref: Record<Lang, string> = {
+  en: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
+  pl: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
+  uk: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
 }
 
 export const socialLinks = [

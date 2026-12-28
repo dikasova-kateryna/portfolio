@@ -95,7 +95,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     contact: {
       eyebrow: 'Contact',
       title: 'Let’s talk',
-      portfolioNote: 'All projects in one file',
+      portfolioNote: 'All projects in one file: a longer version of my portfolio with detailed case studies',
       portfolioLabel: 'Download portfolio (PDF)',
     },
   },
@@ -155,7 +155,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     contact: {
       eyebrow: 'Kontakt',
       title: 'Porozmawiajmy',
-      portfolioNote: 'Wszystkie projekty w jednym pliku',
+      portfolioNote: 'Wszystkie projekty w jednym pliku: dłuższa wersja portfolio ze szczegółowymi case studies',
       portfolioLabel: 'Pobierz portfolio (PDF)',
     },
   },
@@ -215,7 +215,7 @@ export const homeContent: Record<Lang, HomeContent> = {
     contact: {
       eyebrow: 'Контакт',
       title: 'Поговорімо',
-      portfolioNote: 'Усі проєкти в одному файлі',
+      portfolioNote: 'Усі проєкти в одному файлі: розширена версія портфоліо з детальними кейсами',
       portfolioLabel: 'Завантажити портфоліо (PDF)',
     },
   },

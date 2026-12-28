@@ -6,7 +6,7 @@ export type TagVariant = 'default' | 'active' | 'primary' | 'accent' | 'glass'
 
 type LabelProps = ComponentPropsWithRef<'span'> & {
   variant?: TagVariant
-  /** One letter in a colored circle before the text, for glass tags. */
+  /** The address of a logo, shown in a circle before the text, for glass tags. */
   icon?: string
   selected?: undefined
 }
@@ -24,11 +24,7 @@ export default function Tag(props: TagProps) {
     const { variant = 'default', icon, selected: _, className, children, ...rest } = props
     return (
       <span {...rest} className={classes(variant, className)}>
-        {icon && (
-          <span className="tag-icon" aria-hidden="true">
-            {icon}
-          </span>
-        )}
+        {icon && <img className="tag-icon" src={icon} alt="" />}
         {children}
       </span>
     )

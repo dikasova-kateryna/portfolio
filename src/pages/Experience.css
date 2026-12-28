@@ -137,7 +137,7 @@
   /* The build replaces light-dark() for older browsers, and then color-scheme below does
      not change the tokens, so the ones used here are set directly. */
   --color-text-default: var(--neutral-50);
-  --color-border-default: var(--neutral-700);
+  --color-border-default: var(--neutral-50);
   --color-border-strong: var(--neutral-50);
   --color-border-primary: var(--blue-100);
 
@@ -165,6 +165,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-lg);
+}
+
+/* As in Figma: the line under the title is black only here. */
+@media (width >= 768px) {
+  :root[data-theme='light'] .experience-earlier {
+    --color-border-default: var(--base-black);
+  }
 }
 
 @media (width < 768px) {
@@ -200,6 +207,11 @@
   .experience-earlier {
     gap: var(--spacing-2xl);
     padding-block: var(--space-section-y);
+  }
+
+  /* The next job starts further from the project above it. */
+  .work-project + .timeline-item {
+    margin-top: var(--spacing-72);
   }
 
   .experience-phones {

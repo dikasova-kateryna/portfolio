@@ -23,8 +23,8 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
     stats: [
       { value: '7', label: 'AI series' },
       { value: '2', label: 'AI product videos' },
-      { value: '17', label: '2D illustrations' },
-      { value: '3', label: 'posters & covers' },
+      { value: '50+', label: '2D illustrations' },
+      { value: '5+', label: 'posters & covers' },
     ],
     filters: {
       all: 'All',
@@ -72,7 +72,7 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
         description: 'Hand-drawn digital characters',
       },
       {
-        title: 'Still life',
+        title: 'Photography & composition',
         description: 'Colour, light and composition. Lightroom & Photoshop',
       },
     ],
@@ -87,8 +87,8 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
     stats: [
       { value: '7', label: 'serii AI' },
       { value: '2', label: 'produktowych wideo AI' },
-      { value: '17', label: 'ilustracji 2D' },
-      { value: '3', label: 'plakatów i okładek' },
+      { value: '50+', label: 'ilustracji 2D' },
+      { value: '5+', label: 'plakatów i okładek' },
     ],
     filters: {
       all: 'Wszystko',
@@ -136,7 +136,7 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
         description: 'Ręcznie rysowane postacie cyfrowe',
       },
       {
-        title: 'Martwa natura',
+        title: 'Fotografia i kompozycja',
         description: 'Kolor, światło i kompozycja. Lightroom i Photoshop',
       },
     ],
@@ -151,8 +151,8 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
     stats: [
       { value: '7', label: 'AI-серій' },
       { value: '2', label: 'продуктових AI-відео' },
-      { value: '17', label: '2D-ілюстрацій' },
-      { value: '3', label: 'постерів і обкладинок' },
+      { value: '50+', label: '2D-ілюстрацій' },
+      { value: '5+', label: 'постерів і обкладинок' },
     ],
     filters: {
       all: 'Усе',
@@ -200,7 +200,7 @@ export const graphicsContent: Record<Lang, GraphicsContent> = {
         description: 'Намальовані вручну цифрові персонажі',
       },
       {
-        title: 'Натюрморт',
+        title: 'Фотографія та композиція',
         description: 'Колір, світло та композиція. Lightroom і Photoshop',
       },
     ],

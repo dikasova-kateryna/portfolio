@@ -62,20 +62,59 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       story: {
         problemLabel: 'The problem',
         problem:
-          'Renting a city bike in Kraków was confusing: people didn’t know where a free bike was and got lost in the rental steps',
+          'Kraków has no public city bike rental: there are e-scooters, but no bikes. ROWELO is a concept of a brand that could work in Kraków and other cities',
         solutionLabel: 'Solution',
         solution:
-          'A clear flow from map search and QR scan to payment and ride history, built on a simple design system',
+          'A bike rental app based on a competitor analysis: I found weak spots in existing apps and fixed them in a clear flow from map search and QR scan to payment and ride history',
         resultLabel: 'Result',
         result:
           'Real-time station view with the number of free bikes, so users instantly see where to go',
       },
       processLabel: 'Process',
       process: [
-        { title: 'Research', tags: ['Interviews', 'Survey'] },
-        { title: 'Define', tags: ['Personas', 'User flow'] },
-        { title: 'Design', tags: ['Wireframes', 'Design system'] },
-        { title: 'Test', tags: ['Prototype', 'Usability test'] },
+        {
+          title: 'Research',
+          tags: [
+            'Interviews',
+            'Survey',
+            'Desk research',
+            'Benchmark',
+            'Competitor analysis',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Define',
+          tags: [
+            'Personas',
+            'User flow',
+            'Affinity map',
+            'Empathy map',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Design',
+          tags: [
+            'Wireframes',
+            'Design system',
+            'User stories',
+            'IA',
+            'MoSCoW',
+            'Light & dark theme',
+          ],
+        },
+        {
+          title: 'Test',
+          tags: [
+            'Prototype',
+            'Usability test',
+            'Heuristic evaluation',
+            'Iterations',
+            'Claude + Figma MCP',
+          ],
+        },
       ],
       screensLabel: 'Design system & screens',
       lightTheme: 'Light theme',
@@ -85,62 +124,103 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       stats: [
         { value: '4', label: 'interviews: 2 parents & 2 students' },
         { value: '3', label: 'testers' },
-        { value: '2', label: 'roles: student & admin' },
+        { value: '3', label: 'subjects with weekly AI-graded tests' },
         { value: '52', label: 'screens designed' },
       ],
       story: {
         problemLabel: 'The problem',
         problem:
-          '8th graders, parents and teachers had no clear view of exam progress, and teachers had no time for individual feedback',
+          '8th graders need better results and stronger exam preparation. Teachers and parents should see all progress together, and teachers shouldn’t get extra work',
         solutionLabel: 'Solution',
         solution:
-          'Role-based dashboards for students and admins, weekly tests and AI feedback on every answer',
+          'A student dashboard, weekly tests and AI feedback on every answer. The system assigns tests, grades them and sends reminders on its own',
         resultLabel: 'Result',
         result:
-          'Teachers get instant feedback for each student: less time checking, more effective learning',
+          'Teachers and parents see the whole progress together, and AI gives instant feedback, so teachers spend less time checking and students learn more effectively',
       },
       processLabel: 'Process',
       process: [
-        { title: 'Research', tags: ['Interviews', 'Survey'] },
-        { title: 'Define', tags: ['Personas', 'User flow'] },
-        { title: 'Design', tags: ['Wireframes', 'UI'] },
-        { title: 'Prototype', tags: ['Figma Make', 'AI'] },
+        {
+          title: 'Research',
+          tags: [
+            'Interviews',
+            'Survey',
+            'Desk research',
+            'Benchmark',
+            'Competitor analysis',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Define',
+          tags: [
+            'Personas',
+            'User flow',
+            'Affinity map',
+            'Empathy map',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Design',
+          tags: [
+            'Wireframes',
+            'UI',
+            'Design system',
+            'User stories',
+            'IA',
+            'MoSCoW',
+          ],
+        },
+        {
+          title: 'Prototype',
+          tags: [
+            'Figma Make',
+            'AI',
+            'Figma prototype',
+            'Usability test',
+            'Iterations',
+          ],
+        },
       ],
       screensLabel: 'Screens',
     },
     commercial: 'COMMERCIAL EXPERIENCE',
     commercialStats: [
       { value: '2', label: 'companies: Unity iOS & KillaFactory' },
-      { value: '6', label: 'mobile apps & games' },
+      { value: '20+', label: 'mobile apps & games' },
       { value: '2+', label: 'years in product teams' },
     ],
     killaFactory: {
       date: '05.2025 – 07.2025',
       title: 'KillaFactory',
       role: 'UI/UX & 2D Designer',
-      description: 'UI and 2D assets for mobile games',
+      description:
+        'UI and 2D assets for mobile games. I designed flows and final screens in Figma, prepared assets for developers and worked with the team on regular calls',
     },
     soon: 'soon',
     skyfall: {
       description:
         'A story-driven detective game about a plane crash: read the clues and solve puzzles to move on',
       roleLabel: 'My role',
-      role: 'Designed the full flow: 46 screens with colour themes. Chose visuals, fonts and colours; used AI for texts and images',
-      tags: [{ label: 'Figma', icon: 'F' }, { label: 'Mobile' }, { label: 'UI' }],
+      role: 'Designed the full flow: 46 screens with colour themes. Chose visuals, fonts and colours; used AI for texts and images. Worked closely with developers and the team, with regular calls on tasks and progress',
+      tags: ['Figma', 'Mobile', 'UI'],
       linkLabel: 'View case study',
     },
     unity: {
       date: '09.2024 – 04.2025',
       title: 'Unity iOS',
       role: 'UI/UX & 2D Designer',
-      description: 'UI and 2D assets for mobile apps, plus a shared component library',
+      description:
+        'UI and 2D assets for mobile apps, plus a shared component library. I worked from wireframes to final UI in Figma and built clickable prototypes and components that sped up handoff for developers',
     },
     earlier: {
       date: '07.2022 – 11.2023',
       title: 'Co-founder & 2D Designer',
       role: 'Digital projects',
       description:
-        'Product concepts, 2D illustrations and visual materials for my own projects',
+        'Product concepts, 2D illustrations and visual materials for my own projects. In a team of 3 I owned all visuals of our NFT collections: style, characters and animations, from idea to release',
     },
     ownProjects: { eyebrow: 'Own projects', title: 'Characters we created' },
     birdies: {
@@ -181,20 +261,59 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       story: {
         problemLabel: 'Problem',
         problem:
-          'Wypożyczenie roweru miejskiego w Krakowie było mylące: ludzie nie wiedzieli, gdzie jest wolny rower, i gubili się w kolejnych krokach',
+          'W Krakowie nie ma publicznej wypożyczalni rowerów miejskich: są hulajnogi, ale brak rowerów. ROWELO to koncepcja marki, która mogłaby działać w Krakowie i innych miastach',
         solutionLabel: 'Rozwiązanie',
         solution:
-          'Jasny flow od wyszukiwania na mapie i skanu QR po płatność i historię przejazdów, oparty na prostym design systemie',
+          'Aplikacja do wypożyczania rowerów oparta na analizie konkurencji: znalazłam słabe punkty istniejących aplikacji i poprawiłam je w jasnym flow od mapy i skanu QR po płatność i historię przejazdów',
         resultLabel: 'Wynik',
         result:
           'Podgląd stacji na żywo z liczbą wolnych rowerów, dzięki czemu użytkownik od razu wie, dokąd iść',
       },
       processLabel: 'Proces',
       process: [
-        { title: 'Badania', tags: ['Wywiady', 'Ankieta'] },
-        { title: 'Definiowanie', tags: ['Persony', 'User flow'] },
-        { title: 'Projekt', tags: ['Wireframes', 'Design system'] },
-        { title: 'Testy', tags: ['Prototyp', 'Test użyteczności'] },
+        {
+          title: 'Badania',
+          tags: [
+            'Wywiady',
+            'Ankieta',
+            'Desk research',
+            'Benchmark',
+            'Analiza konkurencji',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Definiowanie',
+          tags: [
+            'Persony',
+            'User flow',
+            'Mapa podobieństw',
+            'Mapa empatii',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Projekt',
+          tags: [
+            'Wireframes',
+            'Design system',
+            'User stories',
+            'IA',
+            'MoSCoW',
+            'Motyw jasny i ciemny',
+          ],
+        },
+        {
+          title: 'Testy',
+          tags: [
+            'Prototyp',
+            'Test użyteczności',
+            'Ocena heurystyczna',
+            'Iteracje',
+            'Claude + Figma MCP',
+          ],
+        },
       ],
       screensLabel: 'Design system i ekrany',
       lightTheme: 'Jasny motyw',
@@ -204,48 +323,88 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       stats: [
         { value: '4', label: 'wywiady: 2 rodziców i 2 uczniów' },
         { value: '3', label: 'testerów' },
-        { value: '2', label: 'role: uczeń i admin' },
+        { value: '3', label: 'przedmioty z testami sprawdzanymi przez AI' },
         { value: '52', label: 'zaprojektowanych ekranów' },
       ],
       story: {
         problemLabel: 'Problem',
         problem:
-          'Ósmoklasiści, rodzice i nauczyciele nie widzieli jasno postępów przed egzaminem, a nauczyciele nie mieli czasu na indywidualny feedback',
+          'Ósmoklasiści potrzebują lepszych wyników i lepszego przygotowania do egzaminu. Nauczyciele i rodzice powinni razem widzieć cały postęp, a nauczyciele nie powinni mieć więcej pracy',
         solutionLabel: 'Rozwiązanie',
         solution:
-          'Dashboardy dla uczniów i adminów, cotygodniowe testy i feedback od AI do każdej odpowiedzi',
+          'Dashboard ucznia, cotygodniowe testy i feedback od AI do każdej odpowiedzi. System sam przydziela testy, sprawdza je i wysyła przypomnienia',
         resultLabel: 'Wynik',
         result:
-          'Nauczyciele od razu dostają feedback dla każdego ucznia: mniej sprawdzania, skuteczniejsza nauka',
+          'Nauczyciele i rodzice widzą razem cały postęp, a AI daje natychmiastowy feedback, więc nauczyciele mniej sprawdzają, a uczniowie uczą się skuteczniej',
       },
       processLabel: 'Proces',
       process: [
-        { title: 'Badania', tags: ['Wywiady', 'Ankieta'] },
-        { title: 'Definiowanie', tags: ['Persony', 'User flow'] },
-        { title: 'Projekt', tags: ['Wireframes', 'UI'] },
-        { title: 'Prototyp', tags: ['Figma Make', 'AI'] },
+        {
+          title: 'Badania',
+          tags: [
+            'Wywiady',
+            'Ankieta',
+            'Desk research',
+            'Benchmark',
+            'Analiza konkurencji',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Definiowanie',
+          tags: [
+            'Persony',
+            'User flow',
+            'Mapa podobieństw',
+            'Mapa empatii',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Projekt',
+          tags: [
+            'Wireframes',
+            'UI',
+            'Design system',
+            'User stories',
+            'IA',
+            'MoSCoW',
+          ],
+        },
+        {
+          title: 'Prototyp',
+          tags: [
+            'Figma Make',
+            'AI',
+            'Prototyp w Figmie',
+            'Test użyteczności',
+            'Iteracje',
+          ],
+        },
       ],
       screensLabel: 'Ekrany',
     },
     commercial: 'PRACA KOMERCYJNA',
     commercialStats: [
       { value: '2', label: 'firmy: Unity iOS i KillaFactory' },
-      { value: '6', label: 'aplikacje mobilne i gry' },
+      { value: '20+', label: 'aplikacje mobilne i gry' },
       { value: '2+', label: 'lata w zespołach produktowych' },
     ],
     killaFactory: {
       date: '05.2025 – 07.2025',
       title: 'KillaFactory',
       role: 'UI/UX & 2D Designer',
-      description: 'UI i grafiki 2D do gier mobilnych',
+      description:
+        'UI i grafiki 2D do gier mobilnych. Projektowałam flow i finalne ekrany w Figmie, przygotowywałam assety dla developerów i pracowałam z zespołem na regularnych callach',
     },
     soon: 'wkrótce',
     skyfall: {
       description:
         'Fabularna gra detektywistyczna o katastrofie samolotu: czytaj wskazówki i rozwiązuj zagadki, aby iść dalej',
       roleLabel: 'Moja rola',
-      role: 'Zaprojektowałam cały flow: 46 ekranów z motywami kolorystycznymi. Dobrałam stylistykę, fonty i kolory; AI użyłam do tekstów i grafik',
-      tags: [{ label: 'Figma', icon: 'F' }, { label: 'Mobile' }, { label: 'UI' }],
+      role: 'Zaprojektowałam cały flow: 46 ekranów z motywami kolorystycznymi. Dobrałam stylistykę, fonty i kolory; AI użyłam do tekstów i grafik. Ściśle współpracowałam z developerami i zespołem, mieliśmy regularne calle o zadaniach i postępach',
+      tags: ['Figma', 'Mobile', 'UI'],
       linkLabel: 'Zobacz case study',
     },
     unity: {
@@ -253,14 +412,14 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       title: 'Unity iOS',
       role: 'UI/UX & 2D Designer',
       description:
-        'UI i grafiki 2D do aplikacji mobilnych oraz wspólna biblioteka komponentów',
+        'UI i grafiki 2D do aplikacji mobilnych oraz wspólna biblioteka komponentów. Pracowałam od wireframe’ów po finalne UI w Figmie, tworzyłam klikalne prototypy i komponenty, które przyspieszyły handoff dla developerów',
     },
     earlier: {
       date: '07.2022 – 11.2023',
       title: 'Co-founder & 2D Designer',
       role: 'Projekty cyfrowe',
       description:
-        'Koncepcje produktów, ilustracje 2D i materiały wizualne do własnych projektów',
+        'Koncepcje produktów, ilustracje 2D i materiały wizualne do własnych projektów. W zespole 3 osób odpowiadałam za całą stronę wizualną kolekcji NFT: styl, postacie i animacje, od pomysłu po premierę',
     },
     ownProjects: { eyebrow: 'Własne projekty', title: 'Postacie, które stworzyliśmy' },
     birdies: {
@@ -301,20 +460,59 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       story: {
         problemLabel: 'Проблема',
         problem:
-          'Орендувати міський велосипед у Кракові було складно: люди не знали, де вільний велосипед, і плуталися в кроках оренди',
+          'У Кракові немає публічного прокату міських велосипедів: є самокати, але велосипедів немає. ROWELO це концепція бренду, який міг би працювати в Кракові та інших містах',
         solutionLabel: 'Рішення',
         solution:
-          'Зрозумілий flow від пошуку на мапі та сканування QR до оплати й історії поїздок на основі простої дизайн-системи',
+          'Застосунок для оренди велосипедів на основі аналізу конкурентів: я знайшла слабкі місця в наявних застосунках і виправила їх у зрозумілому flow від мапи та сканування QR до оплати й історії поїздок',
         resultLabel: 'Результат',
         result:
           'Станції в реальному часі з кількістю вільних велосипедів, тож користувач одразу бачить, куди йти',
       },
       processLabel: 'Процес',
       process: [
-        { title: 'Дослідження', tags: ['Інтерв’ю', 'Опитування'] },
-        { title: 'Визначення', tags: ['Персони', 'User flow'] },
-        { title: 'Дизайн', tags: ['Wireframes', 'Дизайн-система'] },
-        { title: 'Тестування', tags: ['Прототип', 'Юзабіліті-тест'] },
+        {
+          title: 'Дослідження',
+          tags: [
+            'Інтерв’ю',
+            'Опитування',
+            'Desk research',
+            'Benchmark',
+            'Аналіз конкурентів',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Визначення',
+          tags: [
+            'Персони',
+            'User flow',
+            'Affinity map',
+            'Мапа емпатії',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Дизайн',
+          tags: [
+            'Wireframes',
+            'Дизайн-система',
+            'User stories',
+            'IA',
+            'MoSCoW',
+            'Світла й темна тема',
+          ],
+        },
+        {
+          title: 'Тестування',
+          tags: [
+            'Прототип',
+            'Юзабіліті-тест',
+            'Евристична оцінка',
+            'Ітерації',
+            'Claude + Figma MCP',
+          ],
+        },
       ],
       screensLabel: 'Дизайн-система та екрани',
       lightTheme: 'Світла тема',
@@ -324,48 +522,88 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       stats: [
         { value: '4', label: 'інтерв’ю: 2 батьків і 2 учнів' },
         { value: '3', label: 'тестувальників' },
-        { value: '2', label: 'ролі: учень і адмін' },
+        { value: '3', label: 'предмети з тестами, які перевіряє AI' },
         { value: '52', label: 'спроєктованих екранів' },
       ],
       story: {
         problemLabel: 'Проблема',
         problem:
-          'Восьмикласники, батьки та вчителі не бачили чіткого прогресу підготовки, а вчителі не мали часу на індивідуальний фідбек',
+          'Восьмикласникам потрібні кращі результати й краща підготовка до іспиту. Вчителі та батьки мають бачити весь прогрес разом, а вчителі не мають отримувати більше роботи',
         solutionLabel: 'Рішення',
         solution:
-          'Дашборди для учнів і адмінів, щотижневі тести та AI-фідбек до кожної відповіді',
+          'Дашборд учня, щотижневі тести та AI-фідбек до кожної відповіді. Система сама призначає тести, перевіряє їх і надсилає нагадування',
         resultLabel: 'Результат',
         result:
-          'Вчителі одразу отримують фідбек щодо кожного учня: менше перевірок, ефективніше навчання',
+          'Вчителі й батьки бачать весь прогрес разом, а AI дає миттєвий фідбек, тож вчителі менше перевіряють, а учні вчаться ефективніше',
       },
       processLabel: 'Процес',
       process: [
-        { title: 'Дослідження', tags: ['Інтерв’ю', 'Опитування'] },
-        { title: 'Визначення', tags: ['Персони', 'User flow'] },
-        { title: 'Дизайн', tags: ['Wireframes', 'UI'] },
-        { title: 'Прототип', tags: ['Figma Make', 'AI'] },
+        {
+          title: 'Дослідження',
+          tags: [
+            'Інтерв’ю',
+            'Опитування',
+            'Desk research',
+            'Benchmark',
+            'Аналіз конкурентів',
+            'Card sorting',
+          ],
+        },
+        {
+          title: 'Визначення',
+          tags: [
+            'Персони',
+            'User flow',
+            'Affinity map',
+            'Мапа емпатії',
+            'CJM',
+            'How Might We',
+          ],
+        },
+        {
+          title: 'Дизайн',
+          tags: [
+            'Wireframes',
+            'UI',
+            'Дизайн-система',
+            'User stories',
+            'IA',
+            'MoSCoW',
+          ],
+        },
+        {
+          title: 'Прототип',
+          tags: [
+            'Figma Make',
+            'AI',
+            'Прототип у Figma',
+            'Юзабіліті-тест',
+            'Ітерації',
+          ],
+        },
       ],
       screensLabel: 'Екрани',
     },
     commercial: 'КОМЕРЦІЙНИЙ ДОСВІД',
     commercialStats: [
       { value: '2', label: 'компанії: Unity iOS і KillaFactory' },
-      { value: '6', label: 'мобільні застосунки та ігри' },
+      { value: '20+', label: 'мобільні застосунки та ігри' },
       { value: '2+', label: 'роки в продуктових командах' },
     ],
     killaFactory: {
       date: '05.2025 – 07.2025',
       title: 'KillaFactory',
       role: 'UI/UX & 2D Designer',
-      description: 'UI та 2D-асети для мобільних ігор',
+      description:
+        'UI та 2D-асети для мобільних ігор. Проєктувала flow і фінальні екрани у Figma, готувала асети для розробників і працювала з командою на регулярних дзвінках',
     },
     soon: 'скоро',
     skyfall: {
       description:
         'Сюжетна детективна гра про авіакатастрофу: читай підказки й розв’язуй головоломки, щоб іти далі',
       roleLabel: 'Моя роль',
-      role: 'Спроєктувала весь flow: 46 екранів із колірними темами. Обрала візуал, шрифти й кольори; AI використала для текстів і зображень',
-      tags: [{ label: 'Figma', icon: 'F' }, { label: 'Мобільний' }, { label: 'UI' }],
+      role: 'Спроєктувала весь flow: 46 екранів із колірними темами. Обрала візуал, шрифти й кольори; AI використала для текстів і зображень. Тісно працювала з розробниками й командою, у нас були регулярні дзвінки щодо задач і прогресу',
+      tags: ['Figma', 'Мобільний', 'UI'],
       linkLabel: 'Дивитися кейс',
     },
     unity: {
@@ -373,14 +611,14 @@ export const experienceContent: Record<Lang, ExperienceContent> = {
       title: 'Unity iOS',
       role: 'UI/UX & 2D Designer',
       description:
-        'UI та 2D-асети для мобільних застосунків і спільна бібліотека компонентів',
+        'UI та 2D-асети для мобільних застосунків і спільна бібліотека компонентів. Працювала від вайрфреймів до фінального UI у Figma, робила клікабельні прототипи й компоненти, які пришвидшили handoff для розробників',
     },
     earlier: {
       date: '07.2022 – 11.2023',
       title: 'Co-founder & 2D Designer',
       role: 'Цифрові проєкти',
       description:
-        'Концепції продуктів, 2D-ілюстрації та візуальні матеріали для власних проєктів',
+        'Концепції продуктів, 2D-ілюстрації та візуальні матеріали для власних проєктів. У команді з 3 людей я відповідала за весь візуал наших NFT-колекцій: стиль, персонажів і анімації, від ідеї до релізу',
     },
     ownProjects: { eyebrow: 'Власні проєкти', title: 'Персонажі, яких ми створили' },
     birdies: {
