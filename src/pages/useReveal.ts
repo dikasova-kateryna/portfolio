@@ -38,8 +38,9 @@ const blocks = [
   '.comparison > li',
   // Graphics
   '.graphics-filters',
-  '.collection-content > :not(.collection-thumbnails)',
-  '.collection-thumbnails > *',
+  '.folder-text > *',
+  '.folder',
+  '.folder-slot',
   // About
   '.life-path > li',
   '.about-timeline .eyebrow',
@@ -62,34 +63,29 @@ export function useReveal() {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    /** What has to reach the screen, and the blocks that then appear. */
-    const waiting = new Map<Element, HTMLElement[]>()
+    const waiting = new Set<HTMLElement>()
     for (const block of document.querySelectorAll<HTMLElement>(`main :is(${blocks})`)) {
       if (block.parentElement!.closest(blocks)) continue
       const { top, height } = block.getBoundingClientRect()
       if (height > 0 && top < window.innerHeight) continue
       block.dataset.reveal = 'waiting'
-      // A row that scrolls sideways appears whole, with the pictures outside of the screen.
-      const trigger = block.closest('.collection-thumbnails') ?? block
-      waiting.set(trigger, [...(waiting.get(trigger) ?? []), block])
+      waiting.add(block)
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries
           .filter(({ isIntersecting }) => isIntersecting)
-          .flatMap(({ target }) => {
-            observer.unobserve(target)
-            return waiting.get(target) ?? []
-          })
-          .forEach((block, index) => {
+          .forEach(({ target }, index) => {
+            const block = target as HTMLElement
+            observer.unobserve(block)
             block.style.setProperty('--reveal-order', String(Math.min(index, maxOrder)))
             block.dataset.reveal = 'shown'
           })
       },
       { rootMargin: '0px 0px -5%' },
     )
-    waiting.forEach((_, trigger) => observer.observe(trigger))
+    waiting.forEach((block) => observer.observe(block))
 
     const clean = (block: HTMLElement) => {
       delete block.dataset.reveal
@@ -103,7 +99,7 @@ export function useReveal() {
     return () => {
       observer.disconnect()
       document.removeEventListener('animationend', onEnd)
-      waiting.forEach((group) => group.forEach(clean))
+      waiting.forEach(clean)
     }
   }, [])
 }

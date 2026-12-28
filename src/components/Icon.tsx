@@ -3,6 +3,8 @@ import './Icon.css'
 export type IconName =
   | 'arrow-right'
   | 'arrow-down'
+  | 'arrow-up'
+  | 'arrow-left'
   | 'arrow-up-right'
   | 'menu'
   | 'sun'

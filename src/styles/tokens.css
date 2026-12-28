@@ -47,6 +47,7 @@
   --alpha-white-22: rgb(255 255 255 / 22%);
   --alpha-black-0: rgb(0 0 0 / 0%);
   --alpha-black-10: rgb(0 0 0 / 10%);
+  --alpha-black-16: rgb(0 0 0 / 16%);
   --alpha-black-20: rgb(0 0 0 / 20%);
   --alpha-black-25: rgb(0 0 0 / 25%);
   --alpha-black-35: rgb(0 0 0 / 35%);
@@ -150,6 +151,9 @@
   /* ---------- Radius ---------- */
   --radius-none: 0px;
   --radius-sm: 0px;
+  --radius-md: 8px; /* not a Figma variable */
+  --radius-lg: 14px; /* not a Figma variable */
+  --radius-xl: 20px; /* not a Figma variable */
   --radius-full: 999px;
 
   /* ---------- Borders, blur and shadows ---------- */
@@ -169,6 +173,7 @@
 
   --shadow-glass: 0 16px 40px var(--alpha-navy-10);
   --shadow-card: 0 12px 32px var(--alpha-navy-10);
+  --shadow-folder: 0 12px 32px var(--alpha-black-16);
   --shadow-pill: 0 10px 24px var(--alpha-navy-25);
   --shadow-soft: 0 8px 24px -4px var(--alpha-ink-8), inset 6px 6px 18px var(--alpha-blue-14);
   --shadow-shine-blue: 0 18px 40px var(--alpha-blue-35), inset 0 4px 12px var(--alpha-white-45);
@@ -190,6 +195,8 @@
   --motion-reveal-blur: 8px;
   --motion-hover-duration: 250ms;
   --motion-path-scale: 1.46; /* from Figma: 96px becomes 140px */
+  --motion-folder-duration: 600ms; /* the flight of one photo, from Figma */
+  --motion-folder-delay: 90ms; /* between the photos */
   --motion-loop-delay: 160ms; /* between the circles */
   --motion-loop-line: 1400ms;
   --motion-breathe-duration: 5s;
@@ -233,9 +240,15 @@
   --size-column: 480px;
   --size-screen: 760px;
   --size-banner: 480px;
-  --size-collection-min: 720px;
-  --size-collection-max: 900px;
-  --size-collection-thumbnail: 150px; /* on a phone */
+  --size-folder: 340px;
+  --size-folder-height: 280px;
+  --size-folder-front: 170px;
+  --size-folder-back: 220px;
+  --size-folder-tab: 130px;
+  --size-folder-photo: 150px; /* the height */
+  --size-folder-text: 640px;
+  --size-strip: 440px;
+  --size-strip-max: 720px; /* in very wide windows */
   --size-glow-l: 440px;
   --size-glow-m: 248px;
   --size-glow-s: 170px;
@@ -354,8 +367,7 @@
     --space-gap-l: 32px;
     --space-gap-m: 20px;
     --size-page-width: 390px;
-    --size-collection-min: 640px;
-    --size-hero-word: 227px;
+      --size-hero-word: 227px;
     --size-contact-tile: 220px;
     --size-phone-s: 230px;
     --size-loop-step: 104px;
@@ -384,5 +396,21 @@
     --type-loop: 2.19vw;
 
     --space-page-x: 7.5vw;
+  }
+}
+
+/* ---------- The folder of a collection, in narrow windows ---------- */
+@media (width < 1024px) {
+  :root {
+    --radius-md: 6px;
+    --radius-lg: 11px;
+    --radius-xl: 16px;
+    --size-folder: 260px;
+    --size-folder-height: 214px;
+    --size-folder-front: 130px;
+    --size-folder-back: 168px;
+    --size-folder-tab: 100px;
+    --size-folder-photo: 110px;
+    --size-strip: 300px;
   }
 }
