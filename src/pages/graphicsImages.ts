@@ -9,18 +9,11 @@ const files = import.meta.glob<string>('../assets/graphics/*.webp', {
 })
 const picture = (name: string) => files[`../assets/graphics/${name}.webp`]
 
-/** The big picture in every width that there is: characters-1280, characters-1920… */
-const widePictures = (name: string) =>
-  Object.entries(files)
-    .flatMap(([path, src]) => {
-      const width = path.match(new RegExp(`/${name}-(\\d{3,4})\\.webp$`))?.[1]
-      return width === undefined ? [] : [{ src, width: Number(width) }]
-    })
-    .sort((a, b) => a.width - b.width)
+type Size = [width: number, height: number]
 
-/** The big picture and the small ones: jewelry-1280, jewelry-tall, jewelry-1, jewelry-2… */
-const look = (name: string, sizes: [width: number, height: number][]): CollectionLook => ({
-  image: { wide: widePictures(name), tall: picture(`${name}-tall`) },
+/** The background and the small pictures: jewelry-wide, jewelry-tall, jewelry-1, jewelry-2… */
+const look = (name: string, sizes: Size[]): CollectionLook => ({
+  image: { wide: picture(`${name}-wide`), tall: picture(`${name}-tall`) },
   thumbnails: sizes.map(([width, height], index) => ({
     src: picture(`${name}-${index + 1}`),
     width,
@@ -28,7 +21,16 @@ const look = (name: string, sizes: [width: number, height: number][]): Collectio
   })),
 })
 
-const square: [number, number] = [160, 160]
+// The formats of the small pictures in Figma.
+const square: Size = [160, 160] // 1:1
+const photo: Size = [165, 220] // 3:4
+const product: Size = [176, 220] // 4:5
+const poster: Size = [147, 220] // 2:3
+const story: Size = [124, 220] // 9:16
+const wide: Size = [293, 220] // 4:3
+const cover: Size = [330, 220] // 3:2
+
+const repeat = (size: Size, count: number) => Array.from({ length: count }, () => size)
 
 export type CollectionKind = 'ai' | 'posters' | 'illustration' | 'photography'
 
@@ -41,84 +43,64 @@ export const collections: (CollectionLook & {
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('jewelry', [square, square, square, square]),
+    ...look('jewelry', repeat(photo, 5)),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('lipstick', [
-      [176, 220],
-      [176, 220],
-      [176, 220],
-    ]),
+    ...look('lipstick', [product, product, product, photo, photo]),
     video: {
       src: lipstickVideo,
       poster: picture('lipstick-video'),
       picture: [0.6, 25],
-      width: 160,
+      width: 165,
       height: 220,
     },
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('coffee', [square, square]),
+    ...look('coffee', repeat(photo, 3)),
     video: {
       src: coffeeVideo,
       poster: picture('coffee-video'),
       picture: [1, 15],
-      width: 160,
-      height: 160,
+      width: 165,
+      height: 220,
     },
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('lora', [
-      [293, 220],
-      [165, 220],
-    ]),
+    ...look('lora', [wide, photo, wide, photo]),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('marionettes', [square, square, square, square]),
+    ...look('marionettes', repeat(photo, 6)),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('light', [
-      [124, 220],
-      [124, 220],
-      [124, 220],
-      [124, 220],
-    ]),
+    ...look('light', repeat(story, 7)),
   },
   {
     kind: 'ai',
     href: behance.aiContent,
-    ...look('retouching', [square, square]),
+    ...look('retouching', repeat(wide, 3)),
   },
   {
     kind: 'posters',
     id: 'posters', // the home page links here
-    ...look('posters', [
-      [147, 220],
-      [147, 220],
-      [330, 220],
-    ]),
+    ...look('posters', [poster, poster, cover]),
   },
   {
     kind: 'illustration',
-    ...look('characters', [square, square, square, square]),
+    ...look('characters', repeat(square, 6)),
   },
   {
     kind: 'photography',
     href: behance.stillLife,
-    ...look('still-life', [
-      [147, 220],
-      [165, 220],
-      [147, 220],
-    ]),
+    ...look('still-life', [poster, photo, poster, photo, photo, photo]),
   },
 ]

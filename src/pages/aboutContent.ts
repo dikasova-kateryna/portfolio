@@ -29,24 +29,17 @@ type AboutContent = {
   outside: string
 }
 
-/** Letters in the circles as on the process page; Figma still has "F" on every tool here. */
-const withIcon = (...tools: [label: string, icon: string][]) =>
-  tools.map(([label, icon]) => ({ label, icon }))
-const plain = (...labels: string[]) => labels.map((label) => ({ label }))
-
-const designTools = withIcon(
-  ['Figma', 'F'],
-  ['Figma Make', 'F'],
-  ['Adobe Photoshop', 'Ps'],
-  ['Adobe Illustrator', 'Ai'],
-  ['Lightroom', 'Lr'],
-)
-const researchTools = withIcon(['FigJam', 'F'], ['Miro', 'M'], ['Jira', 'J'])
-const visualTools = [...withIcon(['Midjourney', 'M'], ['Gemini', 'G']), ...plain('LoRA')]
-const codeTools = [
-  ...withIcon(['Claude', 'C']),
-  ...plain('Figma MCP', 'Prompting', 'Vibe coding'),
+/** The names that are the same in every language. */
+const designTools = [
+  'Figma',
+  'Figma Make',
+  'Adobe Photoshop',
+  'Adobe Illustrator',
+  'Lightroom',
 ]
+const researchTools = ['FigJam', 'Miro', 'Jira']
+const visualTools = ['Midjourney', 'Gemini', 'Fal.ai', 'LoRA']
+const codeTools = ['Claude', 'ChatGPT', 'Figma MCP', 'Prompting', 'Vibe coding']
 
 /** The texts of the page, from the EN, PL and UA screens in Figma. */
 export const aboutContent: Record<Lang, AboutContent> = {
@@ -161,17 +154,46 @@ export const aboutContent: Record<Lang, AboutContent> = {
           {
             title: 'Design',
             description: 'Interfaces, visuals and design systems',
-            tools: [...designTools, ...plain('Design system')],
+            tools: [
+              ...designTools,
+              'Design system',
+              'Wireframes',
+              'User stories',
+              'IA',
+              'MoSCoW',
+              'Light & dark theme',
+              'Iterations',
+            ],
           },
           {
             title: 'Research & UX',
             description: 'From research to a tested prototype',
-            tools: [...plain('UX Research', 'Prototyping', 'WCAG'), ...researchTools],
+            tools: [
+              'UX Research',
+              'Prototyping',
+              'WCAG',
+              ...researchTools,
+              'Interviews',
+              'Survey',
+              'Desk research',
+              'Benchmark',
+              'Competitor analysis',
+              'Card sorting',
+              'Personas',
+              'Affinity map',
+              'Empathy map',
+              'CJM',
+              'How Might We',
+              'User flow',
+              'Usability tests',
+              'Heuristic evaluation',
+            ],
           },
           {
             title: 'AI · Visual content',
-            description: 'Product photos, characters, video',
-            tools: [...visualTools, ...plain('Image to video')],
+            description:
+              'Product photos, characters and a lot of AI video: text to image, image to video and text to video',
+            tools: [...visualTools, 'Text to image', 'Image to video', 'Text to video'],
           },
           {
             title: 'AI · Code & prompts',
@@ -181,7 +203,7 @@ export const aboutContent: Record<Lang, AboutContent> = {
         ],
       },
     },
-    outside: 'OUTSIDE WORK',
+    outside: 'I PHOTOGRAPH EVERYTHING I SEE',
   },
   pl: {
     hero: {
@@ -293,17 +315,46 @@ export const aboutContent: Record<Lang, AboutContent> = {
           {
             title: 'Projekt',
             description: 'Interfejsy, wizualizacje i design systemy',
-            tools: [...designTools, ...plain('Design system')],
+            tools: [
+              ...designTools,
+              'Design system',
+              'Wireframes',
+              'User stories',
+              'IA',
+              'MoSCoW',
+              'Motyw jasny i ciemny',
+              'Iteracje',
+            ],
           },
           {
             title: 'Research & UX',
             description: 'Od badań do przetestowanego prototypu',
-            tools: [...plain('UX Research', 'Prototypowanie', 'WCAG'), ...researchTools],
+            tools: [
+              'UX Research',
+              'Prototypowanie',
+              'WCAG',
+              ...researchTools,
+              'Wywiady',
+              'Ankieta',
+              'Desk research',
+              'Benchmark',
+              'Analiza konkurencji',
+              'Card sorting',
+              'Persony',
+              'Mapa podobieństw',
+              'Mapa empatii',
+              'CJM',
+              'How Might We',
+              'User flow',
+              'Testy użyteczności',
+              'Ocena heurystyczna',
+            ],
           },
           {
             title: 'AI · Treści wizualne',
-            description: 'Zdjęcia produktowe, postacie, wideo',
-            tools: [...visualTools, ...plain('Obraz w wideo')],
+            description:
+              'Zdjęcia produktowe, postacie i dużo wideo AI: tekst w obraz, obraz w wideo i tekst w wideo',
+            tools: [...visualTools, 'Tekst w obraz', 'Obraz w wideo', 'Tekst w wideo'],
           },
           {
             title: 'AI · Kod i prompty',
@@ -313,7 +364,7 @@ export const aboutContent: Record<Lang, AboutContent> = {
         ],
       },
     },
-    outside: 'PO PRACY',
+    outside: 'FOTOGRAFUJĘ WSZYSTKO, CO WIDZĘ',
   },
   uk: {
     hero: {
@@ -426,17 +477,46 @@ export const aboutContent: Record<Lang, AboutContent> = {
           {
             title: 'Дизайн',
             description: 'Інтерфейси, візуали та дизайн-системи',
-            tools: [...designTools, ...plain('Дизайн-система')],
+            tools: [
+              ...designTools,
+              'Дизайн-система',
+              'Wireframes',
+              'User stories',
+              'IA',
+              'MoSCoW',
+              'Світла й темна тема',
+              'Ітерації',
+            ],
           },
           {
             title: 'Research & UX',
             description: 'Від досліджень до протестованого прототипу',
-            tools: [...plain('UX Research', 'Прототипування', 'WCAG'), ...researchTools],
+            tools: [
+              'UX Research',
+              'Прототипування',
+              'WCAG',
+              ...researchTools,
+              'Інтерв’ю',
+              'Опитування',
+              'Desk research',
+              'Benchmark',
+              'Аналіз конкурентів',
+              'Card sorting',
+              'Персони',
+              'Affinity map',
+              'Мапа емпатії',
+              'CJM',
+              'How Might We',
+              'User flow',
+              'Юзабіліті-тести',
+              'Евристична оцінка',
+            ],
           },
           {
             title: 'AI · Візуальний контент',
-            description: 'Продуктові фото, персонажі, відео',
-            tools: [...visualTools, ...plain('Зображення у відео')],
+            description:
+              'Продуктові фото, персонажі та багато AI-відео: текст у зображення, зображення у відео й текст у відео',
+            tools: [...visualTools, 'Текст у зображення', 'Зображення у відео', 'Текст у відео'],
           },
           {
             title: 'AI · Код і промпти',
@@ -446,6 +526,6 @@ export const aboutContent: Record<Lang, AboutContent> = {
         ],
       },
     },
-    outside: 'ПОЗА РОБОТОЮ',
+    outside: 'ФОТОГРАФУЮ ВСЕ, ЩО БАЧУ',
   },
 }

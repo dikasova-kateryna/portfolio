@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Lang } from '../components/LanguageSwitch.tsx'
 import Tag from '../components/Tag.tsx'
+import { toolLogos } from '../components/toolLogos.ts'
 import type { TagVariant } from '../components/Tag.tsx'
 
 const copy = {
@@ -66,13 +67,17 @@ export default function Tags({ lang }: { lang: Lang }) {
               </p>
             </li>
           ))}
-          <li className="sg-on-color">
-            <span>glass + icon</span>
-            <Tag variant="glass" icon="F">
-              Figma
-            </Tag>
-          </li>
         </ul>
+      </div>
+      <div className="sg-component sg-on-color">
+        <p>glass + icon</p>
+        <div className="sg-filters">
+          {Object.entries(toolLogos).map(([tool, logo]) => (
+            <Tag key={tool} variant="glass" icon={logo}>
+              {tool}
+            </Tag>
+          ))}
+        </div>
       </div>
       <div className="sg-component">
         <p>{t.states}</p>

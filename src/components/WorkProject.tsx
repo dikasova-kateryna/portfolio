@@ -1,6 +1,7 @@
 import Link from './Link.tsx'
 import PhoneMockup from './PhoneMockup.tsx'
 import Tag from './Tag.tsx'
+import { toolLogos } from './toolLogos.ts'
 import './Section.css'
 import './WorkProject.css'
 
@@ -11,8 +12,8 @@ export type WorkProjectProps = {
   description: string
   roleLabel: string
   role: string
-  /** The icon is one letter in a colored circle. */
-  tags: { label: string; icon?: string }[]
+  /** Those in toolLogos.ts get a logo. */
+  tags: string[]
   linkLabel: string
   href: string
   /** Read out after the name of the link. */
@@ -33,10 +34,10 @@ export default function WorkProject(props: WorkProjectProps) {
           <p>{props.role}</p>
         </div>
         <ul>
-          {props.tags.map(({ label, icon }) => (
-            <li key={label}>
-              <Tag variant="glass" icon={icon}>
-                {label}
+          {props.tags.map((tag) => (
+            <li key={tag}>
+              <Tag variant="glass" icon={toolLogos[tag]}>
+                {tag}
               </Tag>
             </li>
           ))}

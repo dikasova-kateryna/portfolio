@@ -8,17 +8,17 @@ import Preview from './Preview.tsx'
 const copy = {
   en: {
     title: 'Sections of the graphics page',
-    video: 'A series of works with a video, the whole picture is a link',
+    video: 'A series of works with a video on dark glass, the whole section is a link',
     plain: 'Without a link',
   },
   pl: {
     title: 'Sekcje strony Grafika i AI',
-    video: 'Seria prac z wideo, całe zdjęcie jest linkiem',
+    video: 'Seria prac z wideo na ciemnym szkle, cała sekcja jest linkiem',
     plain: 'Bez linku',
   },
   uk: {
     title: 'Секції сторінки «Графіка та AI»',
-    video: 'Серія робіт з відео, уся картинка є посиланням',
+    video: 'Серія робіт з відео на темному склі, уся секція є посиланням',
     plain: 'Без посилання',
   },
 }

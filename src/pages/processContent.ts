@@ -49,7 +49,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'Interviews',
           'Card sorting',
         ],
-        stat: { value: '15+', label: 'interviews' },
+        stat: { value: '20+', label: 'interviews' },
         withAi: {
           description:
             'Summaries of articles and reports, first drafts of survey and interview questions',
@@ -67,7 +67,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'How Might We',
           'Value proposition',
         ],
-        stat: { value: '20+', label: 'personas' },
+        stat: { value: '25+', label: 'personas' },
         withAi: {
           description:
             'Grouping insights and first persona drafts that I check against real data',
@@ -106,7 +106,7 @@ export const processContent: Record<Lang, ProcessContent> = {
         title: 'Test',
         description: 'I check, learn and improve',
         methods: ['Heuristic evaluation', 'Usability tests', 'Iterations'],
-        stat: { value: '10+', label: 'test sessions' },
+        stat: { value: '15+', label: 'test sessions' },
         withAi: {
           description: 'Test scripts, notes summaries and heuristic checklists',
           tags: ['Claude', 'ChatGPT'],
@@ -121,25 +121,29 @@ export const processContent: Record<Lang, ProcessContent> = {
     skills: [
       {
         title: 'AI · Visual content',
-        description: 'Product photos, characters, video and retouching',
+        description:
+          'Product photos, characters, retouching and a lot of AI video: text to image, image to video and text to video',
         tools: [
-          { label: 'Midjourney', icon: 'M' },
-          { label: 'Gemini', icon: 'G' },
-          { label: 'LoRA' },
-          { label: 'Image to video' },
-          { label: 'Photoshop', icon: 'Ps' },
+          'Midjourney',
+          'Gemini',
+          'Fal.ai',
+          'LoRA',
+          'Text to image',
+          'Image to video',
+          'Text to video',
+          'Photoshop',
         ],
       },
       {
         title: 'AI · Code & prompts',
         description: 'Prompting, vibe coding and AI connected to my tools',
         tools: [
-          { label: 'Claude', icon: 'C' },
-          { label: 'ChatGPT', icon: 'C' },
-          { label: 'Prompting' },
-          { label: 'Figma MCP' },
-          { label: 'Figma Make', icon: 'F' },
-          { label: 'Vibe coding' },
+          'Claude',
+          'ChatGPT',
+          'Prompting',
+          'Figma MCP',
+          'Figma Make',
+          'Vibe coding',
         ],
       },
     ],
@@ -155,9 +159,9 @@ export const processContent: Record<Lang, ProcessContent> = {
       before: 'BEFORE',
       after: 'WITH AI',
       items: [
-        { share: 0.33, value: '3×', label: 'Idea → clickable prototype' },
-        { share: 0.5, value: '-50%', label: 'Visual content' },
-        { share: 0.6, value: '15-20 h', label: 'Routine tasks per week' },
+        { share: 0.33, value: '3×', label: 'faster from idea to clickable prototype' },
+        { share: 0.5, value: '-50%', label: 'less time on visual content' },
+        { share: 0.6, value: '15-20 h', label: 'saved every week on routine tasks' },
       ],
     },
   },
@@ -186,7 +190,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'Wywiady',
           'Card sorting',
         ],
-        stat: { value: '15+', label: 'wywiady' },
+        stat: { value: '20+', label: 'wywiadów' },
         withAi: {
           description:
             'Streszczenia artykułów i raportów, pierwsze wersje pytań do ankiet i wywiadów',
@@ -204,7 +208,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'How Might We',
           'Propozycja wartości',
         ],
-        stat: { value: '20+', label: 'persony' },
+        stat: { value: '25+', label: 'person' },
         withAi: {
           description:
             'Grupowanie insightów i pierwsze szkice person, które weryfikuję na prawdziwych danych',
@@ -243,7 +247,7 @@ export const processContent: Record<Lang, ProcessContent> = {
         title: 'Testy',
         description: 'Sprawdzam, uczę się i poprawiam',
         methods: ['Ocena heurystyczna', 'Testy użyteczności', 'Iteracje'],
-        stat: { value: '10+', label: 'sesje testowe' },
+        stat: { value: '15+', label: 'sesji testowych' },
         withAi: {
           description: 'Scenariusze testów, podsumowania notatek i checklisty heurystyk',
           tags: ['Claude', 'ChatGPT'],
@@ -258,25 +262,29 @@ export const processContent: Record<Lang, ProcessContent> = {
     skills: [
       {
         title: 'AI · Treści wizualne',
-        description: 'Zdjęcia produktowe, postacie, wideo i retusz',
+        description:
+          'Zdjęcia produktowe, postacie, retusz i dużo wideo AI: tekst w obraz, obraz w wideo i tekst w wideo',
         tools: [
-          { label: 'Midjourney', icon: 'M' },
-          { label: 'Gemini', icon: 'G' },
-          { label: 'LoRA' },
-          { label: 'Obraz w wideo' },
-          { label: 'Photoshop', icon: 'Ps' },
+          'Midjourney',
+          'Gemini',
+          'Fal.ai',
+          'LoRA',
+          'Tekst w obraz',
+          'Obraz w wideo',
+          'Tekst w wideo',
+          'Photoshop',
         ],
       },
       {
         title: 'AI · Kod i prompty',
         description: 'Prompting, vibe coding i AI połączone z moimi narzędziami',
         tools: [
-          { label: 'Claude', icon: 'C' },
-          { label: 'ChatGPT', icon: 'C' },
-          { label: 'Prompting' },
-          { label: 'Figma MCP' },
-          { label: 'Figma Make', icon: 'F' },
-          { label: 'Vibe coding' },
+          'Claude',
+          'ChatGPT',
+          'Prompting',
+          'Figma MCP',
+          'Figma Make',
+          'Vibe coding',
         ],
       },
     ],
@@ -292,9 +300,9 @@ export const processContent: Record<Lang, ProcessContent> = {
       before: 'PRZED',
       after: 'Z AI',
       items: [
-        { share: 0.33, value: '3×', label: 'Pomysł → klikalny prototyp' },
-        { share: 0.5, value: '-50%', label: 'Treści wizualne' },
-        { share: 0.6, value: '15-20 h', label: 'Rutynowe zadania w tygodniu' },
+        { share: 0.33, value: '3×', label: 'szybciej od pomysłu do klikalnego prototypu' },
+        { share: 0.5, value: '-50%', label: 'mniej czasu na treści wizualne' },
+        { share: 0.6, value: '15-20 h', label: 'oszczędności tygodniowo na rutynowych zadaniach' },
       ],
     },
   },
@@ -323,7 +331,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'Інтерв’ю',
           'Card sorting',
         ],
-        stat: { value: '15+', label: 'інтерв’ю' },
+        stat: { value: '20+', label: 'інтерв’ю' },
         withAi: {
           description:
             'Підсумки статей і звітів, перші чернетки питань для опитувань та інтерв’ю',
@@ -341,7 +349,7 @@ export const processContent: Record<Lang, ProcessContent> = {
           'How Might We',
           'Ціннісна пропозиція',
         ],
-        stat: { value: '20+', label: 'персони' },
+        stat: { value: '25+', label: 'персон' },
         withAi: {
           description:
             'Групування інсайтів і перші чернетки персон, які я перевіряю на реальних даних',
@@ -380,7 +388,7 @@ export const processContent: Record<Lang, ProcessContent> = {
         title: 'Тестування',
         description: 'Перевіряю, вчуся та покращую',
         methods: ['Евристична оцінка', 'Юзабіліті-тести', 'Ітерації'],
-        stat: { value: '10+', label: 'тестові сесії' },
+        stat: { value: '15+', label: 'тестових сесій' },
         withAi: {
           description: 'Сценарії тестів, підсумки нотаток і евристичні чек-листи',
           tags: ['Claude', 'ChatGPT'],
@@ -395,25 +403,29 @@ export const processContent: Record<Lang, ProcessContent> = {
     skills: [
       {
         title: 'AI · Візуальний контент',
-        description: 'Продуктові фото, персонажі, відео та ретуш',
+        description:
+          'Продуктові фото, персонажі, ретуш і багато AI-відео: текст у зображення, зображення у відео й текст у відео',
         tools: [
-          { label: 'Midjourney', icon: 'M' },
-          { label: 'Gemini', icon: 'G' },
-          { label: 'LoRA' },
-          { label: 'Зображення у відео' },
-          { label: 'Photoshop', icon: 'Ps' },
+          'Midjourney',
+          'Gemini',
+          'Fal.ai',
+          'LoRA',
+          'Текст у зображення',
+          'Зображення у відео',
+          'Текст у відео',
+          'Photoshop',
         ],
       },
       {
         title: 'AI · Код і промпти',
         description: 'Промптинг, vibe coding і AI, підключений до моїх інструментів',
         tools: [
-          { label: 'Claude', icon: 'C' },
-          { label: 'ChatGPT', icon: 'C' },
-          { label: 'Prompting' },
-          { label: 'Figma MCP' },
-          { label: 'Figma Make', icon: 'F' },
-          { label: 'Vibe coding' },
+          'Claude',
+          'ChatGPT',
+          'Prompting',
+          'Figma MCP',
+          'Figma Make',
+          'Vibe coding',
         ],
       },
     ],
@@ -429,9 +441,9 @@ export const processContent: Record<Lang, ProcessContent> = {
       before: 'ДО',
       after: 'З AI',
       items: [
-        { share: 0.33, value: '3×', label: 'Ідея → клікабельний прототип' },
-        { share: 0.5, value: '-50%', label: 'Візуальний контент' },
-        { share: 0.6, value: '15-20 год', label: 'Рутинні задачі на тиждень' },
+        { share: 0.33, value: '3×', label: 'швидше від ідеї до клікабельного прототипу' },
+        { share: 0.5, value: '-50%', label: 'менше часу на візуальний контент' },
+        { share: 0.6, value: '15-20 год', label: 'економії щотижня на рутинних задачах' },
       ],
     },
   },

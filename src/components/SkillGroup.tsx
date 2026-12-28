@@ -1,11 +1,13 @@
 import Tag from './Tag.tsx'
+import { toolLogos } from './toolLogos.ts'
 import './SkillGroup.css'
 
 export type SkillGroupProps = {
   number: string
   title: string
   description: string
-  tools: { label: string; icon?: string }[]
+  /** Those in toolLogos.ts get a logo. */
+  tools: string[]
 }
 
 /** A group of skills with the tools they need. */
@@ -18,10 +20,10 @@ export default function SkillGroup(props: SkillGroupProps) {
       </header>
       <p>{props.description}</p>
       <ul>
-        {props.tools.map(({ label, icon }) => (
-          <li key={label}>
-            <Tag variant="glass" icon={icon}>
-              {label}
+        {props.tools.map((tool) => (
+          <li key={tool}>
+            <Tag variant="glass" icon={toolLogos[tool]}>
+              {tool}
             </Tag>
           </li>
         ))}

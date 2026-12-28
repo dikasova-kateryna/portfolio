@@ -81,6 +81,8 @@
   --color-text-accent: var(--orange-500);
   --color-text-on-color: var(--neutral-50);
   --color-text-on-light: light-dark(var(--neutral-900), var(--neutral-50));
+  /* Links on the sky background: like primary, but with a contrast of 4.5:1; ours */
+  --color-text-link-on-sky: light-dark(#0019a0, #a9baff);
 
   --color-border-default: light-dark(var(--neutral-300), var(--neutral-700));
   --color-border-strong: light-dark(var(--neutral-900), var(--neutral-50));
@@ -163,6 +165,7 @@
   --blur-glass-l: 28px;
   --blur-glass-m: 14px;
   --blur-glass-s: 8px;
+  --blur-glass-backdrop: 24px;
 
   --shadow-glass: 0 16px 40px var(--alpha-navy-10);
   --shadow-card: 0 12px 32px var(--alpha-navy-10);
@@ -177,6 +180,14 @@
     0 3px var(--color-section-peach), 0 -3px var(--color-section-peach),
     2px 2px var(--color-section-peach), -2px 2px var(--color-section-peach),
     2px -2px var(--color-section-peach), -2px -2px var(--color-section-peach);
+
+  /* ---------- Motion ---------- */
+  /* The blocks that appear on the way down the page; not in Figma. */
+  --motion-reveal-duration: 700ms;
+  --motion-reveal-delay: 80ms; /* between neighbours */
+  --motion-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-reveal-distance: 24px;
+  --motion-reveal-blur: 8px;
 
   /* ---------- Responsive: Desktop ---------- */
   /* hero, hero-s, hero-uk, lead, pill, watermark, timeline, statement, note, stage, stat-l, compare and loop come from the design, not Figma variables */
@@ -217,6 +228,7 @@
   --size-banner: 480px;
   --size-collection-min: 720px;
   --size-collection-max: 900px;
+  --size-collection-thumbnail: 150px; /* on a phone */
   --size-glow-l: 440px;
   --size-glow-m: 248px;
   --size-glow-s: 170px;
@@ -293,7 +305,6 @@
   --text-eyebrow: 600 13px / 1.4 var(--font-body); /* uppercase */
   --text-button: 600 16px / 1.2 var(--font-body);
   --text-tag: 500 13px / 1.2 var(--font-body); /* uppercase */
-  --text-tag-icon: 700 11px / 1 var(--font-body); /* not a Figma style */
   /* The "K" in the logo; not a Figma style */
   --text-logo: 400 28px / 35px 'Lexend Deca', system-ui, sans-serif;
 }

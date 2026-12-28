@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
+import { useReveal } from './useReveal.ts'
 
 /**
  * Sets the title and the description in the language of the page, and goes to the section from
- * the address, such as #birdies. Before that the page has the English ones from vite.pages.ts.
+ * the address, such as #birdies. The blocks below the screen appear on the way: useReveal.ts. Before that the page has the English ones from vite.pages.ts.
  */
 export function usePageStart(title: string, description: string) {
+  useReveal()
+
   useEffect(() => {
     document.title = title
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')

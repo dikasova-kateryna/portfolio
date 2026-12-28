@@ -35,6 +35,7 @@ export const radius = startingWith('--radius-')
 export const borders = startingWith('--border-')
 export const blurs = startingWith('--blur-')
 export const shadows = startingWith('--shadow-')
+export const motion = startingWith('--motion-')
 export const tracking = startingWith('--tracking-')
 export const fonts = startingWith('--font-')
 export const responsive = startingWith('--type-', '--space-', '--size-').map(

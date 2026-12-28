@@ -76,19 +76,19 @@ export default function About() {
                 {
                   name: languages.ukrainian,
                   level: languages.native,
-                  quote: '„Дуже приємно!”',
+                  quote: 'Дуже приємно!',
                   lang: 'uk',
                 },
                 {
                   name: languages.polish,
                   level: 'B2',
-                  quote: '„Miło Cię poznać!”',
+                  quote: 'Miło Cię poznać!',
                   lang: 'pl',
                 },
                 {
                   name: languages.english,
                   level: 'B2',
-                  quote: '„Nice to meet you!”',
+                  quote: 'Nice to meet you!',
                   lang: 'en',
                 },
               ]}
@@ -99,8 +99,15 @@ export default function About() {
             <img {...strokes} sizes="134vw" alt="" loading="lazy" />
             <Intro {...areas} />
             <div>
-              {areas.items.map((area) => (
-                <SkillArea key={area.title} {...area} />
+              {/* Two columns of cards that do not wait for each other. */}
+              {[0, 1].map((column) => (
+                <div key={column}>
+                  {areas.items
+                    .filter((_, index) => index % 2 === column)
+                    .map((area) => (
+                      <SkillArea key={area.title} {...area} />
+                    ))}
+                </div>
               ))}
             </div>
           </div>

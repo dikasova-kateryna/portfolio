@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import VideoTile from './VideoTile.tsx'
 import type { VideoTileProps } from './VideoTile.tsx'
 import './Section.css'
 import './Collection.css'
 
 export type CollectionLook = {
-  /** wide: for computers and tablets, in one or more widths; tall: for phones. */
-  image: { wide: { src: string; width: number }[]; tall: string }
-  /** Small pictures, with the size at which they are shown. */
+  /** Behind the glass. wide: for computers and tablets; tall: for phones. */
+  image: { wide: string; tall: string }
+  /** Small pictures, with the size on a computer; on a phone all have the same height. */
   thumbnails: { src: string; width: number; height: number }[]
   /** Shown as the last small picture. */
   video?: Omit<VideoTileProps, 'title' | 'label'> & { width: number; height: number }
@@ -28,7 +28,7 @@ export type CollectionProps = CollectionLook & {
   newTab: string
 }
 
-/** A series of works: one picture as wide as the window, with smaller ones on top of it. */
+/** A series of works on dark glass, in front of a picture as wide as the window. */
 export default function Collection(props: CollectionProps) {
   const { image, thumbnails, video, href } = props
   const row = useRef<HTMLDivElement>(null)
@@ -48,14 +48,7 @@ export default function Collection(props: CollectionProps) {
     <article className="collection" id={props.id}>
       <picture>
         <source srcSet={image.tall} media="(width < 560px)" />
-        {/* The picture is 16:9 and at least 720px high, so never narrower than 1280px. */}
-        <img
-          srcSet={image.wide.map(({ src, width }) => `${src} ${width}w`).join(', ')}
-          sizes="max(100vw, 1280px)"
-          src={image.wide[0].src}
-          alt=""
-          loading="lazy"
-        />
+        <img src={image.wide} alt="" loading="lazy" />
       </picture>
       <div className="section collection-content">
         <p className="eyebrow">{props.eyebrow}</p>
@@ -73,18 +66,19 @@ export default function Collection(props: CollectionProps) {
             </a>
           )}
         </h2>
+        <p className="collection-description">{props.description}</p>
         <div
           ref={row}
           className="collection-thumbnails"
           {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': props.title })}
         >
-          {thumbnails.map((thumbnail) => (
-            <Thumbnail key={thumbnail.src} href={href}>
-              <img {...thumbnail} alt="" loading="lazy" />
+          {thumbnails.map(({ src, width, height }, index) => (
+            <Thumbnail key={index} href={href} {...size(width, height)}>
+              <img src={src} alt="" loading="lazy" />
             </Thumbnail>
           ))}
           {video && (
-            <div style={{ width: video.width, height: video.height }}>
+            <div {...size(video.width, video.height)}>
               <VideoTile
                 label={props.videoLabel}
                 src={video.src}
@@ -94,18 +88,28 @@ export default function Collection(props: CollectionProps) {
             </div>
           )}
         </div>
-        <p className="collection-description">{props.description}</p>
       </div>
     </article>
   )
 }
 
+/** Square pictures stay square on a phone. */
+function size(width: number, height: number) {
+  return {
+    className:
+      width === height ? 'collection-thumbnail' : 'collection-thumbnail collection-thumbnail-tall',
+    style: { '--width': `${width}px`, '--height': `${height}px` } as CSSProperties,
+  }
+}
+
+type ThumbnailProps = ReturnType<typeof size> & { href?: string; children: ReactNode }
+
 /** Opens the same page as the title, so it is skipped by the keyboard and screen readers. */
-function Thumbnail({ href, children }: { href?: string; children: ReactNode }) {
+function Thumbnail({ href, children, ...look }: ThumbnailProps) {
   return href === undefined ? (
-    children
+    <div {...look}>{children}</div>
   ) : (
-    <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+    <a {...look} href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
       {children}
     </a>
   )
