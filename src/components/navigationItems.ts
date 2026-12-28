@@ -14,17 +14,20 @@ export const navigationItems: { id: PageId; href: string }[] = [
 
 /** The CV in each language, in public/cv. */
 export const cvFiles: Record<Lang, string> = {
-  en: '/cv/cv-en.pdf',
-  pl: '/cv/cv-pl.pdf',
-  uk: '/cv/cv-ua.pdf',
+  en: '/cv/Kateryna-Dikasova-CV-EN.pdf',
+  pl: '/cv/Kateryna-Dikasova-CV-PL.pdf',
+  uk: '/cv/Kateryna-Dikasova-CV-UA.pdf',
 }
 
 /** The large blue button in the contact section, in public/portfolio. English until the others are ready. */
 export const portfolioHref: Record<Lang, string> = {
-  en: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
-  pl: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
-  uk: '/portfolio/kateryna-dikasova-portfolio-en.pdf',
+  en: '/portfolio/Kateryna-Dikasova-Portfolio-EN.pdf',
+  pl: '/portfolio/Kateryna-Dikasova-Portfolio-EN.pdf',
+  uk: '/portfolio/Kateryna-Dikasova-Portfolio-EN.pdf',
 }
+
+/** The name of a downloaded file: the last part of its address. */
+export const fileName = (href: string) => href.slice(href.lastIndexOf('/') + 1)
 
 export const socialLinks = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/kateryna-dikasova/' },

@@ -1,6 +1,6 @@
 import Button from './Button.tsx'
 import type { Lang } from './LanguageSwitch.tsx'
-import { cvFiles, navigationLabels } from './navigationItems.ts'
+import { cvFiles, fileName, navigationLabels } from './navigationItems.ts'
 import PaintedWord from './PaintedWord.tsx'
 import './Section.css'
 import './Hero.css'
@@ -31,7 +31,12 @@ export default function Hero(props: HeroProps) {
       </div>
       <div className="hero-buttons">
         <Button href={props.projectsHref}>{props.projects}</Button>
-        <Button variant="outline" icon="arrow-down" href={cvFiles[lang]} download>
+        <Button
+          variant="outline"
+          icon="arrow-down"
+          href={cvFiles[lang]}
+          download={fileName(cvFiles[lang])}
+        >
           {navigationLabels[lang].cv}
         </Button>
       </div>

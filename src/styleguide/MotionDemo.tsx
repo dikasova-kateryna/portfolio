@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import Button from '../components/Button.tsx'
+import Stats from '../components/Stats.tsx'
 
-/** Four blocks that appear like the ones on the pages: useReveal.ts and reveal.css. */
+/** Blocks that appear like the ones on the pages (useReveal.ts and reveal.css) and numbers that run. */
 export default function MotionDemo({ label }: { label: string }) {
   const [round, setRound] = useState(0)
 
@@ -24,6 +25,10 @@ export default function MotionDemo({ label }: { label: string }) {
           </div>
         ))}
       </div>
+      <Stats
+        key={`numbers-${round}`}
+        items={['20+', '3×', '-50%', '500+'].map((value) => ({ value, label: '' }))}
+      />
     </div>
   )
 }

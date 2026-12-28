@@ -36,6 +36,7 @@
     border: var(--spacing-xs) solid var(--color-bg-default);
     border-radius: 50%;
     background: var(--color-bg-primary);
+    transition: background var(--motion-hover-duration) ease-out;
     content: '';
   }
 
@@ -49,6 +50,10 @@
     outline: var(--border-medium) dashed var(--neutral-300);
     outline-offset: calc(-1 * var(--border-medium));
     object-fit: cover;
+    transform-origin: bottom;
+    transition:
+      scale var(--motion-hover-duration) ease-out,
+      outline-color var(--motion-hover-duration) ease-out;
   }
 
   div {
@@ -130,6 +135,31 @@
   }
 }
 
+/* The Active state: the photo grows upwards, away from the dot and the text. */
+@media (hover: hover) {
+  .life-path li:hover img {
+    z-index: 1;
+    outline: var(--border-bold) solid var(--color-bg-accent);
+    outline-offset: calc(-1 * var(--border-bold));
+    scale: var(--motion-path-scale);
+  }
+
+  .life-path li:hover::after {
+    background: var(--color-bg-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-path li::after,
+  .life-path img {
+    transition: none;
+  }
+
+  .life-path li:hover img {
+    scale: none;
+  }
+}
+
 @media (width < 768px) {
   .life-path {
     grid-auto-columns: auto;
@@ -143,6 +173,16 @@
       gap: var(--spacing-lg);
       align-items: center;
       text-align: left;
+    }
+
+    img {
+      transform-origin: center;
+    }
+
+    /* There is no pointer on a phone: the photo grows for a moment when the point appears. */
+    li[data-reveal='shown'] img {
+      animation: path-photo var(--motion-reveal-duration) ease-in-out
+        calc(var(--reveal-order, 0) * var(--motion-reveal-delay));
     }
 
     li:nth-child(even) {
@@ -180,5 +220,11 @@
     li:nth-child(even) > & {
       scale: -1 1;
     }
+  }
+}
+
+@keyframes path-photo {
+  55% {
+    scale: var(--motion-path-scale);
   }
 }

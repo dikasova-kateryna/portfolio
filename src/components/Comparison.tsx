@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import CountUp from './CountUp.tsx'
 import './Comparison.css'
 
 export type ComparisonItem = {
@@ -16,8 +17,8 @@ export default function Comparison(props: {
 }) {
   return (
     <ul className="comparison">
-      {props.items.map(({ share, value, label }) => (
-        <li key={label}>
+      {props.items.map(({ share, value, label }, index) => (
+        <li key={index}>
           {/* The number below says the same. */}
           <div
             className="comparison-chart"
@@ -27,7 +28,7 @@ export default function Comparison(props: {
             <span>{props.before}</span>
             <span>{props.after}</span>
           </div>
-          <strong>{value}</strong>
+          <CountUp value={value} />
           <p>{label}</p>
         </li>
       ))}

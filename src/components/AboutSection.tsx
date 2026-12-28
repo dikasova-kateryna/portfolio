@@ -2,6 +2,7 @@ import photo1 from '../assets/home/kateryna-1.webp'
 import photo2 from '../assets/home/kateryna-2.webp'
 import signature from '../assets/home/signature.webp'
 import Button from './Button.tsx'
+import CountUp from './CountUp.tsx'
 import type { Lang } from './LanguageSwitch.tsx'
 import PaintedWord from './PaintedWord.tsx'
 import './Section.css'
@@ -52,9 +53,9 @@ export default function AboutSection(props: AboutSectionProps) {
         </h2>
         <p className="about-description">{props.description}</p>
         <ul className="about-stats">
-          {props.stats.map(({ value, label }) => (
-            <li key={value}>
-              <strong>{value}</strong> <span>{label}</span>
+          {props.stats.map(({ value, label }, index) => (
+            <li key={index}>
+              <CountUp value={value} /> <span>{label}</span>
             </li>
           ))}
         </ul>

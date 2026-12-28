@@ -6,7 +6,7 @@ import type { Lang } from './LanguageSwitch.tsx'
 import Link from './Link.tsx'
 import Logo from './Logo.tsx'
 import MobileMenu from './MobileMenu.tsx'
-import { cvFiles, navigationItems, navigationLabels } from './navigationItems.ts'
+import { cvFiles, fileName, navigationItems, navigationLabels } from './navigationItems.ts'
 import type { PageId } from './navigationItems.ts'
 import ThemeSwitch from './ThemeSwitch.tsx'
 import type { Theme } from './ThemeSwitch.tsx'
@@ -82,7 +82,7 @@ export default function Navigation({
             size="small"
             icon="arrow-down"
             href={cvFiles[lang]}
-            download
+            download={fileName(cvFiles[lang])}
           >
             {t.cv}
           </Button>

@@ -1,0 +1,16 @@
+/* While a number runs, its real value stays in place but is not painted, so nothing around it
+   moves. The running text lies on it, with the same font and color. */
+@media screen and (forced-colors: none) {
+  strong[data-count] {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: attr(data-count);
+      white-space: nowrap;
+      -webkit-text-fill-color: currentcolor;
+    }
+  }
+}

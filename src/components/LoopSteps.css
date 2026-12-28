@@ -28,7 +28,9 @@
     list-style: none;
   }
 
+  /* Each circle lies on the one before it. */
   li {
+    position: relative;
     display: flex;
     flex: 0 1 var(--size-loop-step);
     flex-direction: column;
@@ -102,6 +104,57 @@
     max-width: none;
     height: min(420px, 32.8vw);
     translate: -50% 0;
+  }
+}
+
+/* The circles appear in turn from left to right and the line is painted behind them. Then the
+   circles breathe. useReveal.ts leaves data-reveal on the line, so that nothing starts again. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .loop-line {
+    --start: 0s;
+
+    li {
+      animation: loop-breathe var(--motion-breathe-duration) ease-in-out
+        calc(var(--start) + var(--order) * var(--motion-breathe-delay)) infinite;
+    }
+  }
+
+  .loop-line[data-reveal='shown'] {
+    --start: var(--motion-loop-line);
+
+    animation: none;
+
+    li {
+      animation:
+        loop-step var(--motion-reveal-duration) var(--motion-reveal-easing)
+          calc(var(--order) * var(--motion-loop-delay)) backwards,
+        loop-breathe var(--motion-breathe-duration) ease-in-out
+          calc(var(--start) + var(--order) * var(--motion-breathe-delay)) infinite;
+    }
+
+    > img {
+      mask: linear-gradient(90deg, var(--neutral-900) 40%, transparent 60%) 0 0 / 250% 100% no-repeat;
+      animation: loop-line var(--motion-loop-line) ease-in-out backwards;
+    }
+  }
+}
+
+@keyframes loop-step {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--motion-reveal-distance))) scale(0.8);
+  }
+}
+
+@keyframes loop-line {
+  from {
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes loop-breathe {
+  50% {
+    scale: var(--motion-breathe-scale);
   }
 }
 

@@ -34,7 +34,7 @@ const blocks = [
   '.skill-group',
   '.process-part > h3',
   '.loop > :is(h3, p)',
-  '.loop li',
+  '.loop-line',
   '.comparison > li',
   // Graphics
   '.graphics-filters',

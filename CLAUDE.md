@@ -30,10 +30,11 @@ Strona portfolio w React + TypeScript + Vite, budowana krok po kroku z projektu 
 
 - `src/styles/tokens.css`: tokeny z Figmy, motyw jasny i ciemny, wartości mobilne poniżej 768px.
 - `src/styleguide/`: strona `/styleguide`. Listę tokenów czyta z `tokens.css`; token z nowym prefiksem trzeba dopisać w `tokens.ts`.
-- `public/cv/`: CV w trzech językach. Adresy są w `cvFiles` w `src/components/navigationItems.ts`.
+- `public/cv/`: CV w trzech językach. Adresy są w `cvFiles` w `src/components/navigationItems.ts`. Nazwa pliku to nazwa po pobraniu (`Kateryna-Dikasova-CV-EN.pdf`).
 - `public/portfolio/`: portfolio w PDF, pobierane dużym niebieskim przyciskiem w kontakcie. Adresy są w `portfolioHref` w `navigationItems.ts`; na razie PL i UA mają ten sam angielski plik.
 - `src/assets/logos/`: logotypy narzędzi (WebP 64px). Tag dostaje logo po nazwie narzędzia z `src/components/toolLogos.ts`.
 - Efekt pojawiania się przy przewijaniu: `src/pages/useReveal.ts` (lista bloków) i `src/styles/reveal.css`, wartości w tokenach `--motion-reveal-*`. Blok z nowej sekcji dopisz do listy. Wyłączony przy `prefers-reduced-motion`.
+- Liczby odliczane do wartości: `src/components/CountUp.tsx` (w HTML zawsze jest prawdziwa wartość, odliczanie rysuje CSS), używany w `Stats`, `Comparison` i `AboutSection`. Ruch pętli AI jest w `LoopSteps.css`, zdjęć w „Ścieżce” w `LifePath.css`, wartości w tokenach `--motion-*`.
 - `src/Page.tsx`: wybiera stronę na podstawie adresu. Nieznany adres to strona 404 (`src/pages/NotFound.tsx`), jej teksty nie są z Figmy.
 - `vite.pages.ts`: przy buildzie robi osobny plik html dla każdej strony, z tytułem, opisem i Open Graph. Nową stronę dopisz w `src/pages/pageMeta.ts`. Adres opublikowanej strony podaj w zmiennej `SITE_URL` (Vercel i Netlify robią to same).
 - `light-dark()`: build zamienia je dla starszych przeglądarek, więc `color-scheme` na fragmencie strony nie przełącza tokenów. Takie kolory ustaw tam wprost i sprawdź w `npm run preview`.

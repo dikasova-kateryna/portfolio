@@ -6,6 +6,7 @@ import Link from './Link.tsx'
 import Logo from './Logo.tsx'
 import {
   cvFiles,
+  fileName,
   navigationItems,
   navigationLabels,
   socialLinks,
@@ -67,7 +68,12 @@ export default function MobileMenu({
       </nav>
 
       <div className="mobile-menu-bottom">
-        <Button variant="cta" icon="arrow-down" href={cvFiles[lang]} download>
+        <Button
+          variant="cta"
+          icon="arrow-down"
+          href={cvFiles[lang]}
+          download={fileName(cvFiles[lang])}
+        >
           {t.cv}
         </Button>
         <div>
