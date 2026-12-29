@@ -56,7 +56,7 @@ export default function ProjectBlock(props: ProjectBlockProps) {
             <Link
               href={props.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label={`${props.linkLabel}: ${props.title}, ${props.newTab}`}
             >
               {props.linkLabel}

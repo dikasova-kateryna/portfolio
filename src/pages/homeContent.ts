@@ -28,6 +28,8 @@ type HomeContent = {
 
 export const behance = {
   rowelo: 'https://www.behance.net/gallery/255545545/ROWELO-bike-rental-app',
+  eduOsemka:
+    'https://www.behance.net/gallery/260663815/EduOsemka-exam-prep-platform-for-8th-graders',
   aiContent: 'https://www.behance.net/gallery/259021801/AI-Visual-Content-Portfolio',
   stillLife:
     'https://www.behance.net/gallery/253131897/Photography-Studies-Visual-Storytelling',
@@ -70,7 +72,7 @@ export const homeContent: Record<Lang, HomeContent> = {
         { label: 'Year', value: '2026' },
       ],
       tags: ['Figma Make', 'AI feedback', 'Research'],
-      linkLabel: 'Case study soon',
+      linkLabel: 'View case study',
     },
     slogan: ['THINK.', 'DESIGN.', 'PAINT.'],
     skills: ['UI / UX DESIGN', '2D & ILLUSTRATION', 'AI VISUALS', 'MOTION & ANIMATION'],
@@ -142,7 +144,7 @@ export const homeContent: Record<Lang, HomeContent> = {
         { label: 'Rok', value: '2026' },
       ],
       tags: ['Figma Make', 'Feedback od AI', 'Badania'],
-      linkLabel: 'Case study wkrótce',
+      linkLabel: 'Zobacz case study',
     },
     slogan: ['MYŚLĘ.', 'PROJEKTUJĘ.', 'MALUJĘ.'],
     skills: ['UI / UX DESIGN', '2D I ILUSTRACJA', 'GRAFIKA AI', 'MOTION DESIGN'],
@@ -214,7 +216,7 @@ export const homeContent: Record<Lang, HomeContent> = {
         { label: 'Рік', value: '2026' },
       ],
       tags: ['Figma Make', 'AI-фідбек', 'Дослідження'],
-      linkLabel: 'Кейс скоро',
+      linkLabel: 'Дивитися кейс',
     },
     slogan: ['ДУМАЮ.', 'ПРОЄКТУЮ.', 'МАЛЮЮ.'],
     skills: ['UI / UX ДИЗАЙН', '2D ТА ІЛЮСТРАЦІЯ', 'AI-ГРАФІКА', 'MOTION-ДИЗАЙН'],

@@ -49,6 +49,7 @@ export function EduOsemka({
     <ProjectBlock
       layout="below"
       title="EduOsemka"
+      href={behance.eduOsemka}
       newTab={navigationLabels[lang].newTab}
       {...homeContent[lang].eduOsemka}
     >
